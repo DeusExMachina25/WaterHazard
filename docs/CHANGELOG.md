@@ -2,6 +2,20 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Design simulator (A–D on the water)
+
+### Added
+- **`engineering/simulate.py`:** steps a day in 5-minute slices for each structural option (A barrel weir, B long sock, C passive V-boom trap, D lifting belt): sun on the panels, the firmware's mode rules, the pump operating point with a slowly blinding bag, trash drifting to the mouth, and each waste type's chance of getting in. `--check` proves a reference day reproduces `calcs.py` exactly (flow, skim depth and rise at 65/80/100%, 816/600 Wh solar, 519 Wh loads, 9,480 m² a day). `--export` writes `sim/params.js` and `sim/reference.json`.
+- **`sim/`:** the browser simulation ([live page](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v)): plan view with drifting trash, side cutaway with waves, heel and the self-setting rim, solar day chart, live counters and a one-day / sample-week comparison of all four designs. `sim/model.js` is a JavaScript port checked against the Python by `sim/test_model.cjs`.
+- **CI:** new `Simulation` workflow (`.github/workflows/sim.yml`) runs both checks.
+
+### Found (estimates only)
+- With the default "lake corner" assumptions (2.5 m/s wind, 30° off the mouth), C catches the most per day (about 5 kg against 1.8 kg for A) and by far the most per rupee, helped by catching around the clock and by weed.
+- In dead calm every design catches little (0.1–0.3 kg a day): trash barely moves and a pumping rim only reaches about half a metre. The structural options page assumed A keeps a clear edge in calm air; the simulator doesn't show that, so the rim's real reach is worth measuring in the tank.
+- A's 40 L basket fills fastest: about 6 crew visits a week against 3–4 for the others, mostly from thermocol volume.
+- Bottles float about 25 mm deep but A's rim sits only 6.9 mm under: if they hang on the rim, bottle catch drops. Worth a specific tank test.
+- No numbers in `calcs.py`, `bom_v1.py` or `finance/model.py` changed. Pump stays DCP-8000 in `calcs.py` (issue #2 undecided).
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added
