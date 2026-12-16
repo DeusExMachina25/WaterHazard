@@ -103,7 +103,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <section class="ch hero" data-name="Dawn">
   <div class="in">
    <h1>A lake corner, six in the morning.</h1>
-   <p>Every night, wind and drains push floating litter into the same quiet corners of Indian lakes, ghats and temple tanks. This is the story of a small solar station built to sit there and take it out, told with our own engineering model.</p>
+   <p>Every night, wind and drains push floating litter into the same quiet corners of Indian lakes, ghats and temple tanks. This is the story of a small solar station built to sit there and take it out, told with our engineering model. The first prototype is being built for a lake pilot in early 2027.</p>
    <div><span class="chip">Simulation</span><span class="chip" style="background:transparent;border:1px solid #6f8a86;color:#dfe8e5;font-weight:500">Every figure is a design estimate</span></div>
    <div class="cue"><i></i>Scroll</div>
   </div>
@@ -115,7 +115,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
    <h2>Six in ten pieces are plastic.</h2>
    <p>We counted 3,599 pieces of real litter photographed where people dropped it. Most of it floats. Glass sinks, so no surface skimmer will ever see it.</p>
    <div class="bars" id="mixBars"></div>
-   <p class="src">Source: TACO litter dataset (CC BY 4.0), prepared in our WasteI sorting project. It records what litter is made of, not how much floats per square metre; that part of the model is still a guess.</p>
+   <p class="src">Source: TACO litter dataset (CC BY 4.0), prepared for our own waste-sorting model. It records what litter is made of, not how much floats per square metre; that part of the model is still a guess.</p>
   </div>
  </section>
 
@@ -155,7 +155,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
    <p>Skimming runs 07:00 to 18:00, an hour longer if the battery is nearly full. If it ever drops to 30%, the pump waits until the charger says the battery is nearly full again.</p>
    <div class="big"><div><b id="eClock">06:00</b><small>simulated time</small></div><div><b id="ePv">0</b><small>W from the roof</small></div><div><b id="eWh">0</b><small>Wh in today</small></div></div>
    <div class="gauge"><span class="mode" id="eMode">Idle</span><div class="bt"><i id="eSoc"></i></div><span id="eSocT">70%</span></div>
-   <p class="src">Average Hyderabad day: about 816 Wh in, 519 Wh used (engineering/calcs.py).</p>
+   <p class="src">Average Hyderabad day: about 816 Wh in, 519 Wh used. Design estimate from our engineering model.</p>
   </div>
  </section>
 
@@ -183,8 +183,22 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
    <div class="k">08 · What a sponsor gets</div>
    <h2>A station with a name on it, and the numbers to prove it.</h2>
    <p>An etched plaque with a QR code, a live page, and a monthly report: hours skimmed, kilos removed, battery health and every emptying logged by the crew.</p>
-   <p><b>Next, from our WasteI project:</b> a small camera over the basket that counts what was caught by type, so a sponsor's CSR report says "measured", not "estimated". Planned, not built.</p>
+   <p><b>Next:</b> a small camera over the basket, running our own waste-sorting model, that counts what was caught by type, so a sponsor's CSR report says "measured", not "estimated". Planned, not built.</p>
    <div class="big"><div><b id="pKg">–</b><small>kg a month, simulated</small></div><div><b id="pH">–</b><small>hours skimming</small></div><div><b id="pV">–</b><small>crew visits</small></div></div>
+  </div>
+ </section>
+
+ <section class="ch" data-name="Adopt">
+  <div class="card">
+   <div class="k">09 · Adopt a station</div>
+   <h2>Put your name on a cleaner lake.</h2>
+   <p>A sponsor funds one station for a lake corner, ghat or temple tank near the people they serve. We build it, install it with the lake authority, empty it, and report every month.</p>
+   <div class="bars" style="gap:10px">
+    <div class="bar" style="grid-template-columns:2em minmax(0,1fr)"><b style="color:var(--gold)">1</b><span>Your name and a QR code on an etched plaque, seen by everyone on the water's edge.</span></div>
+    <div class="bar" style="grid-template-columns:2em minmax(0,1fr)"><b style="color:var(--gold)">2</b><span>A live page and a monthly report for your CSR filing: hours skimmed, kilos removed, crew visits.</span></div>
+    <div class="bar" style="grid-template-columns:2em minmax(0,1fr)"><b style="color:var(--gold)">3</b><span>A founding-site place in our first pilot on a Hyderabad lake, early 2027.</span></div>
+   </div>
+   <p style="margin-top:14px"><b>Ask us for a founding-site proposal.</b> Every figure on this page is a design estimate until the prototype's tank and lake tests.</p>
   </div>
  </section>
 
@@ -206,7 +220,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
  </section>
 </main>
-<footer>WaterHazard · Hyderabad · simulation v0.2, 16 December 2026. Physics from engineering/calcs.py; daily catch and energy from engineering/simulate.py. A design-estimate tool, not a fluid-dynamics model: capture chances, waste density and designs B–D are estimates until bench and tank tests. Litter composition: TACO (Proença &amp; Simões, CC BY 4.0). 3D: three.js (MIT).</footer>
+<footer>WaterHazard · Hyderabad · simulation v0.3, 16 December 2026. Physics from engineering/calcs.py; daily catch and energy from engineering/simulate.py. A design-estimate tool, not a fluid-dynamics model: capture chances, waste density and designs B–D are estimates until bench and tank tests. Litter composition: TACO (Proença &amp; Simões, CC BY 4.0). 3D: three.js (MIT).</footer>
 
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
@@ -289,7 +303,7 @@ function normalTex() {
 }
 const nTex = normalTex(); nTex.repeat.set(26, 26);
 const hole = {value: new T.Vector3(0, 0, 0)};
-const waterMat = new T.MeshStandardMaterial({color: 0x174a48, roughness: 0.55, metalness: 0.0, normalMap: nTex, normalScale: new T.Vector2(0.13, 0.13), transparent: true, opacity: 0.93});
+const waterMat = new T.MeshPhongMaterial({color: 0x174a48, specular: 0x3a5654, shininess: 60, normalMap: nTex, normalScale: new T.Vector2(0.18, 0.18), transparent: true, opacity: 0.93});
 waterMat.onBeforeCompile = sh => {
   sh.uniforms.uHole = hole;
   sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed,1.0)).xyz;');
@@ -324,6 +338,18 @@ const mat = {hull: M_(0x1E2322, .55), gold: M_(0xE9A23B, .45), green: M_(0x12302
 // panel texture
 function panelTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#151e2a'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#3a4a5e'; g.lineWidth = 2; for (let x = 0; x <= 256; x += 21.3) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 0; y <= 128; y += 21.3) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } g.fillStyle = '#d8dde0'; g.fillRect(126, 0, 4, 128); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; }
 const pMat = new T.MeshStandardMaterial({map: panelTex(), roughness: .25, metalness: .3});
+function plaqueTex() {
+  const c = document.createElement('canvas'); c.width = 760; c.height = 300; const g = c.getContext('2d');
+  g.fillStyle = '#c9cfcc'; g.fillRect(0, 0, 760, 300); g.strokeStyle = '#8f9895'; g.lineWidth = 6; g.strokeRect(10, 10, 740, 280);
+  g.fillStyle = '#12302F'; g.font = '600 54px Fraunces, Georgia, serif'; g.fillText('WATERHAZARD 01', 40, 92);
+  g.fillStyle = '#E9A23B'; g.fillRect(40, 112, 120, 6);
+  g.fillStyle = '#1E2322'; g.font = '30px "Public Sans", sans-serif'; g.fillText('Adopted by', 40, 170);
+  g.font = '600 40px "Public Sans", sans-serif'; g.fillText('Your company name', 40, 218);
+  g.font = '24px "Public Sans", sans-serif'; g.fillText('Scan for live data from this station', 40, 262);
+  g.fillStyle = '#1E2322'; const q = 9; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const corner = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); const on = corner ? (x % 6 === 0 || y % 6 === 0 || (x % 6 > 1 && x % 6 < 5 && y % 6 > 1 && y % 6 < 5) || x === 20 || y === 20) : ((x * 7 + y * 13 + x * y) % 3 === 0); if (on) g.fillRect(540 + x * q, 50 + y * q, q, q); }
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+}
+const plaqueMat = new T.MeshStandardMaterial({map: plaqueTex(), roughness: .4, metalness: .4});
 
 // ------------------------------------------------ unit builders (metres; mouth faces -x; jetty at -z)
 function pontoons(g) {
@@ -345,7 +371,7 @@ function roof(g, small) {
   g.add(r);
   const pod = new T.Mesh(new T.BoxGeometry(0.25, 0.16, 0.2), mat.dark); pod.position.set(0.35, 0.68, 0.3); g.add(pod);
   const light = new T.Mesh(new T.SphereGeometry(0.035, 12, 8), new T.MeshStandardMaterial({color: 0xffc35a, emissive: 0xffa53a, emissiveIntensity: 0})); light.position.set(0.62, 1.15, -0.4); g.add(light);
-  const plaque = new T.Mesh(new T.BoxGeometry(0.004, 0.12, 0.3), mat.alu); plaque.position.set(-0.71, 0.32, 0); g.add(plaque);
+  const plaque = new T.Mesh(new T.BoxGeometry(0.006, 0.15, 0.38), [mat.alu, plaqueMat, mat.alu, mat.alu, mat.alu, mat.alu]); plaque.position.set(-0.72, 0.34, 0); g.add(plaque);
   return {light};
 }
 function boom(g, x1, z1, x2, z2, h = 0.11) {
@@ -517,7 +543,8 @@ const SHOTS = [
   {a: [[-6, 2.2, 7], [0, 0.6, 0]], b: [[6, 2.2, 7], [0, 0.6, 0]]},            // sun day
   {a: [[-4, 3.2, 8], [0, 0.2, 0]], b: [[38, 3.2, 8], [42, 0.2, 0]]},           // four designs
   {a: [[8, 6, 20], [21, 0, 0]], b: [[30, 7.5, 22], [21, 0, 0]]},               // week, wide
-  {a: [[-2.4, 0.75, 1.1], [-0.7, 0.4, 0]], b: [[-3.4, 1.4, 2.4], [-0.3, 0.5, 0]]}, // plaque
+  {a: [[-2.3, 0.62, 0.75], [-0.72, 0.36, 0]], b: [[-1.75, 0.42, 0.32], [-0.72, 0.34, 0]]}, // plaque
+  {a: [[-9, 3.2, 9], [0, 0.5, 0]], b: [[-6.5, 1.6, 6], [0, 0.6, 0]]},          // adopt
 ];
 const LABSHOT = [[-6, 3.6, 7], [0, 0, 0.5]];
 
@@ -574,13 +601,13 @@ function frame(now) {
       wantTgt.set(x + 0.3, 0.25, 0.2); wantPos.set(x - 3.6, 1.9, 4.6); }
     focus = 'A'; U = units.A; mix = 'litter';
     const ix = h => Math.min(dayA.length - 1, Math.max(0, Math.round(h * 3600 / P.site.DT_S)));
-    tod = [6.4 + local * 0.6, 7.4, 8.6 + local, 10, 11 + local * 3, 0, 15.6 + local * .8, 17.4 + local * .5, 17.0 + local * .9][chap];
+    tod = [6.4 + local * 0.6, 7.4, 8.6 + local, 10, 11 + local * 3, 0, 15.6 + local * .8, 17.4 + local * .5, 15.8 + local * .4, 17.7 + local * .6][chap];
     if (chap === 5) tod = 5.5 + local * 17;
     f = Object.assign({}, dayA[ix(tod)]);
     f.wind = Math.max(f.wind, 1.2);
     if (chap <= 2) { f.mode = 'idle'; f.op = null; }
     if (chap === 3) { const k = clamp((local - 0.15) / 0.55); f.mode = k > 0 ? 'skim' : 'idle'; f.op = k > 0 ? OP : null; f.pumpK = ease(k); cut = clamp(local * 4); exag = 4; }
-    if (chap === 4 || chap === 8) { f.mode = 'skim'; f.op = OP; }
+    if (chap === 4 || chap >= 8) { f.mode = 'skim'; f.op = OP; }
     if (chap >= 6 && chap <= 7) vis = {A: 1, B: 1, C: 1, D: 1};
     active = f.mode === 'skim';
     // story numbers

@@ -2,6 +2,13 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: 3D story polished for sponsor demos (v0.3)
+
+- Sponsor-facing copy in `sim/story.html`: no internal file names, every number still labelled "design estimate".
+- New chapter 09 "Adopt a station": three benefits and a founding-site ask, no prices.
+- Readable "Adopted by" plaque with a QR-style panel on the unit, framed in daylight.
+- Deeper, calmer water colour; mobile cards checked at 390 px.
+
 ## 2026-12-16: 3D story simulator and real litter mix
 
 ### Added
