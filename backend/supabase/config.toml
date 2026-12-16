@@ -1,0 +1,13 @@
+# Supabase CLI settings for the WaterHazard backend. Run the CLI from backend/.
+# Only the settings we change are listed; the CLI uses its defaults for the rest.
+
+project_id = "waterhazard"
+
+# The pods have no Supabase login, only their device key (x-device-key), so the
+# platform's JWT check is off and the function checks the key itself.
+[functions.ingest]
+verify_jwt = false
+
+# Called by pg_cron with the x-cron-secret header instead of a JWT.
+[functions.check-silence]
+verify_jwt = false
