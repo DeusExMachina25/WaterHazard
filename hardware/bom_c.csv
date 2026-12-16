@@ -1,0 +1,26 @@
+subsystem,item,qty,unit_price_inr,line_total_inr,price_status,where_to_buy,lead_days_guess,shared_with_v1
+Trap,"PE pipe 200 mm, 2 x 1.2 m floats, capped and foam-filled",1,2800,2800,estimate,"PE pipe dealer, Jeedimetla",3,no
+Trap,"HDPE sheet cage (10 mm), one-way flap fingers, mouth frame",1,3500,3500,estimate,"Plastic sheet dealer, Hyderabad",3,no
+Trap,Extrusion welding of floats and cage,1,2500,2500,estimate,"HDPE tank fabricator, Jeedimetla / IDA Bollaram",5,no
+Trap,"Catch bag, 1 mm mesh",1,400,400,estimate,Fishing-net / mesh supplier,2,yes
+Trap,"Boom arm 3 m (110 mm PE float, 150 mm skirt)",2,1800,3600,estimate,PE pipe dealer + net supplier,3,yes
+Frame,Aluminium angle frame and panel mount (~5 kg),1,2500,2500,estimate,"Aluminium section dealer, Ranigunj",2,no
+Frame,"A4 (316) fasteners, U-bolts, nylon isolators",1,1800,1800,estimate,"Fastener dealer, Ranigunj",1,no
+Mooring,"2 concrete sinkers, galvanised chain, rope, shackles",1,2500,2500,estimate,Hardware store / marine supplier,2,no
+Power,"Solar panel 100 W 12 V, 1010 x 670 mm",1,3700,3700,quoted,Moglix (Odin PCSP100),4,yes
+Power,Victron SmartSolar MPPT 75/15 (VE.Direct data port),1,8006,8006,quoted,Amazon India via price tracker,4,yes
+Power,LiFePO4 battery 12.8 V 12 Ah with BMS,1,3500,3500,estimate,Robu / Quartz / IndiaMART,5,no
+Power,"Fuse, isolator, MC4 leads, tinned cable",1,1500,1500,estimate,Local electrical store,1,no
+Pod,ESP32 development board,1,500,500,estimate,Robu / Robocraze,2,yes
+Pod,A7670C 4G LTE board with antenna,1,1794,1794,quoted,Robocraze,3,yes
+Pod,"4G IoT SIM and data, 6 months",1,1000,1000,estimate,Jio / Airtel IoT plan,2,yes
+Pod,Water temperature probe DS18B20,1,200,200,estimate,Robu / Robocraze,2,yes
+Pod,Turbidity sensor (analog),1,1000,1000,estimate,Robu / Robocraze,2,yes
+Pod,TDS sensor (analog),1,800,800,estimate,Robu / Robocraze,2,yes
+Pod,Ultrasonic fill sensor JSN-SR04T (cage fullness),1,450,450,estimate,Robu,2,yes
+Pod,Tilt sensor (MPU6050) and leak sensor,1,350,350,estimate,Robu,2,yes
+Pod,"Buck converter, terminal board, MOSFET board",1,800,800,estimate,Robu,2,no
+Pod,"IP66 polycarbonate box, vent, glands",1,2500,2500,estimate,Local electronics market,1,yes
+Finish,"Amber marker light, 12-24 V, IP67",1,900,900,estimate,Marine / industrial lighting dealer,3,yes
+Finish,"Sponsor plaque (etched aluminium, QR) and reflective tape",1,1400,1400,estimate,Signage shop,4,yes
+Build,"Sealants, cable ties, tank-test sundries",1,1000,1000,estimate,Various,1,no
