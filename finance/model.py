@@ -1,6 +1,6 @@
 """WaterHazard 18-month cash model (Jan 2027 - Jun 2028).
 
-Implements Decision D12/D14 pricing (+ GST), 60/40 commissioning payment terms,
+Implements Decision D14 pricing (₹1.75 L sponsorship, ₹1.4 L sale) (+ GST), 60/40 commissioning payment terms,
 realistic crew/warranty/insurance/commission reserves, and the Golf/Resort/Marina
 export tier alongside the India CSR & outright-sale business.
 
@@ -27,13 +27,13 @@ FX_INR_PER_USD = 88.0
 GST_RATE = 0.18
 
 # Domestic pricing & terms (D12/D14)
-FEE = 185_000               # Flagship Adopt-a-WaterHazard, year one, per unit (+ GST)
+FEE = 175_000               # Flagship Adopt-a-WaterHazard, year one, per unit (+ GST); founder chose 2026-12-16
 FOUNDING_FEE = 150_000      # Founding 5 pilot/anchor sites (+ GST)
 FOUNDING_UNITS = 5
 UPFRONT = 0.60              # 60% on PO / install, 40% on 30-day commissioning acceptance
 BALANCE_LAG_MONTHS = 1
-SALE_PRICE = 145_000        # outright India unit sale (+ GST)
-MON_FEE = 3_000             # monthly monitoring fee for India sold units (+ GST)
+SALE_PRICE = 140_000        # outright India unit sale (+ GST); founder chose 2026-12-16
+MON_FEE = 2_500             # monthly monitoring fee for India sold units (+ GST); unchanged, rise not approved
 RENTAL = 25_000             # festival rental per unit per event (+ GST)
 
 # Build, install, operations & risk reserves
@@ -199,8 +199,8 @@ def main():
 
     if "--check" in sys.argv:
         glob = run(*SCENARIOS["Global / Premium"])
-        expected_base = dict(cash_in=8_235_000, costs=6_005_830, net=2_229_170, lowest=-448_170)
-        expected_glob = dict(cash_in=23_015_480, costs=10_718_654, net=12_296_826, lowest=-448_170)
+        expected_base = dict(cash_in=7_862_500, costs=5_994_330, net=1_868_170, lowest=-454_170)
+        expected_glob = dict(cash_in=22_642_980, costs=10_707_154, net=11_935_826, lowest=-454_170)
         for label, result, expected in (
             ("Base (India D12)", base, expected_base),
             ("Global / Premium", glob, expected_glob),

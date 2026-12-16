@@ -10,7 +10,7 @@ Read this first. It says where things stand and what to do next. Update it after
 |---|---|---|
 | Product brief and plan | Design v1 | Doc section "Design v1" holds the physics, mechanics, electronics, look, parts and test plan |
 | Product visuals | Done | Product sheet canvas: 3/4 view, elevations, rim detail, colours, plaque |
-| Financial plan | Updated to v1 costs | Base case ₹61.6 lakh in, ₹9.6 lakh net, lowest −₹5.3 lakh in Dec 2027 |
+| Financial plan | Prices set (D14) | ₹1.75L sponsorship / ₹1.4L sale + GST, 60/40 terms, reserves. Base case ₹78.6 lakh in, ₹18.7 lakh net, lowest −₹4.5 lakh in Aug 2027. Sheet, deck and grant outline not yet updated |
 | Market and competition | Analysis done 2026-12-16 | [Page](https://claude.ai/artifact/8W9NrsNVnvqCWd8hDjmmZP): recommends D12 = ₹1.75L + GST with a ₹1.5L founding rate; flags GST and CSR asset rules |
 | Pitch deck | Updated to v1 | Team and contact slides still have [bracketed] placeholders |
 | Parts list | 44 lines, priced | ₹95,496 build and install; ₹1,04,943 all-in; 47% from live quotes |
@@ -22,7 +22,7 @@ Read this first. It says where things stand and what to do next. Update it after
 
 ## Next five actions
 
-1. **Decide prices** (D12): keep ₹1.5 lakh / ₹1.25 lakh, or move to ₹1.75 lakh / ₹1.4 lakh (the market analysis recommends the move, quoted + GST). Then update the sheet's Assumptions and `finance/model.py` together, and add GST, a warranty reserve and insurance to the model.
+1. **Copy the D14 prices** (₹1.75 lakh / ₹1.4 lakh + GST, ₹1.5 lakh founding rate, 60/40 terms) from `finance/model.py` into the sheet's Assumptions, the deck, the founding-site offer and the NIDHI-PRAYAS outline. Decide whether the export tier (US$6,500) is real enough to pitch.
 2. **Get three quotes** for the welded PE100 hull (Jeedimetla / IDA Bollaram) and order the long-lead parts: Jebao pump, Victron charger, 24 V battery, A7670C.
 3. **Push this repo to GitHub** as private repo `waterhazard` and check the CI run goes green (first real ESP32 compile of firmware v1).
 4. **Book T-Works** for a January 2027 build slot and a tank for the float, trim and self-setting rim tests.

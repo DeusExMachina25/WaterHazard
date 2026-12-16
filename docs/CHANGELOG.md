@@ -2,6 +2,13 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Prices set, D14 (branch `claude/project-thread-4401ai`)
+
+### Changed
+- **`finance/model.py`:** brings in PR #12 (60/40 terms, reserves, export tier, GST stress) with the founder's prices instead of #12's: sponsorship ₹1,75,000 (was ₹1,85,000 in #12, ₹1,50,000 on main), sale ₹1,40,000 (#12 ₹1,45,000, main ₹1,25,000), monitoring kept at ₹2,500. `--check` updated: base ₹78.6 lakh in, ₹18.7 lakh net, lowest −₹4.5 lakh (Aug 2027).
+- **DECISIONS D14** rewritten to record the founder's choice; **HANDOFF** and **CONTEXT_PACK** now show the new prices.
+- Still to copy: financial plan sheet, deck, founding-site offer, NIDHI-PRAYAS outline (on PR #1's branch).
+
 ## 2026-12-16: Two agents, one repo (branch `claude/project-thread-4401ai`)
 
 ### Added
