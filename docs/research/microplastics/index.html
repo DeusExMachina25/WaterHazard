@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaterHazard and microplastics</title>
+<meta name="claude:search" content="A research verdict on whether WaterHazard, a solar floating trash skimmer for Indian lakes, should pitch microplastic capture. It covers the physics, competitors worldwide and in India, market size, Indian rules and a low-cost sampling add-on. Calm green and paper report with a particle size ladder diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#12302F;--p:#F6F3EA;--m:#E9A23B;--h:#1E2322;--al:#A9B2AF;
+--bg:light-dark(#F6F3EA,#0f1f1e);--ink:light-dark(#1E2322,#ECE8DC);--soft:light-dark(#4a5452,#b9c1be);--line:light-dark(#d9d3c2,#2c4442);--card:light-dark(#fffdf7,#16302e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}h3{font-size:20px}
+p{max-width:70ch;margin:0 0 1em}a{color:inherit;text-decoration-color:var(--m);text-underline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:var(--p);padding:40px 0 36px}
+header .meta{color:var(--al);font-size:14px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.lede{font-size:18px;color:#dfe5e0}
+.verdict{display:grid;gap:12px;margin-top:22px}
+.verdict div{border-left:4px solid var(--m);padding:4px 0 4px 14px}
+.verdict b{display:block;font-family:Fraunces,serif;font-size:21px;color:#fff}
+.verdict span{color:#cfd7d3;font-size:15px}
+svg text{font-family:"Public Sans",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:1fr}}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.fig{font-family:Fraunces,serif;font-size:44px;line-height:1;color:var(--g)}
+:root[data-theme=dark] .fig{color:var(--m)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{color:var(--m)}}
+.fig small{font-size:18px}
+.note{color:var(--soft);font-size:14px}
+.bars{display:grid;gap:10px;margin:16px 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;background:var(--al);border-radius:3px;position:relative}
+.bar i.hot{background:var(--m)}.bar i.ok{background:var(--g)}
+:root[data-theme=dark] .bar i.ok{background:#5d8c87}
+.bar i em{position:absolute;left:calc(100% + 8px);top:3px;font-style:normal;white-space:nowrap;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px;color:var(--soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--line)}
+.tag.m{background:var(--m);color:#1E2322}
+.steps{counter-reset:s;display:grid;gap:18px}
+.steps>div{background:var(--card);border:1px solid var(--line);padding:18px 20px;border-radius:6px}
+.steps b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
+ol.src{font-size:14px;color:var(--soft);columns:2 340px;column-gap:32px}ol.src li{break-inside:avoid;margin-bottom:6px}
+footer{background:var(--g);color:var(--al);padding:28px 0;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}.bar{grid-template-columns:1fr}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header><div class="w">
+<div class="meta">WaterHazard research · 16 December 2026 · not a decision · all engineering figures are design estimates</div>
+<div class="hero">
+<div>
+<h1>Don't sell microplastic removal. Sell microplastic measurement.</h1>
+<p class="lede">You asked whether pitching microplastic capture would be more viable. On still water, at our power budget, a WaterHazard would keep tens of grams of microplastic a year, not kilos. Nobody in India pays for that, and the claim would be easy to attack. What India lacks is <em>data</em>: there is no national method yet, the pollution board can't test samples itself, and the tribunal is pushing for one.</p>
+<div class="verdict">
+<div><b>No: don't change the pitch to "captures microplastics"</b><span>About 58 g a year per unit in the middle case. Filtering finer needs 3.6 times our spare solar.</span></div>
+<div><b>Yes: add a cheap sampling port and a lab partner</b><span>About ₹8,000 of parts per unit. Quarterly lake microplastic reports, proposed at ₹60,000 a year.</span></div>
+<div><b>Say it honestly: "we stop plastic before it becomes microplastic"</b><span>The same argument The Ocean Cleanup uses. True, and it fits what we already do.</span></div>
+</div>
+</div>
+<svg id="ladder" viewBox="0 0 640 430" role="img" aria-label="Particle size ladder from 1 metre down to 1 micrometre, showing what each method catches">
+</svg>
+</div></div></header>
+
+<nav><div class="w scroll">
+<a href="#physics">Physics</a><a href="#who">Who does it</a><a href="#india">India</a><a href="#market">Market</a><a href="#rules">Rules</a><a href="#money">Money</a><a href="#next">Next steps</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section id="physics"><div class="w">
+<h2>The physics: our rim skims the right layer, but microplastic is light and rare</h2>
+<p>Design A pumps about 6 m³ an hour through a 1 mm bag and skims the top 7 mm of water, where floating polyethylene and polypropylene sit. Those two plastics dominate Indian lake samples, so the rim is in the right place. The problem is quantity. Even a 1 mm fragment weighs about a milligram, and most microplastic pieces are smaller than 1 mm, so they pass straight through our bag.</p>
+<div class="grid3">
+<div><div class="fig">66 m³</div><p class="note">water skimmed a day at 80% pump, 11 hours (from <code>calcs.py</code>)</p></div>
+<div><div class="fig">6–575 g</div><p class="note">microplastic kept a year by the 1 mm bag, low to high case. Middle case 58 g. Estimate; no lake sample yet.</p></div>
+<div><div class="fig">197 g</div><p class="note">algae and debris a day that a 0.3 mm screen on the full flow would collect. It would blind within hours.</p></div>
+</div>
+<h3 style="margin-top:26px">Energy for a 0.3 mm screen on the full pump flow</h3>
+<div class="bars" id="energy"></div>
+<p class="note">Extra electrical load assumes 1.5 m more head across a loading screen and a 25% efficient small pump. Solar surplus is the average-day figure from <code>calcs.py</code>.</p>
+<div class="grid2" style="margin-top:28px">
+<div><h3>Fish and plankton</h3><p>A fine screen on the full flow would trap fish larvae and zooplankton all day. A 2022 University of Plymouth study of a Seabin found about 13 animals caught per day, half of them dead. An intake grille can keep adult fish out, but no grille protects larvae. A small side-stream sampler filters about 5 m³ per sample, less than a tenth of one standard research net tow, which is the accepted scale for scientific sampling.</p></div>
+<div><h3>The passive designs</h3><p><b>C (V-boom drift trap)</b> has no flow through a mesh, so it can't filter. Wind does pile floating particles into a line at the boom tip, which makes it a good place to scoop a sample by hand. <b>E (outfall sock)</b> sits where microfibres from laundry water enter a lake. A fine liner would clog with sewage solids in hours, but a one-hour 0.3 mm sample sock on each service visit would give outfall data that almost nobody in India has.</p></div>
+</div>
+</div></section>
+
+<section id="who"><div class="w">
+<h2>Who does it worldwide: removal happens where water is concentrated, not in lakes</h2>
+<p>The companies that really remove microplastics work at the source, inside washing machines or wastewater plants, where all the water passes through one pipe. The open-water players catch large plastic and talk about microplastics as prevention, or have moved into data.</p>
+<table class="stack"><thead><tr><th>Who</th><th>What it does</th><th>Microplastic claim</th><th>Lesson for us</th></tr></thead><tbody id="world"></tbody></table>
+</div></section>
+
+<section id="india"><div class="w">
+<h2>India: research and method-building, no product for lakes</h2>
+<p>I found no Indian company selling microplastic removal or monitoring for lakes. The work is in labs and research institutes, which makes them partners rather than competitors.</p>
+<table class="stack"><thead><tr><th>Who</th><th>What</th><th>Why it matters to us</th></tr></thead><tbody id="ind"></tbody></table>
+</div></section>
+
+<section id="market"><div class="w">
+<h2>Market: a small, real market in testing; no market in lake removal</h2>
+<div class="grid2">
+<div>
+<div class="fig">US$267M <small>→ $383M by 2030</small></div>
+<p class="note">Global microplastic analysis market, 2025 (MarketsandMarkets, 7.5% a year). Most of it is lab instruments and consumables, bought by environmental agencies, water utilities, food companies and research groups.</p>
+<p>That money goes to labs, not to field equipment. Our share would be the step before the lab: getting a clean, repeatable, well-labelled sample out of a lake every quarter. Today that takes a boat, a net that costs about £2,400 and a field team.</p>
+</div>
+<div>
+<h3>Who might pay us</h3>
+<table class="stack"><thead><tr><th>Buyer</th><th>Would they pay?</th><th>Fit</th></tr></thead><tbody id="buyers"></tbody></table>
+</div>
+</div>
+</div></section>
+
+<section id="rules"><div class="w">
+<h2>Rules: there is no Indian standard yet, and that's the opening</h2>
+<div class="grid2">
+<div>
+<p><b>No test standard.</b> In April 2026 CPCB said India has no standard for sampling or testing microplastics in river or drinking water, and its own lab can't test them. BIS has two standards under review.</p>
+<p><b>Principles only.</b> BIS adopted IS 18998:2025 (the same as ISO 24187:2023). It sets general rules for microplastic analysis, not a method for lake water.</p>
+<p><b>Methods due around late 2027.</b> Under the National Green Tribunal case, CIPET is building freshwater methods, NCSCM marine and NEERI air. CPCB expects about 12 months, then lab-to-lab validation. Next hearing 4 Feb 2027.</p>
+</div>
+<div>
+<p><b>Macroplastic protocol is live.</b> NMCG released a river macroplastic monitoring protocol on 25 Sep 2026 for pieces over 25 mm, including trash barriers and drain outfalls. Our catch log can follow its five categories from day one, at no cost.</p>
+<p><b>No removal mandate.</b> I found no Indian rule that requires or rewards microplastic removal from lakes, and no microplastic line in BRSR reporting. Plastic credit schemes count kilos of collected plastic, where microplastic is negligible.</p>
+<p><b>Claims risk.</b> With no standard, a "removes microplastics" claim on a CSR report can't be verified, and sponsors are wary of greenwashing. A measured, lab-confirmed number is safe.</p>
+</div>
+</div>
+</div></section>
+
+<section id="money"><div class="w">
+<h2>Money: a small, high-margin add-on, and a bigger option once methods land</h2>
+<p>These are proposals in <code>finance/microplastics_addon.py</code>, not in the base case, and no existing price changes. The prices are yours to decide.</p>
+<div class="grid3">
+<div><div class="fig">₹60,000</div><p class="note">proposed yearly price per site: four quarterly samples, lab count and polymer type, a page in the sponsor's report and open data</p></div>
+<div><div class="fig">₹40,000</div><p class="note">margin per site per year after lab (₹4,000 a sample est.) and field cost (₹1,000). Year one ₹32,000 after the ₹8,000 kit.</p></div>
+<div><div class="fig">₹3.1 lakh</div><p class="note">net over the 18-month plan if 30% of base-case sponsors add it and one research group buys 12 samples. About US$3,400.</p></div>
+</div>
+<p style="margin-top:18px">On its own it won't move the US$250k goal much. It is worth doing because it costs almost nothing to add, makes the monthly report richer than any competitor's, and sets us up as the field sampling network when the national method arrives. Then state boards will need samples from hundreds of water bodies, and we would already have units sitting on them. Lab cost is the biggest unknown: quotes range from ₹500 (an unverified Kolkata listing) to about ₹45,000 at an EU lab.</p>
+</div></section>
+
+<section id="next"><div class="w">
+<h2>What to do next</h2>
+<div class="steps">
+<div><b>Keep the pitch; add one honest line</b>"Every bottle we catch is a bottle that won't break into microplastic, and each unit samples the lake for microplastics every quarter." Don't claim removal.</div>
+<div><b>Find a lab partner in Hyderabad</b>CSIR-NGRI is already running a microplastic study at the Jawahar Nagar dumpsite (2023–26). CIPET leads the national freshwater method. A joint sampling study on our pilot lake could also unlock research funding through an institution.</div>
+<div><b>Tank-test a sampler port with the prototype</b>A tee, valve, flow meter and 0.3 mm stainless sieve cup on design A's outlet, about ₹8,000 of parts (estimate). It's a bolt-on, so the frozen design doesn't change. Measure flow, clogging and how many particles one composite holds.</div>
+</div>
+</div></section>
+
+<section id="sources"><div class="w">
+<h2>Sources</h2>
+<ol class="src" id="src"></ol>
+<p class="note">Engineering numbers: <code>engineering/microplastics.py</code> (uses the frozen v1 pump model in <code>calcs.py</code>). Money: <code>finance/microplastics_addon.py</code>. Both on branch <code>claude/project-thread-b5h1om</code>. Every figure marked est. is my estimate.</p>
+</div></section>
+
+<footer><div class="w">WaterHazard · solar floating trash skimmer and water station · Hyderabad</div></footer>
+
+<script>{
+const esc=s=>s;
+const world=[
+["Seabin (Australia)","Fixed floating bin in marinas, pumped, mains power","Says it catches pieces down to 0.5 mm; sells A$5k–15k/yr sponsor packages","Micro claims attract scrutiny; a 2022 Plymouth study counted bycatch. Seabin's money now comes from data contracts."],
+["The Ocean Cleanup (NL)","Interceptors at river mouths, now in Mumbai","Targets plastic over 15 mm, to stop it breaking down","Frames removal of big plastic as microplastic prevention. We can say the same."],
+["The Great Bubble Barrier (NL)","Bubble curtain across rivers","About 86% of surface plastic; no microplastic size given","Needs a flowing river and a compressor. Not for still lakes."],
+["PolyGone Systems (US)","Plant-like 'Polypods' at wastewater plants","Over 98% in the lab; commercial data not yet public","Raised US$4M seed (Feb 2026), first plant install Oct 2026. Sells monitoring and filtration together."],
+["Matter (UK)","Retrofit filter for washing machines","97% down to 10 µm, sold in 11 countries","Catch at the source, where water flows through one pipe."],
+["PlanetCare (Slovenia)","Washing machine microfibre filter, returnable cartridges","Filters microfibres from each wash","Subscription cartridges: recurring revenue from a filter."],
+["Wasser 3.0 (Germany)","Chemical clumping of microplastics in wastewater","EU-funded removal at treatment plants","Needs dosing and a treatment tank."],
+["Plastic Fischer, Fishy Filaments","River trash barriers in India; recycled fishing-net filament","Neither removes microplastics","Prevention and recycling stories, not capture."]];
+const ind=[
+["CPCB and BIS","No standard; CPCB can't test in-house; BIS reviewing two standards","The gap a sampling network fills"],
+["CIPET, NCSCM, NEERI","Building national methods under the NGT case (about 12 months from Oct 2026)","Partner early so our sampler matches the method"],
+["CSIR-NGRI, Hyderabad","Microplastic study around the Jawahar Nagar dumpsite, 2023–26, ₹31.9 lakh","Nearest research lab: first call for a lab partner"],
+["IIT Kharagpur and others","Dal Lake, Vellayani, Chennai lake studies; urban lakes rich in fibres near drains","Shows outfalls carry the fibres: our design E sits there"],
+["Mansar and Sukhna lake study (2026)","5–120 particles a litre, mostly PE and PS","Floating plastics dominate: our rim skims the right layer"],
+["SGS India, smaller labs","ISO 24187-aligned testing; one listing at ₹500 a sample","Lab costs exist; quality varies"],
+["Plas-Stick (Earth Prize 2026)","Students' tamarind-based coagulant","Early-stage idea, not a product"]];
+const buyers=[
+["CSR sponsors","Maybe, as part of a report","Good"],
+["Researchers","Yes, per sample","Good"],
+["State boards / NMCG","After methods land","Later"],
+["Municipalities","Unlikely to pay","Weak"],
+["Removal per gram","No buyer found","None"]];
+const src=[
+["CPCB: India lacks standards to test microplastics (Deccan Herald, Apr 2026)","https://www.deccanherald.com/india/india-lacks-standards-to-test-microplastics-cpcb-3981942"],
+["NGT gives CPCB eight weeks on microplastic protocol (Devdiscourse/ANI, 7 Nov 2026)","https://www.devdiscourse.com/article/headlines/4003213-ngt-gives-cpcb-eight-weeks-to-report-progress-on-national-microplastics-detection-protocol"],
+["BIS Standard of the month, IS 18998:2025","https://www.bis.gov.in/wp-content/uploads/2025/07/Standard-of-the-month-June-2025.pdf"],
+["NMCG river plastic monitoring framework (Tribune, Oct 2026)","https://www.tribuneindia.com/news/india/nmcg-rolls-out-framework-to-monitor-plastic-pollution-in-rivers"],
+["Evaluating the performance of the Seabin (Plymouth, 2022)","https://pearl.plymouth.ac.uk/handle/10026.1/19934"],
+["Seabin: how it works","https://seabin.io/how-it-works"],["Seabin: partnership pricing","https://seabin.io/pricing"],
+["The Ocean Cleanup: which sizes can you capture","https://theoceancleanup.com/faq/which-sizes-of-plastic-can-your-system-capture/"],
+["Great Bubble Barrier intercepting 86% (Optimist Daily, 2026)","https://www.optimistdaily.com/2026/08/the-great-bubble-barrier-bubble-curtains-are-intercepting-86-percent-of-river-plastic/"],
+["PolyGone at Atlantic County wastewater plant (WWD, Oct 2026)","https://www.wwdmag.com/wastewater-treatment/news/55414451/atlantic-county-installs-microplastics-removal-technology-at-wastewater-plant"],
+["PolyGone raises US$4M seed (Feb 2026)","https://icorpsnortheasthub.org/news/2026/polygone-systems-raises-4m-seed-round-scale-microplastic-monitoring-and-removal"],
+["Washing machine microplastic filters in the EU (Euronews, Jul 2026)","https://www.euronews.com/2026/07/06/microplastic-filters-for-washing-machines-could-soon-be-mandatory-in-the-eu-how-do-they-wo"],
+["PlanetCare","https://planetcare.org"],
+["Wasser 3.0 (EU Horizon project)","https://projects.research-and-innovation.ec.europa.eu/en/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/eu-missions-horizon-europe/restore-our-ocean-and-waters/innovative-microplastic-removal-technology-wasser-30-pe-xr"],
+["Microplastic analysis market (MarketsandMarkets)","https://www.marketsandmarkets.com/PressReleases/microplastic-analysis.asp"],
+["Mansar and Sukhna lakes microplastics (RSC Env. Sci. Advances, 2026)","https://pubs.rsc.org/en/content/articlehtml/2026/va/d5va00475f"],
+["Rains and wastewater send microplastics into city lakes (Mongabay India, 2025)","https://india.mongabay.com/2025/10/how-excess-rains-and-poor-wastewater-management-send-microplastics-into-city-lakes/"],
+["CSIR-NGRI Jawahar Nagar microplastic study","https://www.indiascienceandtechnology.gov.in/research/study-microplastic-pollution-freshwater-system-around-municipal-solid-waste-dumpsite-greater"],
+["SGS India microplastics testing","https://www.sgs.com/en-in/services/microplastics-testing"],
+["Microplastics analysis ₹500 a sample (IndiaMART listing)","https://m.indiamart.com/proddetail/microplastics-analysis-2853701767273.html"],
+["Measurlabs micro-Raman water analysis, €390 a sample","https://measurlabs.com/products/microplastics-in-water-and-wastewater-micro-raman/"],
+["Manta trawl net, £2,416 (NHBS)","https://nhbs.com/manta-trawl-net"],
+["Plas-Stick wins Earth Prize 2026 (The Logical Indian)","https://thelogicalindian.com/indian-teens-win-global-praise-for-tamarind-based-water-microplastic-removal-solution/"]];
+const row=r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+document.getElementById('world').innerHTML=world.map(row).join('');
+document.getElementById('ind').innerHTML=ind.map(row).join('');
+document.getElementById('buyers').innerHTML=buyers.map(b=>'<tr><td>'+b[0]+'</td><td>'+b[1]+'</td><td><span class="tag'+(b[2]==='Good'?' m':'')+'">'+b[2]+'</span></td></tr>').join('');
+document.getElementById('src').innerHTML=src.map(s=>'<li><a href="'+s[1]+'">'+s[0]+'</a></li>').join('');
+const en=[["Spare solar, average day",297,"ok"],["Skimming today",399,""],["Extra for a 0.3 mm screen",1074,"hot"]];
+const mx=1074;
+document.getElementById('energy').innerHTML=en.map(e=>'<div class="bar"><span>'+e[0]+'</span><div style="padding-right:90px"><i class="'+e[2]+'" style="width:'+(e[1]/mx*100)+'%"><em>'+e[1]+' Wh/day</em></i></div></div>').join('');
+// size ladder
+const svg=document.getElementById('ladder');
+const lv=[["1 m","bottles, bags, thermocol"],["10 cm",""],["1 cm","caps, wrappers"],["1 mm","fragments, pellets"],["0.1 mm","fibres"],["10 µm","lab limit"],["1 µm",""]];
+const x0=150,top=50,h=350,step=h/(lv.length-1),L=2.301,S=3.523;
+let s='<rect x="0" y="0" width="640" height="430" rx="8" fill="#0e2726"/>';
+s+='<text x="20" y="28" fill="#A9B2AF" font-size="13">Particle size (log scale), and what catches it</text>';
+s+='<rect x="'+(x0-6)+'" y="'+(top+L*step)+'" width="12" height="'+(h-L*step)+'" fill="#E9A23B" opacity=".35"/>';
+lv.forEach((l,i)=>{const y=top+i*step;s+='<line x1="'+(x0-6)+'" x2="'+(x0+6)+'" y1="'+y+'" y2="'+y+'" stroke="#A9B2AF"/><text x="'+(x0-14)+'" y="'+(y+5)+'" text-anchor="end" fill="#F6F3EA" font-size="14" font-weight="600">'+l[0]+'</text>';if(l[1])s+='<text x="'+(x0+16)+'" y="'+(y+5)+'" fill="#A9B2AF" font-size="12">'+l[1]+'</text>';});
+const y5=top+L*step;
+s+='<line x1="'+(x0-40)+'" x2="300" y1="'+y5+'" y2="'+y5+'" stroke="#E9A23B" stroke-dasharray="3 3"/><text x="'+(x0+16)+'" y="'+(y5+17)+'" fill="#E9A23B" font-size="12" font-weight="700">5 mm: microplastic below</text>';
+s+='<line x1="'+x0+'" x2="'+x0+'" y1="'+top+'" y2="'+(top+h)+'" stroke="#A9B2AF"/>';
+const sp=(a,b,lab,col,x,sub)=>{const y1=top+a*step,y2=top+b*step;return '<rect x="'+x+'" y="'+y1+'" width="16" height="'+(y2-y1)+'" rx="8" fill="'+col+'"/><text x="'+(x+24)+'" y="'+(y1+(y2-y1)/2)+'" fill="#F6F3EA" font-size="13" font-weight="700">'+lab+'</text><text x="'+(x+24)+'" y="'+(y1+(y2-y1)/2+17)+'" fill="#A9B2AF" font-size="12">'+sub+'</text>';};
+s+=sp(0,3,"WaterHazard 1 mm bag","#F6F3EA",340,"what we sell today");
+s+=sp(L+0.04,S,"0.3 mm sampler port","#E9A23B",340,"proposed: a sample, not removal");
+s+=sp(S+0.04,5,"Partner lab","#A9B2AF",340,"counts and polymer type");
+svg.innerHTML=s;
+}</script>
+</body></html>

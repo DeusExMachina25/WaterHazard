@@ -2,6 +2,13 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Microplastics research (not a decision)
+
+### Added
+- `docs/research/microplastics/index.html` ([page](https://claude.ai/artifact/G7qJJU4DRd8GwPPwybey7J)): should WaterHazard pitch microplastic capture? Verdict: no to removal claims, yes to a cheap sampling add-on.
+- `engineering/microplastics.py`: design-estimate physics. The 1 mm bag keeps about 58 g of microplastic a year in the middle case (6–575 g range); a 0.3 mm screen on the full flow needs about 1,074 Wh/day extra against 297 Wh spare solar; a side-stream sampler takes 4.8 m³ per composite.
+- `finance/microplastics_addon.py`: PROPOSED "MicroWatch" add-on at ₹60,000/site/year (not decided, not in the base case). About ₹3.1 lakh net over 18 months.
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added

@@ -12,6 +12,7 @@ Read this first. It says where things stand and what to do next. Update it after
 | Product visuals | Done | Product sheet canvas: 3/4 view, elevations, rim detail, colours, plaque |
 | Financial plan | Updated to v1 costs | Base case ₹61.6 lakh in, ₹9.6 lakh net, lowest −₹5.3 lakh in Dec 2027 |
 | Market and competition | Analysis done 2026-12-16 | [Page](https://claude.ai/artifact/8W9NrsNVnvqCWd8hDjmmZP): recommends D12 = ₹1.75L + GST with a ₹1.5L founding rate; flags GST and CSR asset rules |
+| Microplastics | Research done 2026-12-16 | [Page](https://claude.ai/artifact/G7qJJU4DRd8GwPPwybey7J): don't claim removal; proposed sampling add-on (price undecided) |
 | Pitch deck | Updated to v1 | Team and contact slides still have [bracketed] placeholders |
 | Parts list | 44 lines, priced | ₹95,496 build and install; ₹1,04,943 all-in; 47% from live quotes |
 | Engineering model | Done | `engineering/calcs.py`; CI runs it |
