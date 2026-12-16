@@ -2,7 +2,7 @@
 
 An interactive browser simulation of the four structural options (A barrel weir, B long mesh sock, C passive V-boom drift trap, D lifting belt) working on still water, plus a headless Python twin for CI.
 
-**Live page:** https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v
+**Live pages:** [3D story and lab](https://claude.ai/artifact/9pA8Xny6UuRHiwuj4vs1Qr) (`story.html`, sponsor demo) · [2D design lab](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v) (`index.html`, engineering view)
 
 It is a **design-estimate tool, not CFD**. It shows how the designs compare and why, not what a real unit will catch. Every capture chance, waste mix and site figure is a labelled guess until the catch survey and the tank tests replace it.
 
@@ -22,7 +22,13 @@ It is a **design-estimate tool, not CFD**. It shows how the designs compare and 
 | `reference.json` | Generated: 12 scenarios the browser model must reproduce. |
 | `model.js` | The same model in JavaScript, used by the page. |
 | `test_model.cjs` | CI: `model.js` must match `reference.json` within 2%. |
-| `index.html` | The page. |
+| `index.html` | The 2D design lab. |
+| `story.html` | The 3D scroll story (8 chapters) ending in an interactive 3D lab. Uses the same model. |
+| `vendor/` | three.js r128 and OrbitControls (MIT), vendored so the 3D page works offline and on any host. |
+
+## Real litter mix
+
+The "Real litter mix (TACO data)" preset comes from 3,599 TACO litter crops (CC BY 4.0, doi 10.5281/zenodo.3587843) prepared in the founder's WasteI sorting project (WasteOS datasets): plastic 58.6%, metal 14.0%, cigarette 7.1%, cardboard 6.9%, paper 6.8%, glass 5.3%. It is a measured composition but of mostly land litter, and it gives counts, not density or mass. Glass is modelled as sinking, so it never reaches a surface skimmer. How plastic splits into bottles, film and wrappers is an assumption.
 
 ## Run it
 

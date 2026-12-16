@@ -93,6 +93,33 @@
   {
    "cond": {
     "design": "A",
+    "mix": "litter",
+    "days": 2
+   },
+   "days": [
+    {
+     "kg": 1.55782,
+     "items": 110.347,
+     "pv_wh": 815.985,
+     "load_wh": 555.56,
+     "end_soc": 0.780308,
+     "pump_h": 12.0,
+     "visits": 0
+    },
+    {
+     "kg": 0.98479,
+     "items": 69.6866,
+     "pv_wh": 775.186,
+     "load_wh": 555.56,
+     "end_soc": 0.775741,
+     "pump_h": 12.0,
+     "visits": 1
+    }
+   ]
+  },
+  {
+   "cond": {
+    "design": "A",
     "mix": "ghat",
     "season": "monsoon",
     "wind": 0.5,
@@ -209,6 +236,33 @@
     {
      "kg": 6.17554,
      "items": 410.194,
+     "pv_wh": 775.186,
+     "load_wh": 555.56,
+     "end_soc": 0.775741,
+     "pump_h": 12.0,
+     "visits": 1
+    }
+   ]
+  },
+  {
+   "cond": {
+    "design": "B",
+    "mix": "litter",
+    "days": 2
+   },
+   "days": [
+    {
+     "kg": 1.83391,
+     "items": 128.433,
+     "pv_wh": 815.985,
+     "load_wh": 555.56,
+     "end_soc": 0.780308,
+     "pump_h": 12.0,
+     "visits": 0
+    },
+    {
+     "kg": 1.14454,
+     "items": 80.1565,
      "pv_wh": 775.186,
      "load_wh": 555.56,
      "end_soc": 0.775741,
@@ -347,6 +401,33 @@
   {
    "cond": {
     "design": "C",
+    "mix": "litter",
+    "days": 2
+   },
+   "days": [
+    {
+     "kg": 1.83172,
+     "items": 110.326,
+     "pv_wh": 122.398,
+     "load_wh": 39.2,
+     "end_soc": 0.92675,
+     "pump_h": 0.0,
+     "visits": 0
+    },
+    {
+     "kg": 1.13326,
+     "items": 68.2572,
+     "pv_wh": 116.278,
+     "load_wh": 39.2,
+     "end_soc": 0.92666,
+     "pump_h": 0.0,
+     "visits": 1
+    }
+   ]
+  },
+  {
+   "cond": {
+    "design": "C",
     "mix": "ghat",
     "season": "monsoon",
     "wind": 0.5,
@@ -463,6 +544,33 @@
     {
      "kg": 4.51144,
      "items": 127.165,
+     "pv_wh": 775.186,
+     "load_wh": 264.2,
+     "end_soc": 0.916709,
+     "pump_h": 12.0,
+     "visits": 1
+    }
+   ]
+  },
+  {
+   "cond": {
+    "design": "D",
+    "mix": "litter",
+    "days": 2
+   },
+   "days": [
+    {
+     "kg": 0.985407,
+     "items": 58.7586,
+     "pv_wh": 815.985,
+     "load_wh": 264.2,
+     "end_soc": 0.917332,
+     "pump_h": 12.0,
+     "visits": 0
+    },
+    {
+     "kg": 0.614166,
+     "items": 36.6221,
      "pv_wh": 775.186,
      "load_wh": 264.2,
      "end_soc": 0.916709,

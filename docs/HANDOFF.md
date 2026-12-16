@@ -15,7 +15,7 @@ Read this first. It says where things stand and what to do next. Update it after
 | Pitch deck | Updated to v1 | Team and contact slides still have [bracketed] placeholders |
 | Parts list | 44 lines, priced | ₹95,496 build and install; ₹1,04,943 all-in; 47% from live quotes |
 | Engineering model | Done | `engineering/calcs.py`; CI runs it |
-| Design simulator | v0.1, 2026-12-16 | [Page](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v): designs A–D on water with waste types, solar day and a side-by-side week. `engineering/simulate.py` + `sim/`; CI checks it matches `calcs.py`. Capture chances and waste mixes are guesses until the catch survey and tank tests |
+| Design simulator | v0.2, 2026-12-16 | [3D story + lab](https://claude.ai/artifact/9pA8Xny6UuRHiwuj4vs1Qr) (sponsor demo) and [2D lab](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v). `engineering/simulate.py` + `sim/`; CI checks it matches `calcs.py`. Real litter mix from TACO (via WasteI); capture chances and density are still guesses until the catch survey and tank tests |
 | Hardware | Not started | Build at T-Works, Jan–Feb 2027 |
 | Firmware | v1.0.0 written, untested | Compiles on a laptop against stub headers; CI compiles it for the ESP32 |
 | Backend | Schema v1 draft | No Supabase project yet; ingest function not written |

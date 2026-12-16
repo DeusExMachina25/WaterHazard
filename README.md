@@ -10,7 +10,7 @@ Working name. Built in Hyderabad. Status: **design v1 (Dock) frozen, prototype n
 | Financial plan (parts list, unit economics, 18-month model) | [WaterHazard sheet](https://claude.ai/artifact/PCFSPZvTZDtGAM2Y3sTcqv) |
 | Pitch deck | [WaterHazard deck](https://claude.ai/artifact/A6y7gSrMhhseM5nZMgZME7) |
 | Product sheet: v1 look and drawings | [WaterHazard v1 product sheet](https://claude.ai/artifact/KYSdkp8EF5LQjMhC3AUNvf) |
-| Design simulator: designs A–D on the water, waste, solar day | [Simulator page](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v) · [sim/](sim/README.md) |
+| Design simulator: designs A–D on the water, waste, solar day | [3D story](https://claude.ai/artifact/9pA8Xny6UuRHiwuj4vs1Qr) · [2D lab](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v) · [sim/](sim/README.md) |
 | Full context for a new chat or agent | [docs/CONTEXT_PACK.md](docs/CONTEXT_PACK.md) |
 
 ## What's in this repo

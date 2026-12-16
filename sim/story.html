@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterHazard on the water</title>
+<meta name="claude:search" content="A scroll-driven 3D story of a solar floating trash skimmer on an Indian lake: dawn on the water, what litter floats there from real dataset counts, how the self-setting rim works, a solar day, four structural designs and a week compared, ending in an interactive 3D lab. Deep green, paper and marigold, cinematic and calm, like a product film you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--green:#12302F;--paper:#F6F3EA;--gold:#E9A23B;--hull:#1E2322;--alu:#A9B2AF;
+--card:light-dark(rgba(246,243,234,.94),rgba(14,30,29,.9));--ink:light-dark(#1E2322,#F1EEE4);--soft:light-dark(#4f5a58,#b5bfbc);--line:light-dark(#d9d2c0,#2c4341)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0c1a1a;color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .35em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,84px);color:var(--paper)}
+h2{font-size:clamp(28px,3.4vw,44px)}
+p{margin:.5em 0}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+#veil{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(8,20,20,.42),rgba(8,20,20,0) 46%)}
+main{position:relative;z-index:2}
+.ch{min-height:150vh;padding:22vh 0 0;display:flex;align-items:flex-start}
+.ch.short{min-height:120vh}
+.card{position:sticky;top:16vh;margin-left:clamp(16px,6vw,96px);width:min(460px,calc(100vw - 32px));background:var(--card);border-radius:18px;padding:26px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.card .k{font-size:14px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.card p{color:var(--soft)}
+.card p b{color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.big div{border-top:2px solid var(--gold);padding-top:8px}
+.big b{display:block;font-family:Fraunces,serif;font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.big small{font-size:13px;color:var(--soft)}
+.hero{min-height:120vh;padding:0;align-items:center}
+.hero .in{margin-left:clamp(16px,6vw,96px);max-width:760px;padding-top:10vh}
+.hero p{color:#dfe8e5;font-size:19px;max-width:44ch}
+.chip{display:inline-block;font-size:13px;padding:4px 11px;border-radius:99px;background:var(--gold);color:var(--hull);font-weight:600;margin-right:6px}
+.cue{margin-top:28px;color:#cfdcd8;font-size:14px}
+.cue i{display:inline-block;width:1px;height:38px;background:var(--gold);vertical-align:middle;margin-right:10px;animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
+.bars{display:grid;gap:7px;margin-top:14px}
+.bar{display:grid;grid-template-columns:8.4em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:10px;border-radius:5px;background:light-dark(#e6dfcf,#203735);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+.gauge{display:flex;gap:14px;align-items:center;margin-top:14px}
+.gauge .bt{flex:1;height:14px;border-radius:7px;background:light-dark(#e6dfcf,#203735);overflow:hidden}
+.gauge .bt i{display:block;height:100%;background:var(--gold);transition:width .2s}
+.mode{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:7px;background:var(--green);color:var(--paper)}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:10px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#d9e3df;font-size:13px;min-height:28px}
+.rail button span{opacity:0;transition:opacity .3s;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rail button:hover span,.rail button:focus-visible span,.rail button[aria-current=true] span{opacity:1}
+.rail button i{width:9px;height:9px;border-radius:50%;border:1.5px solid #d9e3df;display:block}
+.rail button[aria-current=true] i{background:var(--gold);border-color:var(--gold)}
+.rail button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+#lab{min-height:100vh;padding:0}
+.labui{position:sticky;top:0;height:100vh;pointer-events:none;display:grid;grid-template-columns:330px 1fr;gap:18px;padding:18px}
+.panel{pointer-events:auto;background:var(--card);border-radius:16px;padding:16px 18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.panel h2{font-size:28px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 2px;min-height:48px;cursor:pointer;line-height:1.15}
+.seg button b{display:block;font-family:Fraunces,serif;font-size:19px}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+label{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);gap:8px}
+label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px;margin:0 0 6px}
+select{width:100%;font:inherit;font-size:16px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:4px 0 10px}
+select option{color:#1E2322}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats div{border-top:1px solid var(--line);padding-top:6px}
+.stats b{display:block;font-family:Fraunces,serif;font-size:24px;line-height:1.1}
+.stats small{font-size:12.5px;color:var(--soft)}
+.hint{pointer-events:none;align-self:end;justify-self:end;color:#e3ebe8;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+a{color:inherit}
+footer{position:relative;z-index:2;background:var(--green);color:#cfdcd8;font-size:13px;padding:22px clamp(16px,6vw,96px) 28px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#loading{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0c1a1a;color:#cfdcd8;font-size:14px;transition:opacity .6s}
+@media(max-width:820px){
+ #veil{background:linear-gradient(0deg,rgba(8,20,20,.5),rgba(8,20,20,0) 55%)}
+ .card{top:auto;bottom:16px;margin:0 16px;position:sticky}
+ .ch{align-items:flex-end;padding:0 0 6vh;min-height:140vh}
+ .ch .card{margin-top:85vh;max-height:56vh;overflow:auto;padding:18px 18px 16px}
+ .card h2{font-size:25px}.card p{font-size:15px}.bar{grid-template-columns:7.4em minmax(0,1fr) 3em;font-size:13px}
+ .ch.hero{align-items:center;padding:0}.hero .in{padding:0 16px}.hero p{font-size:17px}
+ .rail{display:none}
+ .labui{grid-template-columns:1fr;align-content:end}
+ .panel{max-height:52vh}
+ .big b{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<div id="loading">Filling the lake…</div>
+<canvas id="gl" aria-label="3D scene of a floating solar trash skimmer on a lake"></canvas>
+<div id="veil"></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main>
+ <section class="ch hero" data-name="Dawn">
+  <div class="in">
+   <h1>A lake corner, six in the morning.</h1>
+   <p>Every night, wind and drains push floating litter into the same quiet corners of Indian lakes, ghats and temple tanks. This is the story of a small solar station built to sit there and take it out, told with our own engineering model.</p>
+   <div><span class="chip">Simulation</span><span class="chip" style="background:transparent;border:1px solid #6f8a86;color:#dfe8e5;font-weight:500">Every figure is a design estimate</span></div>
+   <div class="cue"><i></i>Scroll</div>
+  </div>
+ </section>
+
+ <section class="ch" data-name="What floats">
+  <div class="card">
+   <div class="k">01 · The waste</div>
+   <h2>Six in ten pieces are plastic.</h2>
+   <p>We counted 3,599 pieces of real litter photographed where people dropped it. Most of it floats. Glass sinks, so no surface skimmer will ever see it.</p>
+   <div class="bars" id="mixBars"></div>
+   <p class="src">Source: TACO litter dataset (CC BY 4.0), prepared in our WasteI sorting project. It records what litter is made of, not how much floats per square metre; that part of the model is still a guess.</p>
+  </div>
+ </section>
+
+ <section class="ch" data-name="The station">
+  <div class="card">
+   <div class="k">02 · Meet the station</div>
+   <h2>Civic furniture for still water.</h2>
+   <p>Two foam-filled pipe floats, a 500 mm barrel in between, and a green roof carrying <b>two 100 W panels</b>. It hangs on a jetty post and rides up and down with the water.</p>
+   <div class="big"><div><b id="sMass">121</b><small>kg in all</small></div><div><b id="sDraft">125</b><small>mm draft</small></div><div><b id="sFree">190</b><small>mm freeboard</small></div></div>
+  </div>
+ </section>
+
+ <section class="ch" data-name="The rim">
+  <div class="card">
+   <div class="k">03 · The rim sets itself</div>
+   <h2>It skims the top seven millimetres.</h2>
+   <p>The pump empties the barrel faster than water can refill it. The unit gets lighter, rises, and the rim settles just under the surface, so only the thin top layer, where litter floats, spills in. No float switch, no sensor: <b>buoyancy does the adjusting</b>.</p>
+   <div class="big"><div><b id="rInside">0</b><small>mm inside level drops</small></div><div><b id="rRise">0</b><small>mm the unit rises</small></div><div><b id="rSkim">25</b><small>mm the rim sits under</small></div></div>
+   <p class="src">Movement in the scene is drawn four times larger so you can see it.</p>
+  </div>
+ </section>
+
+ <section class="ch" data-name="Drift">
+  <div class="card">
+   <div class="k">04 · Trash has to arrive</div>
+   <h2>The wind is the conveyor belt.</h2>
+   <p>Surface litter drifts at about 3% of the wind speed. A 3 m boom widens the catch, and the pumping rim pulls in whatever comes within about half a metre. What reaches the rim mostly gets in; bottles ride deep and sometimes hang on the edge.</p>
+   <div class="big"><div><b id="dCaught">0</b><small>items caught by <span id="dClock">11:00</span></small></div><div><b id="dKg">0.0</b><small>kg in the basket</small></div><div><b id="dRate">0%</b><small>of what drifted to it</small></div></div>
+   <p class="src">Counts come from the model for an average day with the real litter mix; the moving pieces are drawn denser so you can see them.</p>
+  </div>
+ </section>
+
+ <section class="ch" data-name="The sun">
+  <div class="card">
+   <div class="k">05 · A day on sunlight</div>
+   <h2>The sun decides the shift.</h2>
+   <p>Skimming runs 07:00 to 18:00, an hour longer if the battery is nearly full. If it ever drops to 30%, the pump waits until the charger says the battery is nearly full again.</p>
+   <div class="big"><div><b id="eClock">06:00</b><small>simulated time</small></div><div><b id="ePv">0</b><small>W from the roof</small></div><div><b id="eWh">0</b><small>Wh in today</small></div></div>
+   <div class="gauge"><span class="mode" id="eMode">Idle</span><div class="bt"><i id="eSoc"></i></div><span id="eSocT">70%</span></div>
+   <p class="src">Average Hyderabad day: about 816 Wh in, 519 Wh used (engineering/calcs.py).</p>
+  </div>
+ </section>
+
+ <section class="ch" data-name="Four designs">
+  <div class="card">
+   <div class="k">06 · Four ways to catch it</div>
+   <h2 id="fTitle">A · Barrel weir</h2>
+   <p id="fText"></p>
+   <div class="big"><div><b id="fCost">₹88k</b><small>unit, estimate</small></div><div><b id="fKg">–</b><small>kg a day, real litter mix</small></div><div><b id="fW">–</b><small>Wh used a day</small></div></div>
+  </div>
+ </section>
+
+ <section class="ch" data-name="A week">
+  <div class="card">
+   <div class="k">07 · A week, side by side</div>
+   <h2 id="wTitle">Same lake, same week.</h2>
+   <p id="wText"></p>
+   <div class="bars" id="wBars"></div>
+   <p class="src">Simulated sample week with the real litter mix: day 4 is calm and cloudy, day 7 gusty. Design estimates, not test results.</p>
+  </div>
+ </section>
+
+ <section class="ch" data-name="Sponsors">
+  <div class="card">
+   <div class="k">08 · What a sponsor gets</div>
+   <h2>A station with a name on it, and the numbers to prove it.</h2>
+   <p>An etched plaque with a QR code, a live page, and a monthly report: hours skimmed, kilos removed, battery health and every emptying logged by the crew.</p>
+   <p><b>Next, from our WasteI project:</b> a small camera over the basket that counts what was caught by type, so a sponsor's CSR report says "measured", not "estimated". Planned, not built.</p>
+   <div class="big"><div><b id="pKg">–</b><small>kg a month, simulated</small></div><div><b id="pH">–</b><small>hours skimming</small></div><div><b id="pV">–</b><small>crew visits</small></div></div>
+  </div>
+ </section>
+
+ <section id="lab" data-name="Lab">
+  <div class="labui">
+   <div class="panel" id="panel">
+    <h2>Your turn.</h2>
+    <p style="color:var(--soft);font-size:14px;margin-top:0">Drag to orbit, pinch or scroll the scene to zoom. The day runs on the same model as the story.</p>
+    <div class="seg" id="dsg"></div>
+    <label for="lMix">Waste mix</label><select id="lMix"></select>
+    <label for="lWind">Mean wind <b id="lWindV"></b></label><input type="range" id="lWind" min="0" max="8" step="0.5">
+    <label for="lDir">Wind angle to the mouth <b id="lDirV"></b></label><input type="range" id="lDir" min="0" max="180" step="5">
+    <label for="lSeason">Season</label><select id="lSeason"></select>
+    <label for="lSpeed">Speed <b id="lSpeedV"></b></label><input type="range" id="lSpeed" min="0" max="3" step="1" value="1">
+    <div class="stats" id="lStats"></div>
+    <p class="src">Engineering view with every assumption: <a href="index.html">the 2D design lab</a>.</p>
+   </div>
+   <div class="hint" id="hint">Drag to look around</div>
+  </div>
+ </section>
+</main>
+<footer>WaterHazard · Hyderabad · simulation v0.2, 16 December 2026. Physics from engineering/calcs.py; daily catch and energy from engineering/simulate.py. A design-estimate tool, not a fluid-dynamics model: capture chances, waste density and designs B–D are estimates until bench and tank tests. Litter composition: TACO (Proença &amp; Simões, CC BY 4.0). 3D: three.js (MIT).</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="params.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const P = window.WH_PARAMS, M = WHModel.create(P), T = THREE;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DES = P.designs, WASTE = P.waste, WK = Object.keys(WASTE);
+const fmtH = h => { const m = Math.floor(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const MODE_TXT = {skim: 'Skimming', aerate: 'Aerating', idle: 'Idle', hold: 'Battery hold', storm: 'Storm hold'};
+const POS = {A: 0, B: 14, C: 28, D: 42};                 // the four units sit in a row along x
+const TEXT = {
+  A: 'The frozen v1. A pumped rim skims the top layer into a 40 litre basket. Catches in calm air too, but the basket fills fastest.',
+  B: 'Same hull and pump, but a U-shaped weir feeds a 1.5 m mesh sock lying under the surface. Four times the mesh, so it blinds and fills far slower.',
+  C: 'No pump at all. Two 3 m booms make a V that funnels drifting litter into a cage with one-way fingers. Half the cost, but it needs wind or a drain current.',
+  D: 'A slow belt lifts litter out of the water into a dry hopper. Best for bulky festival waste and weed; most moving parts to look after.'};
+
+// ------------------------------------------------ model data for the story
+const OP = M.operatingPoint(DES.A, 0.8);
+const story = {mix: 'litter', wind: 2.5, dir: 30, season: 'annual'};
+function framesFor(cond) {
+  const s = M.Sim(cond), out = [];
+  while (!s.done) { const n = s.step(), t = s.today; out.push({h: n.h, day: n.day, mode: n.mode, soc: n.soc, pv: n.pv_w, load: n.load_w, op: n.op, wind: n.wind, irr: n.irr, wave: n.wave_m, bag: n.bag, jam: n.jam, kg: t.kg, items: Object.values(t.caught).reduce((a, b) => a + b, 0), arrived: t.arrived, pvWh: t.pv_wh}); }
+  return out;
+}
+const dayA = framesFor({design: 'A', mix: 'litter', days: 1});
+const week = Object.keys(DES).map(k => { const r = M.run({design: k, mix: 'litter', days: 7}); const sum = key => r.days.reduce((a, d) => a + d[key], 0); return {k, kg: sum('kg') / 7, items: sum('items'), arr: sum('arrived'), visits: sum('visits'), load: sum('load_wh') / 7, perLakh: sum('kg') / (DES[k].cost_inr / 1e5), pump: sum('pump_h')}; });
+const month = M.run({design: 'A', mix: 'litter', days: 28});
+
+// fill static story numbers
+{
+  const share = P.mixes.litter.share, order = WK.filter(k => share[k] > 0).sort((a, b) => share[b] - share[a]);
+  $('mixBars').innerHTML = order.map(k => `<div class="bar"><span>${WASTE[k].label}</span><span class="t"><i style="width:${(share[k] / share[order[0]] * 100).toFixed(1)}%;background:${k === 'glass' ? '#7fb39a' : 'var(--gold)'}"></i></span><span>${(share[k] * 100).toFixed(0)}%</span></div>`).join('');
+  $('sMass').textContent = Math.round(P.hydrostatics.mass_kg); $('sDraft').textContent = Math.round(P.hydrostatics.draft_mm); $('sFree').textContent = Math.round(P.hydrostatics.freeboard_mm);
+  const best = [...week].sort((a, b) => b.kg - a.kg), cheap = [...week].sort((a, b) => b.perLakh - a.perLakh)[0];
+  const mx = Math.max(...week.map(w => w.kg));
+  $('wBars').innerHTML = week.map(w => `<div class="bar"><span>${w.k} · ${DES[w.k].label}</span><span class="t"><i style="width:${(w.kg / mx * 100).toFixed(1)}%;background:${w.k === 'A' ? '#12302F' : 'var(--gold)'}"></i></span><span>${w.kg.toFixed(1)} kg</span></div>`).join('') +
+    `<div class="bar"><span>Crew visits</span><span style="grid-column:span 2;text-align:left">${week.map(w => `${w.k} ${w.visits}`).join(' · ')}</span></div>`;
+  const close = best[0].kg - best[2].kg < 0.6;
+  $('wTitle').textContent = close ? 'Close on catch. Far apart on cost.' : `${best[0].k} catches the most.`;
+  $('wText').textContent = `Over a simulated week of real litter mix, ${best.slice(0, 3).map(w => w.k).join(', ')} land within ${(best[0].kg - best[2].kg).toFixed(1)} kg a day of each other. ${cheap.k} gives about ${(cheap.perLakh / week.find(w => w.k === 'A').perLakh).toFixed(1)} times A's catch per rupee, which is why the plan is to build A and C side by side at the pilot.`;
+  const mKg = month.days.reduce((a, d) => a + d.kg, 0), mH = month.days.reduce((a, d) => a + d.pump_h, 0), mV = month.days.reduce((a, d) => a + d.visits, 0);
+  $('pKg').textContent = Math.round(mKg); $('pH').textContent = Math.round(mH); $('pV').textContent = mV;
+}
+
+// ------------------------------------------------ three.js scene
+const cv = $('gl');
+const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(38, 1, 0.05, 900);
+const controls = new T.OrbitControls(camera, cv);
+controls.enabled = false; controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 2; controls.maxDistance = 40;
+
+const hemi = new T.HemisphereLight(0xbcd3dc, 0x1d3533, 0.6); scene.add(hemi);
+const sun = new T.DirectionalLight(0xfff0d6, 2.2); scene.add(sun); scene.add(sun.target);
+const amb = new T.AmbientLight(0xffffff, 0.12); scene.add(amb);
+scene.fog = new T.Fog(0xe8e2cf, 60, 320);
+
+// sky dome
+const skyU = {top: {value: new T.Color()}, bot: {value: new T.Color()}, glow: {value: new T.Color()}, sunDir: {value: new T.Vector3(0, 1, 0)}};
+const sky = new T.Mesh(new T.SphereGeometry(500, 32, 16), new T.ShaderMaterial({side: T.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: 'uniform vec3 top; uniform vec3 bot; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6,0.0,1.0); vec3 c = mix(bot, top, pow(h,0.7)); float s = max(dot(vP, sunDir),0.0); c += glow * (pow(s,8.0)*0.55 + pow(s,400.0)*2.5); gl_FragColor = vec4(c,1.0); }'}));
+scene.add(sky);
+
+// water: displaced near patch + flat far plane, sharing a material that can cut a hole for the barrel
+function normalTex() {
+  const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+  const H = (x, y) => { let v = 0; const w = 2 * Math.PI / n; [[1, 2, .5], [3, 1, .35], [5, 7, .2], [9, 4, .12], [13, 11, .08], [17, 23, .05]].forEach(([a, b, s], i) => v += s * Math.sin(w * (a * x + b * y) + i * 1.7)); return v; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = H(x + 1, y) - H(x - 1, y), dy = H(x, y + 1) - H(x, y - 1), i = (y * n + x) * 4; let nx = -dx * 4, ny = -dy * 4, nz = 1; const l = Math.hypot(nx, ny, nz); im.data[i] = (nx / l * .5 + .5) * 255; im.data[i + 1] = (ny / l * .5 + .5) * 255; im.data[i + 2] = (nz / l * .5 + .5) * 255; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+}
+const nTex = normalTex(); nTex.repeat.set(26, 26);
+const hole = {value: new T.Vector3(0, 0, 0)};
+const waterMat = new T.MeshStandardMaterial({color: 0x174a48, roughness: 0.55, metalness: 0.0, normalMap: nTex, normalScale: new T.Vector2(0.13, 0.13), transparent: true, opacity: 0.93});
+waterMat.onBeforeCompile = sh => {
+  sh.uniforms.uHole = hole;
+  sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader = 'varying vec3 vWP;\nuniform vec3 uHole;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\nif (uHole.z > 0.0 && distance(vWP.xz, uHole.xy) < uHole.z) discard;');
+};
+const NEAR = 64, SEG = reduce ? 40 : 110;
+const nearGeo = new T.PlaneGeometry(NEAR, NEAR, SEG, SEG); nearGeo.rotateX(-Math.PI / 2);
+const near = new T.Mesh(nearGeo, waterMat); scene.add(near);
+const far = new T.Mesh(new T.RingGeometry(NEAR * 0.49, 600, 64, 1), waterMat); far.rotation.x = -Math.PI / 2; far.position.y = -0.01; scene.add(far);
+const basePos = nearGeo.attributes.position.array.slice();
+let waveA = 0.015, waveK = 2 * Math.PI / 2.2, waveT = 0;
+const waveH = (x, z) => { const w = Math.sqrt(9.81 * waveK); return waveA * (0.62 * Math.sin(waveK * x - w * waveT) + 0.28 * Math.sin(0.7 * waveK * (0.6 * x + 0.8 * z) - 0.8 * w * waveT + 1.3) + 0.1 * Math.sin(1.9 * waveK * z - 1.3 * w * waveT + 0.4)); };
+
+// shore: ghat steps, trees and a low skyline, far away
+const M_ = (c, r = .8, m = 0) => new T.MeshStandardMaterial({color: c, roughness: r, metalness: m});
+const mat = {hull: M_(0x1E2322, .55), gold: M_(0xE9A23B, .45), green: M_(0x12302F, .6), alu: M_(0xA9B2AF, .35, .6), stone: M_(0xb9ad94, .95), dark: M_(0x2b3331, .7), concrete: M_(0x9c998e, .95)};
+{
+  const g = new T.Group();
+  for (let i = 0; i < 9; i++) { const s = new T.Mesh(new T.BoxGeometry(80, 0.35, 1.4), mat.stone); s.position.set(-10, 0.1 + i * 0.35, -60 - i * 1.4); g.add(s); }
+  const tmat = M_(0x30523f, .9), bmat = M_(0xcdbfa6, .95);
+  for (let i = 0; i < 60; i++) { const a = -0.3 + i / 60 * Math.PI * 1.3, r = 150 + (i * 37 % 60); const h = 6 + (i * 13 % 18);
+    const b = new T.Mesh(new T.BoxGeometry(8 + (i * 7 % 9), h, 8), i % 3 ? bmat : M_(0xb8ab92, .95)); b.position.set(Math.cos(a) * r, h / 2 - .5, -Math.sin(a) * r); g.add(b);
+    const t = new T.Mesh(new T.ConeGeometry(2.4, 7, 7), tmat); t.position.set(Math.cos(a + .02) * (r - 14), 3, -Math.sin(a + .02) * (r - 14)); g.add(t); }
+  scene.add(g);
+}
+// jetty along x behind the row of units (z negative), with a post for each docked unit
+{
+  const deck = new T.Mesh(new T.BoxGeometry(70, 0.18, 2.4), mat.concrete); deck.position.set(20, 0.55, -4.1); scene.add(deck);
+  for (let x = -14; x <= 54; x += 3.5) { const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 2.2, 10), mat.concrete); p.position.set(x, -0.5, -3.1); scene.add(p); }
+}
+
+// panel texture
+function panelTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#151e2a'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#3a4a5e'; g.lineWidth = 2; for (let x = 0; x <= 256; x += 21.3) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 0; y <= 128; y += 21.3) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } g.fillStyle = '#d8dde0'; g.fillRect(126, 0, 4, 128); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; }
+const pMat = new T.MeshStandardMaterial({map: panelTex(), roughness: .25, metalness: .3});
+
+// ------------------------------------------------ unit builders (metres; mouth faces -x; jetty at -z)
+function pontoons(g) {
+  for (const z of [-P.calcs.PONTOON_Y, P.calcs.PONTOON_Y]) {
+    const r = P.calcs.PONTOON_D / 2, pz = r - P.hydrostatics.draft_mm / 1000;
+    const c = new T.Mesh(new T.CylinderGeometry(r, r, 1.6, 24), mat.hull); c.rotation.z = Math.PI / 2; c.position.set(0, pz, z); g.add(c);
+    const strip = new T.Mesh(new T.BoxGeometry(1.3, 0.03, 0.005), mat.gold); strip.position.set(0, pz, z + Math.sign(z) * (r + 0.003)); g.add(strip);
+    for (const x of [-0.8, 0.8]) { const cap = new T.Mesh(new T.SphereGeometry(r, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.hull); cap.rotation.z = -Math.sign(x) * Math.PI / 2; cap.position.set(x, pz, z); cap.scale.set(1, 0.35, 1); g.add(cap); }
+  }
+}
+function roof(g, small) {
+  const posts = [[-0.6, -0.45], [0.6, -0.45], [-0.6, 0.45], [0.6, 0.45]];
+  posts.forEach(([x, z], i) => { const h = 0.9 + (x > 0 ? 0.11 : 0); const p = new T.Mesh(new T.BoxGeometry(0.05, h, 0.05), mat.alu); p.position.set(x, 0.22 + h / 2 - 0.05, z); g.add(p); });
+  for (const z of [-0.55, 0.55]) { const b = new T.Mesh(new T.BoxGeometry(1.5, 0.04, 0.06), mat.alu); b.position.set(0, 0.22, z); g.add(b); }
+  const r = new T.Group(); r.position.set(0, 1.03, 0); r.rotation.z = -10 * Math.PI / 180;
+  const frame = new T.Mesh(new T.BoxGeometry(1.4, 0.06, 1.07), mat.green); r.add(frame);
+  const pan = new T.Mesh(new T.BoxGeometry(1.34, 0.012, 1.01), pMat); pan.position.y = 0.036; r.add(pan);
+  const edge = new T.Mesh(new T.BoxGeometry(1.41, 0.02, 1.08), mat.gold); edge.position.y = -0.04; r.add(edge);
+  g.add(r);
+  const pod = new T.Mesh(new T.BoxGeometry(0.25, 0.16, 0.2), mat.dark); pod.position.set(0.35, 0.68, 0.3); g.add(pod);
+  const light = new T.Mesh(new T.SphereGeometry(0.035, 12, 8), new T.MeshStandardMaterial({color: 0xffc35a, emissive: 0xffa53a, emissiveIntensity: 0})); light.position.set(0.62, 1.15, -0.4); g.add(light);
+  const plaque = new T.Mesh(new T.BoxGeometry(0.004, 0.12, 0.3), mat.alu); plaque.position.set(-0.71, 0.32, 0); g.add(plaque);
+  return {light};
+}
+function boom(g, x1, z1, x2, z2, h = 0.11) {
+  const L = Math.hypot(x2 - x1, z2 - z1), a = Math.atan2(z2 - z1, x2 - x1);
+  const b = new T.Mesh(new T.CylinderGeometry(h / 2, h / 2, L, 14), mat.hull); b.rotation.z = Math.PI / 2; const w = new T.Group(); w.add(b);
+  const s = new T.Mesh(new T.BoxGeometry(L, 0.004, 0.02), mat.gold); s.position.y = h / 2; w.add(s);
+  const skirt = new T.Mesh(new T.PlaneGeometry(L, 0.15), new T.MeshStandardMaterial({color: 0x3a4442, side: T.DoubleSide, roughness: .9})); skirt.position.y = -0.09; w.add(skirt);
+  w.position.set((x1 + x2) / 2, 0.02, (z1 + z2) / 2); w.rotation.y = -a; g.add(w);
+}
+function dockArm(g) { const a = new T.Mesh(new T.BoxGeometry(0.08, 0.08, 2.2), mat.alu); a.position.set(0, 0.3, -1.75); g.add(a); const post = new T.Mesh(new T.BoxGeometry(0.075, 2.4, 0.075), mat.concrete); post.position.set(0, 0, -2.9); g.add(post); }
+
+const units = {};
+function buildA() {
+  const g = new T.Group(), U = {g}; pontoons(g); Object.assign(U, roof(g)); dockArm(g);
+  const r = 0.25, h = 0.7, crest = -P.calcs.D0_TARGET;
+  const shellMat = new T.MeshStandardMaterial({color: 0x23292a, roughness: .5, side: T.DoubleSide, transparent: true, opacity: 1});
+  const front = new T.Mesh(new T.CylinderGeometry(r, r, h, 48, 1, true, Math.PI, Math.PI), shellMat);
+  const back = new T.Mesh(new T.CylinderGeometry(r, r, h, 48, 1, true, 0, Math.PI), new T.MeshStandardMaterial({color: 0x23292a, roughness: .5, side: T.DoubleSide}));
+  [front, back].forEach(m => { m.position.y = crest - h / 2; g.add(m); });
+  const rim = new T.Mesh(new T.TorusGeometry(r, 0.012, 8, 48), mat.gold); rim.rotation.x = Math.PI / 2; rim.position.y = crest; g.add(rim);
+  const base = new T.Mesh(new T.CylinderGeometry(r, r, 0.02, 32), mat.hull); base.position.y = crest - h; g.add(base);
+  const inside = new T.Mesh(new T.CylinderGeometry(r - 0.012, r - 0.012, 1, 40), new T.MeshStandardMaterial({color: 0x3d7d78, transparent: true, opacity: .75, roughness: .2}));
+  g.add(inside);
+  const basket = new T.Mesh(new T.CylinderGeometry(0.22, 0.2, 0.26, 24, 3, true), new T.MeshStandardMaterial({color: 0xF6F3EA, wireframe: true}));
+  basket.position.y = crest - 0.16; g.add(basket);
+  const catchM = new T.Mesh(new T.CylinderGeometry(0.2, 0.19, 1, 24), mat.gold); catchM.position.y = crest - 0.29; g.add(catchM);
+  const pump = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.11, 16), mat.alu); pump.position.y = crest - h + 0.1; g.add(pump);
+  const pipe = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.5, 10), mat.dark); pipe.rotation.z = Math.PI / 2.4; pipe.position.set(0.42, crest - h + 0.12, 0); g.add(pipe);
+  boom(g, -0.35, 0.25, -2.47, 2.37);
+  Object.assign(U, {front, inside, catchM, crest, h, mouth: {type: 'circle', x: 0, z: 0, r: 0.25}, booms: [[-0.35, 0.25, -2.47, 2.37]], pontoons: true, kind: 'weir'});
+  return U;
+}
+function buildB() {
+  const g = new T.Group(), U = {g}; pontoons(g); Object.assign(U, roof(g)); dockArm(g);
+  const box = new T.Mesh(new T.BoxGeometry(0.32, 0.45, 0.75), mat.dark); box.position.set(-0.64, -0.25, 0); g.add(box);
+  const lip = new T.Mesh(new T.BoxGeometry(0.34, 0.02, 0.77), mat.gold); lip.position.set(-0.64, -0.025, 0); g.add(lip);
+  const sock = new T.Mesh(new T.CylinderGeometry(0.08, 0.3, 1.45, 20, 6, true), new T.MeshStandardMaterial({color: 0xcfe3df, wireframe: true, transparent: true, opacity: .7}));
+  sock.rotation.z = Math.PI / 2; sock.position.set(0.25, -0.15, 0); g.add(sock);
+  for (let i = 0; i < 5; i++) { const ring = new T.Mesh(new T.TorusGeometry(0.29 - i * 0.05, 0.008, 6, 24), mat.alu); ring.rotation.y = Math.PI / 2; ring.position.set(-0.4 + i * 0.3, -0.15, 0); g.add(ring); }
+  const catchM = new T.Mesh(new T.CylinderGeometry(0.06, 0.2, 1, 16), mat.gold); catchM.rotation.z = Math.PI / 2; catchM.position.set(-0.3, -0.17, 0); g.add(catchM);
+  boom(g, -0.8, 0.36, -2.92, 2.48);
+  Object.assign(U, {catchM, mouth: {type: 'line', x: -0.8, z: 0, r: 0.375}, booms: [[-0.8, 0.36, -2.92, 2.48]], pontoons: true, kind: 'weir', sock: true});
+  return U;
+}
+function buildC() {
+  const g = new T.Group(), U = {g};
+  boom(g, 0.55, -0.22, -2.05, -1.72); boom(g, 0.55, 0.22, -2.05, 1.72);
+  const cage = new T.Mesh(new T.BoxGeometry(0.6, 0.5, 0.6), new T.MeshStandardMaterial({color: 0x2b3331, wireframe: true})); cage.position.set(0.85, 0, 0); g.add(cage);
+  const fl = new T.Mesh(new T.BoxGeometry(0.66, 0.1, 0.66), mat.hull); fl.position.set(0.85, 0.22, 0); g.add(fl);
+  const catchM = new T.Mesh(new T.BoxGeometry(0.54, 1, 0.54), mat.gold); catchM.position.set(0.85, -0.2, 0); g.add(catchM);
+  const mast = new T.Mesh(new T.BoxGeometry(0.04, 0.6, 0.04), mat.alu); mast.position.set(1.1, 0.55, 0); g.add(mast);
+  const pv = new T.Mesh(new T.BoxGeometry(0.45, 0.02, 0.32), pMat); pv.position.set(1.1, 0.86, 0); pv.rotation.z = -0.35; g.add(pv);
+  const light = new T.Mesh(new T.SphereGeometry(0.03, 10, 8), new T.MeshStandardMaterial({color: 0xffc35a, emissive: 0xffa53a, emissiveIntensity: 0})); light.position.set(1.1, 0.95, 0.12); g.add(light);
+  Object.assign(U, {light, catchM, mouth: {type: 'line', x: 0.55, z: 0, r: 0.22}, booms: [[0.55, -0.22, -2.05, -1.72], [0.55, 0.22, -2.05, 1.72]], kind: 'passive'});
+  return U;
+}
+function buildD() {
+  const g = new T.Group(), U = {g}; pontoons(g); Object.assign(U, roof(g)); dockArm(g);
+  const belt = new T.Group(); belt.position.set(-0.15, 0.12, 0); belt.rotation.z = Math.atan2(0.55, 1.2);
+  const bm = new T.Mesh(new T.BoxGeometry(1.35, 0.03, 0.6), mat.alu); belt.add(bm);
+  const cleats = []; for (let i = 0; i < 9; i++) { const c = new T.Mesh(new T.BoxGeometry(0.02, 0.04, 0.58), mat.hull); c.position.set(-0.65 + i * 0.15, 0.03, 0); belt.add(c); cleats.push(c); }
+  g.add(belt);
+  const hop = new T.Mesh(new T.BoxGeometry(0.38, 0.32, 0.7), mat.dark); hop.position.set(0.62, 0.55, 0); g.add(hop);
+  const catchM = new T.Mesh(new T.BoxGeometry(0.34, 1, 0.66), mat.gold); catchM.position.set(0.62, 0.4, 0); g.add(catchM);
+  boom(g, -0.7, -0.3, -1.85, -1.0); boom(g, -0.7, 0.3, -1.85, 1.0);
+  Object.assign(U, {catchM, cleats, mouth: {type: 'line', x: -0.7, z: 0, r: 0.3}, booms: [[-0.7, -0.3, -1.85, -1.0], [-0.7, 0.3, -1.85, 1.0]], pontoons: true, kind: 'belt'});
+  return U;
+}
+units.A = buildA(); units.B = buildB(); units.C = buildC(); units.D = buildD();
+for (const k in units) { units[k].g.position.x = POS[k]; if (k === 'C') units[k].g.position.z = 0.6; scene.add(units[k].g); units[k].vis = k === 'A' ? 1 : 0; }
+
+// ------------------------------------------------ litter: one instanced mesh per type
+const GEO = {
+  pet: new T.CylinderGeometry(0.04, 0.04, 0.24, 10), film: new T.IcosahedronGeometry(0.14, 1), foam: new T.BoxGeometry(0.2, 0.06, 0.14),
+  wrapper: new T.BoxGeometry(0.12, 0.01, 0.07), flowers: new T.SphereGeometry(0.05, 8, 6), weed: new T.IcosahedronGeometry(0.16, 0),
+  oil: new T.CircleGeometry(0.35, 20), can: new T.CylinderGeometry(0.033, 0.033, 0.12, 12), paper: new T.BoxGeometry(0.16, 0.008, 0.11),
+  butt: new T.CylinderGeometry(0.008, 0.008, 0.03, 6), glass: new T.CylinderGeometry(0.035, 0.035, 0.2, 8)};
+GEO.film.scale(1, 0.12, 0.8); GEO.weed.scale(1, 0.35, 1); GEO.oil.rotateX(-Math.PI / 2);
+const MATS = {};
+for (const k of WK) MATS[k] = new T.MeshStandardMaterial({color: new T.Color(WASTE[k].colour), roughness: k === 'can' ? .3 : .7, metalness: k === 'can' ? .7 : 0, transparent: k === 'film' || k === 'oil' || k === 'pet', opacity: k === 'film' ? .6 : k === 'oil' ? .28 : k === 'pet' ? .8 : 1});
+const CAP = 90, inst = {}, dummy = new T.Object3D();
+for (const k of WK) { const m = new T.InstancedMesh(GEO[k], MATS[k], CAP); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.count = 0; m.frustumCulled = false; scene.add(m); inst[k] = m; }
+const parts = [];
+const VIS_SPEED = 10, VIS_DENS = 30;
+const AREA = {x0: -9, x1: 7, z0: -2.6, z1: 7};
+let litterMix = 'litter', spawnAcc = 0, focus = 'A', caughtVis = 0, arrivedVis = 0, caughtKgVis = 0;
+function pickType(mix) { const sh = P.mixes[mix].share; let r = Math.random(); for (const k of WK) { r -= sh[k] || 0; if (r <= 0) return k; } return 'wrapper'; }
+function seedLitter(n, mix) { for (let i = 0; i < n; i++) { const k = pickType(mix); const p = {k, x: lerp(AREA.x0, AREA.x1, Math.random()), z: lerp(AREA.z0, AREA.z1, Math.random()), a: Math.random() * 6.3, ry: Math.random() * 6.3, st: 0, t: 0, sink: WASTE[k].sinks ? 1 : 0}; if (Math.hypot(p.x, p.z) > 1.3) parts.push(p); } }
+function drift(wind, dirDeg, cur = 0) { const th = dirDeg * Math.PI / 180, w = P.site.WIND_DRIFT * wind; return [w * Math.cos(th) + cur, -w * Math.sin(th)]; }
+function stepLitter(dt, f, U, mix, active, dirDeg) {
+  const [vx, vz] = drift(f.wind, dirDeg), d = DES[focus];
+  const ox = U.g.position.x, oz = U.g.position.z;
+  // spawn upstream
+  const dens = P.mixes[mix].density / 100 * VIS_DENS, H = AREA.z1 - AREA.z0, W = AREA.x1 - AREA.x0;
+  spawnAcc += dens * ((Math.abs(vx) * H + Math.abs(vz) * W) * VIS_SPEED + 0.8) * dt;
+  while (spawnAcc >= 1 && parts.length < 320) { spawnAcc -= 1; const k = pickType(mix); const fromX = Math.random() < Math.abs(vx) / (Math.abs(vx) + Math.abs(vz) + 1e-6);
+    parts.push({k, x: fromX ? (vx >= 0 ? AREA.x0 : AREA.x1) : lerp(AREA.x0, AREA.x1, Math.random()), z: fromX ? lerp(AREA.z0, AREA.z1, Math.random()) : (vz >= 0 ? AREA.z0 : AREA.z1), a: Math.random() * 6.3, ry: Math.random() * 6.3, st: 0, t: 0, sink: WASTE[k].sinks ? 1 : 0}); }
+  if (parts.length >= 320) spawnAcc = 0;
+  const pumping = U.kind === 'weir' && f.mode === 'skim';
+  const m = U.mouth;
+  for (const p of parts) {
+    p.t += dt;
+    if (p.sink) { p.sinkY = (p.sinkY || 0) - dt * 0.05; continue; }
+    if (p.st === 1) continue;
+    p.a += (Math.random() - .5) * 2 * dt;
+    let ux = vx + P.site.EDDY_DRIFT * Math.cos(p.a), uz = vz + P.site.EDDY_DRIFT * Math.sin(p.a);
+    const lx = p.x - ox, lz = p.z - oz, dx = m.x - lx, dz = m.z - lz, r = Math.hypot(dx, dz) || 1e-6;
+    if (pumping && f.op) { const pr = P.site.PULL_RADIUS * Math.sqrt(f.op.flow_m3h / 6) + m.r; if (r < pr + 0.6) { const s = 0.15 * Math.min(1, (m.r / Math.max(r, m.r)) ** 1.5) * (r < pr ? 1 : .3); ux += s * dx / r; uz += s * dz / r; } }
+    let nx = lx + ux * VIS_SPEED * dt, nz = lz + uz * VIS_SPEED * dt;
+    for (const b of U.booms) { // slide along booms
+      const bx = b[2] - b[0], bz = b[3] - b[1], L2 = bx * bx + bz * bz; let t = ((nx - b[0]) * bx + (nz - b[1]) * bz) / L2; t = clamp(t);
+      const cx = b[0] + t * bx, cz = b[1] + t * bz, ex = nx - cx, ez = nz - cz, dd = Math.hypot(ex, ez);
+      if (dd < 0.13 && dd > 1e-6) { nx = cx + ex / dd * 0.13; nz = cz + ez / dd * 0.13; }
+    }
+    if (U.pontoons) for (const pz of [-0.55, 0.55]) if (nx > -0.88 && nx < 0.88 && Math.abs(nz - pz) < 0.24) nz = pz + Math.sign(nz - pz || 1) * 0.24;
+    if (p.st === 0) {
+      const hit = m.type === 'circle' ? Math.hypot(nx - m.x, nz - m.z) < m.r + 0.05 : Math.abs(nx - m.x) < 0.1 && Math.abs(nz - m.z) < m.r;
+      if (hit) {
+        arrivedVis++;
+        let pr = d.p_entry[p.k] * (1 - (f.jam || 0)); if (f.op) pr *= 0.6 + 0.4 * Math.min(1, f.op.skim_mm / Math.max(WASTE[p.k].draft, 1));
+        if (active && (f.bag || 0) < .999 && Math.random() < pr) { p.st = 1; p.t = 0; caughtVis++; caughtKgVis += WASTE[p.k].mass; }
+        else { p.st = 2; nz += nz > m.z ? 0.3 : -0.3; nx -= 0.1; }
+      }
+    }
+    p.x = nx + ox; p.z = nz + oz;
+  }
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i];
+    if (p.x < AREA.x0 + ox - 1 || p.x > AREA.x1 + ox + 1 || p.z < AREA.z0 - 1 || p.z > AREA.z1 + 1 || (p.st === 1 && p.t > .7) || (p.sink && p.sinkY < -1.2)) parts.splice(i, 1); }
+}
+function drawLitter() {
+  const cnt = {}; for (const k of WK) cnt[k] = 0;
+  for (const p of parts) {
+    const m = inst[p.k]; if (cnt[p.k] >= CAP) continue;
+    let y = waveH(p.x, p.z) + (p.k === 'oil' ? 0.004 : 0.012), s = 1;
+    if (p.sink) y = (p.sinkY || 0) - 0.02;
+    if (p.st === 1) { const U = units[focus], k = clamp(p.t / .7); const tx = U.g.position.x + U.mouth.x + (U.kind === 'passive' ? 0.3 : 0), tz = U.g.position.z + U.mouth.z; p.x = lerp(p.x, tx, k * .2); p.z = lerp(p.z, tz, k * .2); y -= k * 0.25; s = 1 - k * .6; }
+    dummy.position.set(p.x, y, p.z); dummy.rotation.set(p.k === 'pet' || p.k === 'can' || p.k === 'butt' || p.k === 'glass' ? Math.PI / 2 : Math.sin(p.t) * 0.08, p.ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
+    m.setMatrixAt(cnt[p.k]++, dummy.matrix);
+  }
+  for (const k of WK) { inst[k].count = cnt[k]; inst[k].instanceMatrix.needsUpdate = true; }
+}
+
+// ------------------------------------------------ time of day: sky, sun, light
+const C = h => new T.Color(h);
+function setTime(h, season = 'annual', sunF = 1) {
+  const se = P.seasons[season], u = (h - se.rise) / (se.set - se.rise);
+  const el = Math.sin(Math.PI * clamp(u, -0.15, 1.15)), az = lerp(-1.2, 1.2, clamp(u, -0.1, 1.1));
+  const dir = new T.Vector3(Math.sin(az) * 0.9, Math.max(el, -0.2) * 0.8, -Math.cos(az) * 0.7).normalize();
+  const day = clamp(el * 1.6 + 0.15), gold = clamp(1 - Math.abs(el) * 3.2) * (u > -0.15 && u < 1.15 ? 1 : 0);
+  const night = C(0x0b1726), nightB = C(0x1a2b38);
+  const top = night.clone().lerp(C(0x7fb0c9), day), bot = nightB.clone().lerp(C(0xe6e0cd), day).lerp(C(0xf2b37a), gold * .7);
+  skyU.top.value.copy(top); skyU.bot.value.copy(bot); skyU.glow.value.copy(C(0xffc98a).multiplyScalar(0.35 + gold)); skyU.sunDir.value.copy(dir);
+  scene.fog.color.copy(bot);
+  sun.position.copy(dir.clone().multiplyScalar(60)).add(camTarget); sun.target.position.copy(camTarget);
+  sun.intensity = 1.9 * day * (0.45 + 0.55 * sunF) ; sun.color.copy(C(0xfff2dc).lerp(C(0xffb06a), gold));
+  hemi.intensity = 0.16 + 0.26 * day; amb.intensity = 0.1 + 0.08 * (1 - day);
+  waterMat.color.copy(C(0x0d2629).lerp(C(0x174a48), day));
+  const lit = h > 18 || h < 6 ? 2.5 : 0; for (const k in units) if (units[k].light) units[k].light.material.emissiveIntensity = lit;
+}
+
+// ------------------------------------------------ camera choreography (one entry per chapter)
+const camPos = new T.Vector3(-14, 7, 16), camTarget = new T.Vector3(0, 0, 0), wantPos = camPos.clone(), wantTgt = camTarget.clone();
+const SHOTS = [
+  {a: [[-16, 9, 18], [-2, 0, 1]], b: [[-11, 5.5, 13], [0, 0, 0.5]]},          // dawn
+  {a: [[-6.5, 1.6, 6.5], [-3, 0, 2]], b: [[-4.5, 1.2, 5], [-2, 0, 1.2]]},      // the waste
+  {a: [[3.8, 1.9, 4.6], [0, 0.35, 0]], b: [[-3.6, 1.6, 4.2], [0, 0.35, 0]]},   // the station orbit
+  {a: [[-2.9, 0.8, -0.1], [0, -0.12, -0.5]], b: [[-1.9, 0.3, -0.15], [0, -0.26, -0.42]]}, // the rim (cutaway, from the open front)
+  {a: [[-3, 6.5, 4.5], [-1.2, 0, 0.6]], b: [[-2, 5, 3.5], [-0.8, 0, 0.4]]},   // drift from above
+  {a: [[-6, 2.2, 7], [0, 0.6, 0]], b: [[6, 2.2, 7], [0, 0.6, 0]]},            // sun day
+  {a: [[-4, 3.2, 8], [0, 0.2, 0]], b: [[38, 3.2, 8], [42, 0.2, 0]]},           // four designs
+  {a: [[8, 6, 20], [21, 0, 0]], b: [[30, 7.5, 22], [21, 0, 0]]},               // week, wide
+  {a: [[-2.4, 0.75, 1.1], [-0.7, 0.4, 0]], b: [[-3.4, 1.4, 2.4], [-0.3, 0.5, 0]]}, // plaque
+];
+const LABSHOT = [[-6, 3.6, 7], [0, 0, 0.5]];
+
+// ------------------------------------------------ scroll state
+const secs = [...document.querySelectorAll('main > section')];
+$('rail').innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span><i></i></button>`).join('');
+$('rail').addEventListener('click', e => { const b = e.target.closest('button'); if (b) secs[+b.dataset.i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+let chap = 0, local = 0;
+function readScroll() {
+  const mid = scrollY + innerHeight * 0.5;
+  for (let i = 0; i < secs.length; i++) { const s = secs[i], top = s.offsetTop, h = s.offsetHeight; if (mid >= top && mid < top + h || i === secs.length - 1) { chap = i; local = clamp((mid - top) / h); break; } }
+  [...$('rail').children].forEach((b, i) => b.setAttribute('aria-current', i === chap));
+}
+addEventListener('scroll', readScroll, {passive: true});
+
+// ------------------------------------------------ lab state
+const lab = {design: 'A', mix: 'litter', wind: 2.5, dir: 30, season: 'annual', speed: 1, frames: [], fi: 0, acc: 0};
+const SPEEDS = [{l: '1 day in 3 min', s: 180}, {l: '1 day in 60 s', s: 60}, {l: '1 day in 20 s', s: 20}, {l: '1 day in 8 s', s: 8}];
+function labCompute(keep) { lab.frames = framesFor({design: lab.design, mix: lab.mix, wind: lab.wind, wind_dir_deg: lab.dir, season: lab.season, days: 7}); if (!keep) lab.fi = Math.round(7 * 3600 / P.site.DT_S); lab.fi = Math.min(lab.fi, lab.frames.length - 1); }
+function labUI() {
+  $('dsg').innerHTML = Object.keys(DES).map(k => `<button data-k="${k}" aria-pressed="${k === lab.design}"><b>${k}</b>${DES[k].label.split(' ').slice(-1)[0]}</button>`).join('');
+  $('lMix').innerHTML = Object.entries(P.mixes).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join(''); $('lMix').value = lab.mix;
+  $('lSeason').innerHTML = Object.entries(P.seasons).map(([k, s]) => `<option value="${k}">${s.label}</option>`).join(''); $('lSeason').value = lab.season;
+  $('lWind').value = lab.wind; $('lWindV').textContent = lab.wind.toFixed(1) + ' m/s';
+  $('lDir').value = lab.dir; $('lDirV').textContent = lab.dir + '°';
+  $('lSpeed').value = lab.speed; $('lSpeedV').textContent = SPEEDS[lab.speed].l;
+}
+function labBind() {
+  $('dsg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lab.design = b.dataset.k; labUI(); labCompute(true); flyTo = true; });
+  $('lMix').addEventListener('change', e => { lab.mix = e.target.value; labCompute(true); });
+  $('lSeason').addEventListener('change', e => { lab.season = e.target.value; labCompute(true); });
+  $('lWind').addEventListener('input', e => { lab.wind = +e.target.value; labUI(); labCompute(true); });
+  $('lDir').addEventListener('input', e => { lab.dir = +e.target.value; labUI(); labCompute(true); });
+  $('lSpeed').addEventListener('input', e => { lab.speed = +e.target.value; labUI(); });
+}
+let flyTo = true, inLab = false;
+
+// ------------------------------------------------ per-frame update
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 52 : 38; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+let last = 0, storyClock = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; storyClock += dt;
+  waveT = reduce ? 0 : now / 1000;
+  readScroll();
+  const nowLab = chap === secs.length - 1;
+  if (nowLab !== inLab) { inLab = nowLab; controls.enabled = inLab; cv.style.pointerEvents = inLab ? 'auto' : 'none'; $('veil').style.opacity = inLab ? 0 : 1; if (inLab) { flyTo = true; } }
+
+  let f, U, mix, active, dirDeg = story.dir, tod = 7, season = 'annual', sunF = 1, cut = 0, exag = 1, vis = {A: 1, B: 0, C: 0, D: 0};
+  if (!inLab) {
+    const s = SHOTS[chap] || SHOTS[0], t = ease(local);
+    wantPos.set(...s.a[0]).lerp(new T.Vector3(...s.b[0]), t); wantTgt.set(...s.a[1]).lerp(new T.Vector3(...s.b[1]), t);
+    if (chap === 6) { const q = local * 4, i = Math.min(3, Math.floor(q)), fr = q - i, x = i * 14 + (i < 3 ? 14 * ease(clamp((fr - 0.72) / 0.28)) : 0);
+      wantTgt.set(x + 0.3, 0.25, 0.2); wantPos.set(x - 3.6, 1.9, 4.6); }
+    focus = 'A'; U = units.A; mix = 'litter';
+    const ix = h => Math.min(dayA.length - 1, Math.max(0, Math.round(h * 3600 / P.site.DT_S)));
+    tod = [6.4 + local * 0.6, 7.4, 8.6 + local, 10, 11 + local * 3, 0, 15.6 + local * .8, 17.4 + local * .5, 17.0 + local * .9][chap];
+    if (chap === 5) tod = 5.5 + local * 17;
+    f = Object.assign({}, dayA[ix(tod)]);
+    f.wind = Math.max(f.wind, 1.2);
+    if (chap <= 2) { f.mode = 'idle'; f.op = null; }
+    if (chap === 3) { const k = clamp((local - 0.15) / 0.55); f.mode = k > 0 ? 'skim' : 'idle'; f.op = k > 0 ? OP : null; f.pumpK = ease(k); cut = clamp(local * 4); exag = 4; }
+    if (chap === 4 || chap === 8) { f.mode = 'skim'; f.op = OP; }
+    if (chap >= 6 && chap <= 7) vis = {A: 1, B: 1, C: 1, D: 1};
+    active = f.mode === 'skim';
+    // story numbers
+    if (chap === 3) { const k = f.pumpK || 0; $('rInside').textContent = Math.round(OP.delta_mm * k); $('rRise').textContent = Math.round(OP.rise_mm * k); $('rSkim').textContent = (25 - (25 - OP.skim_mm) * k).toFixed(1); }
+    if (chap === 4) { const g = dayA[ix(tod)]; $('dCaught').textContent = Math.round(g.items); $('dKg').textContent = g.kg.toFixed(2); $('dRate').textContent = g.arrived ? Math.round(g.items / g.arrived * 100) + '%' : '–'; $('dClock').textContent = fmtH(tod); }
+    if (chap === 5) { const g = dayA[ix(tod)]; $('eClock').textContent = fmtH(tod); $('ePv').textContent = Math.round(g.pv); $('eWh').textContent = Math.round(g.pvWh); $('eMode').textContent = MODE_TXT[g.mode]; $('eSoc').style.width = (g.soc * 100).toFixed(0) + '%'; $('eSocT').textContent = Math.round(g.soc * 100) + '%'; f.mode = g.mode; f.op = g.op; }
+    if (chap === 6) { const k = ['A', 'B', 'C', 'D'][Math.min(3, Math.floor(local * 4))], w = week.find(x => x.k === k);
+      if ($('fTitle').dataset.k !== k) { $('fTitle').dataset.k = k; $('fTitle').textContent = `${k} · ${DES[k].label}`; $('fText').textContent = TEXT[k]; $('fCost').textContent = '₹' + Math.round(DES[k].cost_inr / 1000) + 'k'; $('fKg').textContent = w.kg.toFixed(1); $('fW').textContent = Math.round(w.load); } }
+    if (chap === 0 && parts.length < 40) seedLitter(120, 'litter');
+  } else {
+    if (lab.frames.length === 0) labCompute(false);
+    lab.acc += dt * M.STEPS / SPEEDS[lab.speed].s; while (lab.acc >= 1) { lab.acc -= 1; lab.fi = (lab.fi + 1) % lab.frames.length; }
+    f = lab.frames[lab.fi]; focus = lab.design; U = units[focus]; mix = lab.mix; dirDeg = lab.dir; tod = f.h; season = lab.season;
+    sunF = lab.frames.length > M.STEPS ? P.week[f.day % 7].sun : 1;
+    active = U.kind === 'passive' || f.mode === 'skim'; vis = {A: 0, B: 0, C: 0, D: 0}; vis[focus] = 1;
+    if (flyTo) { const ox = U.g.position.x; wantTgt.set(ox, 0.2, 0.5); wantPos.set(ox + LABSHOT[0][0], LABSHOT[0][1], LABSHOT[0][2]); }
+    const items = f.items, d = DES[focus];
+    $('lStats').innerHTML = [[fmtH(f.h), `day ${f.day + 1} · ${MODE_TXT[f.mode] && d.kind !== 'passive' ? MODE_TXT[f.mode] : 'Passive trap'}`], [f.kg.toFixed(2) + ' kg', `caught today (${Math.round(items)} items)`],
+      [Math.round(f.bag * 100) + '%', `of the ${d.capacity_l} L ${d.kind === 'belt' ? 'hopper' : d.kind === 'passive' ? 'cage' : 'bag'}`], [Math.round(f.soc * 100) + '%', `battery, ${Math.round(f.pv)} W in`],
+      [f.op ? f.op.skim_mm.toFixed(1) + ' mm' : '–', 'skim layer'], [f.arrived ? Math.round(items / f.arrived * 100) + '%' : '–', 'of arrivals caught']].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join('');
+  }
+  // camera
+  const k = reduce ? 1 : 1 - Math.pow(0.0025, dt);
+  if (!inLab || flyTo) { camPos.lerp(wantPos, k); camTarget.lerp(wantTgt, k); camera.position.copy(camPos); camera.lookAt(camTarget); controls.target.copy(camTarget);
+    if (inLab && camPos.distanceTo(wantPos) < 0.05) flyTo = false; }
+  else { controls.update(); camPos.copy(camera.position); camTarget.copy(controls.target); }
+
+  // environment
+  waveA = (f.wave || 0.02) / 2 + 0.006; waveK = 2 * Math.PI / (1.2 + 0.25 * (f.wind || 2));
+  setTime(tod, season, sunF);
+  near.position.x = Math.round(camTarget.x / 4) * 4;
+  const pos = nearGeo.attributes.position.array;
+  for (let i = 0; i < pos.length; i += 3) pos[i + 1] = waveH(basePos[i] + near.position.x, basePos[i + 2]);
+  nearGeo.attributes.position.needsUpdate = true; nearGeo.computeVertexNormals();
+  nTex.offset.x = (now / 1000 * 0.004 * (1 + (f.wind || 1))) % 1; nTex.offset.y = (now / 1000 * 0.002) % 1;
+
+  // units: visibility (rise from below), heave, heel, pump state
+  for (const key in units) {
+    const u = units[key]; u.vis = lerp(u.vis, vis[key], reduce ? 1 : 1 - Math.pow(0.02, dt));
+    u.g.visible = u.vis > 0.02;
+    const ox = u.g.position.x, oz = u.g.position.z, isF = key === focus;
+    const pumpK = isF && f.op && u.kind === 'weir' ? (f.pumpK !== undefined ? f.pumpK : 1) : 0;
+    const rise = pumpK * (f.op ? f.op.rise_mm / 1000 : 0) * (isF ? exag : 1);
+    u.g.position.y = waveH(ox, oz) * 0.85 + rise - (1 - u.vis) * 1.6;
+    const slope = (waveH(ox + 0.4, oz) - waveH(ox - 0.4, oz)) / 0.8;
+    u.g.rotation.z = Math.atan(slope) * 0.5; u.g.rotation.x = Math.sin(now / 1700 + ox) * 0.006 * (f.wind || 1) * (key === 'C' ? .3 : 1);
+    if (u.front) { u.front.material.opacity = 1 - cut * 0.92; u.front.material.depthWrite = cut < .5; const inside = -(pumpK * (f.op ? f.op.delta_mm / 1000 : 0)) * exag - rise; const bot = u.crest - u.h + 0.01; u.inside.scale.y = Math.max(0.01, inside - bot); u.inside.position.y = bot + (inside - bot) / 2; }
+    if (u.catchM) { const fill = isF ? clamp(f.bag || (chap >= 4 && !inLab ? 0.25 : 0.05), 0.02, 1) : 0.15;
+      if (key === 'A') { u.catchM.scale.y = 0.26 * fill; u.catchM.position.y = u.crest - 0.29 + 0.13 * fill; }
+      else if (key === 'B') { u.catchM.scale.y = 1.3 * fill; u.catchM.position.x = -0.53 + 0.65 * fill; }
+      else if (key === 'C') { u.catchM.scale.y = 0.44 * fill; u.catchM.position.y = -0.22 + 0.22 * fill; }
+      else { u.catchM.scale.y = 0.28 * fill; u.catchM.position.y = 0.4 + 0.14 * fill; } }
+    if (u.cleats && f.mode === 'skim' && !reduce) u.cleats.forEach((c, i) => c.position.x = -0.65 + ((i * 0.15 + now / 4000) % 1.35));
+  }
+  hole.value.set(units.A.g.position.x, units.A.g.position.z, units.A.vis > .5 ? 0.238 : 0);
+
+  // litter
+  if (!reduce || inLab) stepLitter(dt, f, U, mix, active, dirDeg);
+  drawLitter();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+resize(); labUI(); labBind(); readScroll(); seedLitter(140, 'litter');
+requestAnimationFrame(t => { frame(t); $('loading').style.opacity = 0; setTimeout(() => $('loading').remove(), 700); });
+}
+</script>
+</body>
+</html>

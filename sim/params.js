@@ -163,9 +163,60 @@ window.WH_PARAMS = {
    "draft": 0,
    "blind": 0.02,
    "colour": "#8c6bb1"
+  },
+  "can": {
+   "label": "Cans and metal",
+   "mass": 0.02,
+   "vol": 0.35,
+   "draft": 40,
+   "blind": 0.004,
+   "colour": "#b8c2c4"
+  },
+  "paper": {
+   "label": "Paper and cardboard",
+   "mass": 0.03,
+   "vol": 0.2,
+   "draft": 3,
+   "blind": 0.04,
+   "colour": "#c9a878"
+  },
+  "butt": {
+   "label": "Cigarette butts",
+   "mass": 0.0005,
+   "vol": 0.002,
+   "draft": 3,
+   "blind": 0.0005,
+   "colour": "#efe4c8"
+  },
+  "glass": {
+   "label": "Glass (sinks)",
+   "mass": 0.2,
+   "vol": 0.3,
+   "draft": 0,
+   "blind": 0.0,
+   "colour": "#7fb39a",
+   "sinks": true
   }
  },
  "mixes": {
+  "litter": {
+   "label": "Real litter mix (TACO data)",
+   "density": 1.0,
+   "share": {
+    "pet": 0.146568,
+    "film": 0.23451,
+    "wrapper": 0.217699,
+    "can": 0.140039,
+    "butt": 0.070853,
+    "paper": 0.13726,
+    "glass": 0.0530703,
+    "foam": 0.0,
+    "flowers": 0.0,
+    "weed": 0.0,
+    "oil": 0.0
+   },
+   "source": "TACO, 3,599 litter items (CC BY 4.0), via the WasteI project"
+  },
   "corner": {
    "label": "Lake corner, typical",
    "density": 1.0,
@@ -176,7 +227,11 @@ window.WH_PARAMS = {
     "wrapper": 0.3,
     "flowers": 0.08,
     "weed": 0.1,
-    "oil": 0.02
+    "oil": 0.02,
+    "can": 0.0,
+    "paper": 0.0,
+    "butt": 0.0,
+    "glass": 0.0
    }
   },
   "outfall": {
@@ -189,7 +244,11 @@ window.WH_PARAMS = {
     "wrapper": 0.25,
     "flowers": 0.02,
     "weed": 0.05,
-    "oil": 0.05
+    "oil": 0.05,
+    "can": 0.0,
+    "paper": 0.0,
+    "butt": 0.0,
+    "glass": 0.0
    }
   },
   "ghat": {
@@ -202,7 +261,11 @@ window.WH_PARAMS = {
     "wrapper": 0.1,
     "flowers": 0.45,
     "weed": 0.03,
-    "oil": 0.02
+    "oil": 0.02,
+    "can": 0.0,
+    "paper": 0.0,
+    "butt": 0.0,
+    "glass": 0.0
    }
   },
   "weed": {
@@ -215,7 +278,11 @@ window.WH_PARAMS = {
     "wrapper": 0.1,
     "flowers": 0.05,
     "weed": 0.63,
-    "oil": 0.02
+    "oil": 0.02,
+    "can": 0.0,
+    "paper": 0.0,
+    "butt": 0.0,
+    "glass": 0.0
    }
   }
  },
@@ -242,7 +309,11 @@ window.WH_PARAMS = {
     "wrapper": 0.9,
     "flowers": 0.75,
     "weed": 0.15,
-    "oil": 0.5
+    "oil": 0.5,
+    "can": 0.85,
+    "paper": 0.8,
+    "butt": 0.9,
+    "glass": 0.0
    },
    "base_volume_kg": 91.9468
   },
@@ -268,7 +339,11 @@ window.WH_PARAMS = {
     "wrapper": 0.9,
     "flowers": 0.8,
     "weed": 0.2,
-    "oil": 0.5
+    "oil": 0.5,
+    "can": 0.85,
+    "paper": 0.85,
+    "butt": 0.9,
+    "glass": 0.0
    },
    "base_volume_kg": 87.6046
   },
@@ -293,7 +368,11 @@ window.WH_PARAMS = {
     "wrapper": 0.6,
     "flowers": 0.85,
     "weed": 0.5,
-    "oil": 0.05
+    "oil": 0.05,
+    "can": 0.9,
+    "paper": 0.6,
+    "butt": 0.35,
+    "glass": 0.0
    }
   },
   "D": {
@@ -318,7 +397,11 @@ window.WH_PARAMS = {
     "wrapper": 0.65,
     "flowers": 0.9,
     "weed": 0.8,
-    "oil": 0.15
+    "oil": 0.15,
+    "can": 0.9,
+    "paper": 0.7,
+    "butt": 0.3,
+    "glass": 0.0
    }
   }
  },

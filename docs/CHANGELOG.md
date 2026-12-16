@@ -2,6 +2,15 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: 3D story simulator and real litter mix
+
+### Added
+- **3D scroll story** (`sim/story.html`, [live page](https://claude.ai/artifact/9pA8Xny6UuRHiwuj4vs1Qr)): eight chapters (dawn, the waste, the station, the self-setting rim in cutaway, drift, a solar day, four designs, a week compared, what a sponsor gets) ending in an interactive 3D lab with orbit controls. Every number on the page comes from `sim/model.js`. Built for us and as a sponsor demo. three.js r128 vendored in `sim/vendor/` (MIT).
+- **Real litter mix** in `engineering/simulate.py`: composition of 3,599 TACO litter items (CC BY 4.0) from the WasteI project's WasteOS datasets. New waste types: cans and metal, paper and cardboard, cigarette butts, glass (sinks, never reaches a surface skimmer).
+
+### Found (estimates only)
+- With the real litter mix (no weed), A, B and C land within about 0.3 kg a day of each other over the sample week (about 1.5–1.7 kg), and C gives about 2.4 times A's catch per rupee. D trails because film and butts pass its belt.
+
 ## 2026-12-16: Design simulator (A–D on the water)
 
 ### Added

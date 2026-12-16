@@ -69,10 +69,32 @@ WASTE = {
     "flowers":  {"label": "Flowers and puja waste", "mass": 0.060, "vol": 0.40, "draft": 15, "blind": 0.010, "colour": "#E9A23B"},
     "weed":     {"label": "Water hyacinth and weed", "mass": 0.400, "vol": 3.00, "draft": 60, "blind": 0.050, "colour": "#4f8a3c"},
     "oil":      {"label": "Oil sheen patches",     "mass": 0.000, "vol": 0.00, "draft": 0,  "blind": 0.020, "colour": "#8c6bb1"},
+    "can":      {"label": "Cans and metal",        "mass": 0.020, "vol": 0.35, "draft": 40, "blind": 0.004, "colour": "#b8c2c4"},
+    "paper":    {"label": "Paper and cardboard",   "mass": 0.030, "vol": 0.20, "draft": 3,  "blind": 0.040, "colour": "#c9a878"},
+    "butt":     {"label": "Cigarette butts",       "mass": 0.0005, "vol": 0.002, "draft": 3, "blind": 0.0005, "colour": "#efe4c8"},
+    "glass":    {"label": "Glass (sinks)",         "mass": 0.200, "vol": 0.30, "draft": 0,  "blind": 0.000, "colour": "#7fb39a",
+                 "sinks": True},
 }
+
+# Real-world litter composition from TACO (Trash Annotations in Context, CC BY 4.0,
+# doi 10.5281/zenodo.3587843): 3,599 object crops prepared in the WasteI project's
+# WasteOS datasets. Measured shares: plastic 58.6%, metal 14.0%, cigarette 7.1%,
+# cardboard 6.9%, paper 6.8%, glass 5.3%, other 1.3%. TACO is mostly land litter
+# photographed outdoors, not floating lake waste, and gives counts, not density.
+# ASSUMPTION: plastic splits 25% bottles, 40% bags and film, 35% wrappers.
+TACO_COUNTS = {"plastic": 2110, "metal": 504, "cigarette": 255, "cardboard": 250, "paper": 244,
+               "glass": 191, "other": 45}
+_TACO_N = sum(TACO_COUNTS.values())
+_tp = TACO_COUNTS["plastic"] / _TACO_N
+TACO_SHARE = {"pet": _tp * .25, "film": _tp * .40, "wrapper": _tp * .35 + TACO_COUNTS["other"] / _TACO_N,
+              "can": TACO_COUNTS["metal"] / _TACO_N, "butt": TACO_COUNTS["cigarette"] / _TACO_N,
+              "paper": (TACO_COUNTS["cardboard"] + TACO_COUNTS["paper"]) / _TACO_N,
+              "glass": TACO_COUNTS["glass"] / _TACO_N}
 
 # Waste mixes: items per 100 m2 of water near the unit, and the share of each type.
 MIXES = {
+    "litter":  {"label": "Real litter mix (TACO data)", "density": 1.0, "share": TACO_SHARE,
+                "source": "TACO, 3,599 litter items (CC BY 4.0), via the WasteI project"},
     "corner":  {"label": "Lake corner, typical", "density": 1.0,
                 "share": {"pet": .15, "film": .25, "foam": .10, "wrapper": .30, "flowers": .08, "weed": .10, "oil": .02}},
     "outfall": {"label": "Drain outfall mouth", "density": 3.0,
@@ -83,6 +105,10 @@ MIXES = {
                 "share": {"pet": .05, "film": .10, "foam": .05, "wrapper": .10, "flowers": .05, "weed": .63, "oil": .02}},
 }
 
+for _m in MIXES.values():
+    for _k in WASTE:
+        _m["share"].setdefault(_k, 0.0)
+
 # Designs. Geometry and prices come from the structural options page (2026-12-16).
 # p_entry = chance an item that reaches the mouth gets in and stays (ASSUMPTION).
 DESIGNS = {
@@ -91,24 +117,28 @@ DESIGNS = {
           "crest_m": calcs.CREST_LENGTH, "a_in_m2": calcs.A_IN, "mass_kg": None,
           "mouth_m": 0.50, "boom_m": 3.0 * math.sin(math.radians(45)), "pull": True,
           "mesh_m2": 0.50, "capacity_l": 40, "cost_inr": 87696,
-          "p_entry": {"pet": .95, "film": .80, "foam": .70, "wrapper": .90, "flowers": .75, "weed": .15, "oil": .50}},
+          "p_entry": {"pet": .95, "film": .80, "foam": .70, "wrapper": .90, "flowers": .75, "weed": .15, "oil": .50,
+                      "can": .85, "paper": .80, "butt": .90, "glass": 0.0}},
     "B": {"label": "Long mesh sock", "note": "U-weir and a 1.5 m sock (estimate)",
           "kind": "weir", "panel_w": 200, "battery_wh": 25.6 * 12, "aeration": True,
           "crest_m": 1.60, "a_in_m2": 0.37, "mass_kg": 115.0,
           "mouth_m": 0.75, "boom_m": 3.0 * math.sin(math.radians(45)), "pull": True,
           "mesh_m2": 1.95, "capacity_l": 150, "cost_inr": 92500,
-          "p_entry": {"pet": .95, "film": .85, "foam": .55, "wrapper": .90, "flowers": .80, "weed": .20, "oil": .50}},
+          "p_entry": {"pet": .95, "film": .85, "foam": .55, "wrapper": .90, "flowers": .80, "weed": .20, "oil": .50,
+                      "can": .85, "paper": .85, "butt": .90, "glass": 0.0}},
     "C": {"label": "Passive drift trap", "note": "V-booms and a cage, no pump (estimate)",
           "kind": "passive", "panel_w": 30, "battery_wh": 12.8 * 12, "aeration": False,
           "mouth_m": 0.0, "boom_m": 3.0, "pull": False,
           "mesh_m2": 0.0, "capacity_l": 140, "cost_inr": 42500,
           "base_loads_wh": 2.0,
-          "p_entry": {"pet": .90, "film": .55, "foam": .90, "wrapper": .60, "flowers": .85, "weed": .50, "oil": .05}},
+          "p_entry": {"pet": .90, "film": .55, "foam": .90, "wrapper": .60, "flowers": .85, "weed": .50, "oil": .05,
+                      "can": .90, "paper": .60, "butt": .35, "glass": 0.0}},
     "D": {"label": "Lifting belt", "note": "Inclined belt into a dry hopper (estimate)",
           "kind": "belt", "panel_w": 200, "battery_wh": 25.6 * 12, "aeration": True,
           "mouth_m": 0.60, "boom_m": 1.5, "pull": False, "belt_w": 40.0, "belt_duty": 0.30,
           "mesh_m2": 0.0, "capacity_l": 80, "cost_inr": 100000,
-          "p_entry": {"pet": .95, "film": .60, "foam": .95, "wrapper": .65, "flowers": .90, "weed": .80, "oil": .15}},
+          "p_entry": {"pet": .95, "film": .60, "foam": .95, "wrapper": .65, "flowers": .90, "weed": .80, "oil": .15,
+                      "can": .90, "paper": .70, "butt": .30, "glass": 0.0}},
 }
 
 # Default conditions. wind_dir_deg: 0 = blowing straight into the mouth.
@@ -287,11 +317,14 @@ def simulate(cond=None, timeline=False):
             w_flow = d["mouth_m"] + pull + d["boom_m"]           # unit placed facing the outfall
             w_eddy = d["mouth_m"] + pull + d["boom_m"] / math.pi  # random direction
             flux = density * (WIND_DRIFT * wind * w_wind + c["current"] * w_flow + EDDY_DRIFT * w_eddy) * DT_S
-            t["arrived"] += flux
+            floating = flux * sum(mix["share"][k] for k, w in WASTE.items() if not w.get("sinks"))
+            t["arrived"] += floating          # sinking items (glass) never reach a surface skimmer
             if not active or density == 0:
-                t["escaped"] += flux
+                t["escaped"] += floating
                 continue
             for k, w in WASTE.items():
+                if w.get("sinks"):
+                    continue
                 n_arr = flux * mix["share"][k]
                 p = d["p_entry"][k] * (1 - state["jam"])
                 if op:  # items floating deeper than the skim layer may hang on the rim (tank-test this)
@@ -426,7 +459,7 @@ def reference():
     """Scenarios the browser model must reproduce (checked by sim/test_model.mjs)."""
     cases = []
     for k in DESIGNS:
-        for extra in ({}, {"mix": "outfall", "current": 0.05, "days": 7},
+        for extra in ({}, {"mix": "outfall", "current": 0.05, "days": 7}, {"mix": "litter", "days": 2},
                       {"mix": "ghat", "season": "monsoon", "wind": 0.5, "days": 3}):
             cond = dict({"design": k}, **extra)
             run = simulate(cond)

@@ -153,15 +153,19 @@
         const wFlow = d.mouth_m + pull + d.boom_m;
         const wEddy = d.mouth_m + pull + d.boom_m / Math.PI;
         const flux = density * (S.WIND_DRIFT * wind * wWind + c.current * wFlow + S.EDDY_DRIFT * wEddy) * S.DT_S;
-        t.arrived += flux;
+        let floating = 0;
+        for (const k in P.waste) if (!P.waste[k].sinks) floating += mix.share[k] || 0;
+        floating *= flux;
+        t.arrived += floating;            // sinking items (glass) never reach a surface skimmer
         const stepCaught = {};
         let stepEscaped = 0;
         if (!active || density === 0) {
-          t.escaped += flux; stepEscaped = flux;
+          t.escaped += floating; stepEscaped = floating;
         } else {
           for (const k in P.waste) {
             const w = P.waste[k];
-            const nArr = flux * mix.share[k];
+            if (w.sinks) continue;
+            const nArr = flux * (mix.share[k] || 0);
             let p = d.p_entry[k] * (1 - st.jam);
             if (op) p *= 0.6 + 0.4 * Math.min(1, op.skim_mm / Math.max(w.draft, 1));
             let n = nArr * p;
