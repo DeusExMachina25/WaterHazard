@@ -2,6 +2,9 @@
 
 One entry per decision that would be costly to reverse. Newest first.
 
+### D14 · 2026-12-16 · Execute D12 pricing (+ GST), 60/40 terms, full reserves, and Golf/Resort export tier
+Executed D12 in `finance/model.py`: flagship Adopt-a-WaterHazard moves to ₹1,85,000 + 18% GST (preserving ₹1,50,000 + GST strictly for the first 5 Founding sites), outright India sales move to ₹1,45,000 + GST plus ₹3,000/mo monitoring, and domestic terms shift from 50/50 (+6 months) to 60% on PO/install and 40% on 30-day commissioning acceptance. Added explicit reserves that were previously omitted: ₹3,800/mo crew service (for realistic 4–6×/week basket emptying and probe wiping), 8% warranty reserve on unit build cost, ₹350/mo asset/liability insurance per live sponsored unit, and 5% sales/channel commission. Added the Golf/Resort/Marina export tier (US$6,500 + US$65/mo monitoring on ₹1,45,000 upgraded export build/freight cost), which takes the 18-month Global/Premium scenario above US$250,000 gross revenue. Rejected: keeping ₹1.5L GST-inclusive pricing or subsidizing 6-month CSR credit lines, which pushed the legacy trough to −₹5.28 lakh and crushed margin when GST is accounted for.
+
 ### D13 · 2026-12-16 · Rename the product from NeerBin to WaterHazard
 The founder renamed the product to WaterHazard across the whole project: docs, code comments, firmware (`env:waterhazard-pod`, default `DEVICE_ID "waterhazard-dock-01"`), the schema header, drawings and diagrams. The sponsorship becomes "Adopt-a-WaterHazard". Numbers did not change. Costly to reverse once plaques are etched, the GitHub repo is named and units report under the new device IDs. **Still open:** a trademark search (Class 7/9/37/42). "Water hazard" is a common golf and safety phrase, so a plain word mark may be hard to register; a stylised mark or a distinctive tagline may be needed. Planned GitHub repo name changes from `neerbin` to `waterhazard`.
 
