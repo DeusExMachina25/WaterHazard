@@ -14,6 +14,7 @@ All notable changes to WaterHazard. Newest first. Dates are IST.
 ## 2026-12-16: Two agents, one repo (branch `claude/project-thread-4401ai`)
 
 ### Added
+- **Three agents:** Antigravity (Gemini) added beside Claude Code and Codex: branch prefixes `claude/`, `codex/`, `antigravity/`; `GEMINI.md` points to `AGENTS.md`; HANDOFF gains a **Who is working on what** table every agent updates.
 - **`AGENTS.md`:** shared rules for Claude Code, Codex and Gemini: fetch first, read HANDOFF, one branch per change, `claude/*` vs `feat/*` ownership, never push to another agent's branch, no price changes without the founder's yes, how to resolve CHANGELOG conflicts. `CLAUDE.md` points to it.
 - **`.gitattributes`:** LF line endings everywhere so Windows edits do not rewrite whole files (`hardware/bom.csv` left byte-exact for the CI diff check).
 - **`.gitignore`:** `node_modules/`, `.next/`, `out/`, `*.tsbuildinfo` for the dashboard.

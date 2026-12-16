@@ -1,25 +1,29 @@
 # Rules for every AI agent working on WaterHazard
 
-Claude Code, Codex, Gemini/Antigravity and any other agent all follow this file.
-Claude reads `CLAUDE.md`, Codex reads `AGENTS.md`, Gemini reads `GEMINI.md`;
-the first and last just point here, so there is one set of rules.
+Three AI agents work on this repo: **Claude Code**, **Codex** (ChatGPT) and **Antigravity** (Gemini).
+All of them follow this file. Claude reads `CLAUDE.md`, Codex reads `AGENTS.md`, Antigravity reads `GEMINI.md`;
+the other two just point here, so there is one set of rules.
 
 ## Before you start
 
-1. `git fetch origin --prune`, then `git status`. Never start on a dirty tree you did not make.
-2. Read `docs/HANDOFF.md` (where things stand) and skim the newest `docs/CHANGELOG.md` entry.
-3. List open pull requests and `origin/claude/*` and `origin/feat/*` branches.
-   If one already touches the files you need, build on top of it or stop and ask the owner. Do not start a parallel version.
+1. `git fetch origin --prune`, then `git status`. Never start on a dirty tree you did not make. If your branch is only behind its upstream, `git pull --ff-only`.
+2. Read `docs/HANDOFF.md` first, especially **Who is working on what**, then skim the newest `docs/CHANGELOG.md` entry.
+3. List open pull requests and the `claude/*`, `codex/*`, `antigravity/*` and `feat/*` branches.
+   If one already touches the files you need, build on top of it or stop and ask the founder. Do not start a parallel version.
+4. Add a row for your task to **Who is working on what** in `docs/HANDOFF.md` (agent, branch, files, started). Remove it when your PR merges or closes.
 
 ## Branches: who owns what
 
 | Prefix | Owner |
 |---|---|
 | `claude/*` | Claude Code |
-| `feat/*`, `fix/*`, `chore/*` | Codex / Gemini (or the founder) |
+| `codex/*` | Codex |
+| `antigravity/*` | Antigravity (Gemini) |
+| `feat/*`, `fix/*`, `chore/*` | The founder. Older `feat/*` branches (PRs #12 to #14) came from Codex or Antigravity before this rule |
 
 - One branch and one pull request per change, always cut from the latest `main`.
-- Never push to, rebase or force-push another agent's branch. If you need its work, wait for it to merge, or branch from it and say so in your PR.
+- Never push to, rebase, reset or force-push another agent's branch, and never overwrite uncommitted edits you did not make. If you need its work, wait for it to merge, or branch from it and say so in your PR.
+- Name the agent in the PR title's first word in brackets, e.g. `[codex] Dashboard: …`, so the founder can tell who wrote what (all commits carry the founder's name).
 - `main` only moves through merged pull requests, with CI green.
 
 ## Numbers and prices
