@@ -14,11 +14,7 @@
 #include <DallasTemperature.h>
 #include <TinyGPSPlus.h>
 
-#if __has_include("config.h")
-#include "config.h"
-#else
-#include "config.example.h"
-#endif
+#include "settings.h"   // config.h, or config.example.h in CI
 
 // ---------- analog board (ADS1115, 16-bit) ----------
 
@@ -144,7 +140,8 @@ class Tilt {
   }
 
   // Angle between the unit's "up" and gravity, in degrees. NAN if the sensor is missing.
-  float degrees() {
+  // (Not called degrees(): Arduino.h defines a degrees() macro that would swallow it.)
+  float angleDeg() {
     if (!ok_) return NAN;
     Wire.beginTransmission(0x68);
     Wire.write(0x3B);   // ACCEL_XOUT_H
