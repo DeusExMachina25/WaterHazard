@@ -45,4 +45,6 @@ Read this first. It says where things stand and what to do next. Update it after
 
 ## Conventions
 
+Several AI agents (Claude Code, Codex, Gemini) work on this repo. All follow [`AGENTS.md`](../AGENTS.md): fetch and read this file first, `claude/*` branches belong to Claude and `feat/*` to the others, never push to another agent's branch, never change a price without the founder's yes.
+
 Branch per change, small commits, PR into `main`, CI must be green. Secrets in `config.h` and `.env` only. Update this file and `CHANGELOG.md` after every big change; add a paragraph to `DECISIONS.md` for anything costly to reverse.

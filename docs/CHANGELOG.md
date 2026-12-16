@@ -2,6 +2,19 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Two agents, one repo (branch `claude/project-thread-4401ai`)
+
+### Added
+- **`AGENTS.md`:** shared rules for Claude Code, Codex and Gemini: fetch first, read HANDOFF, one branch per change, `claude/*` vs `feat/*` ownership, never push to another agent's branch, no price changes without the founder's yes, how to resolve CHANGELOG conflicts. `CLAUDE.md` points to it.
+- **`.gitattributes`:** LF line endings everywhere so Windows edits do not rewrite whole files (`hardware/bom.csv` left byte-exact for the CI diff check).
+- **`.gitignore`:** `node_modules/`, `.next/`, `out/`, `*.tsbuildinfo` for the dashboard.
+
+### Found (overlap review of all open PRs, no numbers changed)
+- Codex/Gemini PRs #12 (finance), #13 (dashboard), #14 (sim) merge cleanly into `main`. Only `docs/CHANGELOG.md` and `docs/HANDOFF.md` conflict, between Claude PRs #9, #10/#14 and #11.
+- #12 changes prices (₹1.85 lakh sponsorship, ₹1.45 lakh sale, 60/40 terms, export tier). Waiting on the founder's decision; docs still show the old prices.
+- #13's `dashboard_rls.sql` lets any signed-in user update every column of `devices` and read `key_hash`; live charts use demo series. Needs a fix before it touches a real Supabase project.
+- Pump DCP-8000 (calcs) vs DCP-8500 (BOM) is still open (issue #2); no PR changes it.
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added
