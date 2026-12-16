@@ -16,6 +16,7 @@ const STATUS_COLOR = {
   low_battery: "#b86a12",
   silent: "#b86a12",
   storm: "#a63429",
+  algal_bloom_risk: "#b86a12",
 };
 
 export function FleetMap({ bundles, selectedId, onSelect, referenceNowIso }: FleetMapProps) {

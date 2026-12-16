@@ -132,7 +132,22 @@ export async function loadStationById(id: string): Promise<{
   };
 }
 
-export type StationHealth = "ok" | "bag_full" | "low_battery" | "silent" | "storm";
+export type StationHealth =
+  | "ok"
+  | "bag_full"
+  | "low_battery"
+  | "silent"
+  | "storm"
+  | "algal_bloom_risk";
+
+export function hasAlgalBloomRisk(reading: ReadingRecord | null): boolean {
+  if (!reading) return false;
+  if (reading.alerts.includes("algal_bloom_risk")) return true;
+  const highTurbidity = reading.turbidity_v !== null && reading.turbidity_v < 1.8;
+  const phSpike = reading.ph !== null && reading.ph > 8.6;
+  const lowDo = reading.do_mg_l !== null && reading.do_mg_l < 4.0;
+  return highTurbidity && (phSpike || lowDo);
+}
 
 export function getStationHealth(bundle: StationBundle, referenceNowIso: string): {
   status: StationHealth;
@@ -166,6 +181,9 @@ export function getStationHealth(bundle: StationBundle, referenceNowIso: string)
   if (minutesQuiet > 45) {
     return { status: "silent", label: `Silent ${minutesQuiet}m`, minutesQuiet };
   }
+  if (hasAlgalBloomRisk(latestReading)) {
+    return { status: "algal_bloom_risk", label: "Algal Bloom Risk", minutesQuiet };
+  }
   return { status: "ok", label: "Operational", minutesQuiet };
 }
 
@@ -194,9 +212,9 @@ export async function queueCommandToSupabase(
 ): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
   if (!client) return { ok: true };
-  const { error } = await client
-    .from("devices")
-    .update({ pending_command: command })
-    .eq("id", deviceId);
+  const { error } = await client.rpc("queue_device_command", {
+    p_device: deviceId,
+    p_command: command,
+  });
   return error ? { ok: false, error: error.message } : { ok: true };
 }

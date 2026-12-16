@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   getStationHealth,
+  hasAlgalBloomRisk,
   queueCommandToSupabase,
   submitEmptyingToSupabase,
 } from "@/lib/data";
@@ -369,6 +370,27 @@ export function OperatorDashboard({
                   <span>Sponsor: {selected.device.sponsor ?? "Pilot"}</span>
                   <span>Last report: {fmtTime(selected.device.last_seen_at)}</span>
                 </div>
+
+                {hasAlgalBloomRisk(latest) && (
+                  <div
+                    style={{
+                      marginTop: 10,
+                      fontSize: 12,
+                      padding: "8px 10px",
+                      borderRadius: 8,
+                      border: "1px solid rgba(184, 106, 18, 0.35)",
+                      background: "var(--warn-bg)",
+                      color: "var(--warn)",
+                      fontWeight: 500,
+                    }}
+                  >
+                    <strong>Algal Bloom Risk:</strong> High turbidity (turbidity_v &lt; 1.8 V) with{" "}
+                    {latest?.ph !== null && latest?.ph !== undefined && latest.ph > 8.6
+                      ? `elevated daytime pH (${latest.ph.toFixed(2)} > 8.6)`
+                      : `low DO (${latest?.do_mg_l?.toFixed(1) ?? "—"} < 4.0 mg/L)`}
+                    . Verify 03:00–06:00 aeration &amp; wipe probes on next visit.
+                  </div>
+                )}
 
                 {selected.device.pending_command && (
                   <div
