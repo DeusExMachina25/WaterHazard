@@ -38,6 +38,7 @@ LATE_SKIM_SOC = 0.80            # LATE_SKIM_BATTERY_V 26.7 V is about 80% charge
 RESUME_SOC = 0.90               # ASSUMPTION: charger reaches absorption at about 90%
 STORM_WIND = 12.0               # ASSUMPTION: m/s at which tilt sway trips storm mode
 BAG_FULL_MM = 180.0             # BAG_FULL_MM: inside level this far down = bag full
+MAX_INSIDE_MM = (calcs.BARREL_H - 0.08) * 1000  # pump intake sits ~620 mm below rim
 NIGHT = (18.0, 6.0)             # navigation light on (calcs.energy: 12 h)
 
 # ------------------------------------------------------------------ site and drift (ASSUMPTIONS)
@@ -284,7 +285,7 @@ def simulate(cond=None, timeline=False):
                 t["pump_h"] += dt_h
                 t["pumped_m3"] += op["flow_m3h"] * dt_h
                 t["skimmed_m2"] += op["flow_m3h"] * dt_h / (op["skim_mm"] / 1000)
-                inside_mm = op["delta_mm"] + (mesh_loss - calcs.MESH_LOSS) * 1000
+                inside_mm = min(MAX_INSIDE_MM, op["delta_mm"] + (mesh_loss - calcs.MESH_LOSS) * 1000)
                 if inside_mm >= BAG_FULL_MM:
                     state["alert"] = True
             elif mode == "skim" and d["kind"] == "belt":
