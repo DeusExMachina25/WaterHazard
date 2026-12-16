@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WaterHazard structural options</title>
-<meta name="claude:search" content="A product-development comparison of six structural designs for a solar floating trash skimmer: a pumped barrel weir, a long mesh sock, a passive V-boom drift trap, an inclined conveyor belt, an unpowered outfall net sock and a pumped conveyor sock to an offshore store. It also checks unpowered energy sources. Each design has a line sketch, rough mass, cost and energy, catch, clogging and wildlife notes, patent distance and maintenance. Ends with an adjustable weighted scoring matrix and a recommendation of which two to build.">
+<meta name="claude:search" content="A product-development comparison of seven structural designs, led by a hybrid drift trap with jet-swept booms, for a solar floating trash skimmer: a pumped barrel weir, a long mesh sock, a passive V-boom drift trap, an inclined conveyor belt, an unpowered outfall net sock and a pumped conveyor sock to an offshore store. It also checks unpowered energy sources. Each design has a line sketch, rough mass, cost and energy, catch, clogging and wildlife notes, patent distance and maintenance. Ends with an adjustable weighted scoring matrix and a recommendation of which two to build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,9 @@ ul{padding-left:1.1em;margin:0}li{margin-bottom:6px}
 
 <header class="band hero"><div class="wrap">
 <div>
-<h1>Build the barrel and the drift trap side by side. Test the long bag in a tank first.</h1>
+<h1>G, a drift trap with jet-swept booms, scores 86. It needs a tank test to earn it.</h1>
+<p><strong>Latest, 16 December:</strong> you asked for a design over 85, with the weights unchanged. <strong>G</strong> keeps C's booms and cage, and adds a 10 W pump that sends the cage's own water back out as two jets running along the booms. That way it makes its own drift in a calm, when C sits idle. The score holds only if those jets really sweep trash 3 m along the booms; if they don't, G falls to 78. Earlier designs A to F follow below.</p>
+<p class="note">Earlier verdict, kept for the record: build the barrel and the drift trap side by side, and test the long bag in a tank first.</p>
 <p><strong>Update, 16 December evening:</strong> I looked at your two new questions, skimmers with no electricity and a sock that keeps carrying trash to a bigger store offshore. They are now designs <strong>E</strong> and <strong>F</strong> below, with a section on unpowered energy sources. Short answer: the wind is the only free engine on still water, and it already moves the trash. So C stays the no-pump design, and E is the same idea for drain outfalls. F works on paper, but it costs about ₹1.34 lakh and leaves a floating pile of trash on the lake.</p>
 <p>Four ways WaterHazard could catch floating trash on still water. <strong>A</strong> is the frozen v1 Dock design and stays the baseline. <strong>B</strong> is your long mesh bag. <strong>C</strong> and <strong>D</strong> are new: a passive V-boom trap with no pump, and a belt that lifts trash out of the water.</p>
 <p>The cheap passive trap (C) scores highest on paper because it costs about half as much and uses almost no power, but its catch in calm air is unproven. That is exactly the question a ₹40,000 build next to A at the pilot can answer.</p>
@@ -82,10 +84,18 @@ ul{padding-left:1.1em;margin:0}li{margin-bottom:6px}
 <div class="lineup" id="lineup"></div>
 </div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#designs">The six designs</a><a href="#free">No electricity?</a><a href="#mesh">Metal mesh</a><a href="#score">Scoring</a><a href="#plan">What to build</a><a href="#money">Money</a><a href="#flags">Flags</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#g">Design G</a><a href="#designs">All seven designs</a><a href="#free">No electricity?</a><a href="#mesh">Metal mesh</a><a href="#score">Scoring</a><a href="#plan">What to build</a><a href="#money">Money</a><a href="#flags">Flags</a></nav>
+
+<section class="band" id="g" style="background:var(--card)"><div class="wrap">
+<h2>Where G's points come from</h2>
+<p>G starts from C, which scored 79. C's one big weakness is calm-water catch, which carries the most weight (20). G spends a little money and power to fix it, and picks up two cheap wins on the way. Everything moves by whole points on the same 1–5 scale and the same weights.</p>
+<div class="bars" id="gsteps"></div>
+<h3 style="margin-top:28px">What has to be true, and how we find out</h3>
+<div class="mesh" id="gtests"></div>
+</div></section>
 
 <section class="band" id="designs"><div class="wrap">
-<h2>How each one catches trash</h2>
+<h2>How each of the seven catches trash</h2>
 <p>Every skimmer has to do three things: bring surface trash to a mouth, keep it from escaping, and let a crew empty it fast. The designs differ in what moves the trash. In A and B a pump makes water spill over a rim. In C the wind or the drain flow does the work. In D a belt carries the trash up and out. E uses a drain's own flow, and F adds a pumped current that pushes trash down a hose to a store.</p>
 <div id="cards"></div>
 </div></section>
@@ -105,7 +115,7 @@ ul{padding-left:1.1em;margin:0}li{margin-bottom:6px}
 </div></section>
 
 <section class="band" id="score"><div class="wrap">
-<h2>The scoring matrix: C still leads; E is a strong niche, F the weakest</h2>
+<h2>The scoring matrix: G 86 if its calm sweep works, then C 79</h2>
 <p>Each design gets 1 to 5 on eight criteria. The weights are my starting guess at what matters for a sponsor-funded civic product. Move the sliders to try your own weights; the bars below update. Scores are judgement calls from the numbers above, not test results.</p>
 <div class="scroll"><table id="matrix"></table></div>
 <div class="bars" id="bars"></div>
@@ -196,6 +206,15 @@ F:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side view of design F, 
 <rect x="236" y="96" width="72" height="56" rx="4" fill="none" stroke="${C.p}" stroke-dasharray="4 3"/><rect x="232" y="98" width="80" height="10" rx="5" fill="${C.h}"/>
 ${[[252,124],[270,134],[290,122],[262,142],[284,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C.m}"/>`).join('')}
 ${label(8,18,'Jet pump pushes trash down a 150 mm hose')}${label(312,178,'1.5 m³ net store, 20 m out','end')}</svg>`,
+G:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Plan view of design G, drift trap with jet-swept booms"><rect width="320" height="200" fill="#7aa29c" opacity=".4"/>${ah}
+<path d="M60 22 L236 92" stroke="${C.h}" stroke-width="9" stroke-linecap="round"/><path d="M60 178 L236 108" stroke="${C.h}" stroke-width="9" stroke-linecap="round"/>
+<path d="M64 32 L224 96" stroke="${C.a}" stroke-width="2"/><path d="M64 168 L224 104" stroke="${C.a}" stroke-width="2"/>
+<circle cx="66" cy="34" r="4" fill="${C.m}"/><circle cx="66" cy="166" r="4" fill="${C.m}"/>
+${arrow('M74 44 L130 66')}${arrow('M130 70 L196 96')}${arrow('M74 156 L130 134')}${arrow('M130 130 L196 104')}
+<rect x="236" y="78" width="50" height="44" rx="6" fill="#2b3331" stroke="${C.h}" stroke-width="2"/><rect x="244" y="84" width="34" height="18" fill="#cfe3df" opacity=".7"/>
+<path d="M286 94 L314 88 L314 112 L286 106 Z" fill="#2b3331" opacity=".4" stroke="${C.p}" stroke-dasharray="3 3"/>
+${[[150,100],[170,92],[120,104],[205,98]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C.p}"/>`).join('')}
+${label(8,14,'Jets along the booms make drift in a calm')}${label(312,140,'Cage with viewing window','end')}${label(312,154,'Sock tail at outfalls','end')}</svg>`,
 D:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side section of design D, inclined conveyor belt">${ah}${water(108,id)}${roof}${pontoon}
 <path d="M62 150 L214 70" stroke="${C.a}" stroke-width="14" stroke-linecap="round"/><path d="M62 150 L214 70" stroke="${C.h}" stroke-width="2" stroke-dasharray="6 5"/>
 <circle cx="62" cy="150" r="7" fill="${C.h}"/><circle cx="214" cy="70" r="7" fill="${C.h}"/>
@@ -205,6 +224,14 @@ ${arrow('M14 106 Q32 104 56 124')}
 ${label(8,18,'Belt lifts trash into a dry hopper')}${label(8,32,'Load cell can weigh it')}</svg>`};
 
 const D=[
+{k:'G',n:'Swept drift trap',sub:'New hybrid: C + jet-swept booms + E\'s sock tail',
+f:[['~50 kg','mass, estimate'],['₹62,500','prototype, estimate'],['~100 Wh','loads a day'],['140–300 L','cage, plus sock']],
+how:'C\'s two 3 m booms and cage stay. A small 24 V fountain pump (about 10 W) draws water out of the cage through a screened intake, and pipes it to two nozzles at the far ends of the booms. They shoot 1.1 m/s jets along the booms toward the cage. A cup anemometer turns the jets on only when the wind is under about 1.5 m/s; when it blows, the wind does the work and the pump rests. At a drain outfall, a 1.5–3 m net sock clips to the back of the cage, as in E.',
+catch:'A round jet slows as it spreads: about 15 cm/s of surface current 1 m from the nozzle, 7 cm/s at 2 m and 5 cm/s at 3 m. That matches the drift a 1.7–5 m/s breeze makes, so in a calm, trash along the booms keeps moving toward the cage. These are textbook jet numbers and the weakest link in G: a tank test has to confirm them.',
+clog:'The pump only ever sees screened cage water, so nothing passes through its impeller. Water enters the cage mouth at well under 1 cm/s, so fish are not pulled in; no small-gill mesh. Weed still jams the fingers, as in C.',
+crew:'Same weekly rake and scoop as C. The sock tail at outfalls cuts visits. The pump is a ₹4,000 part you carry a spare of, not A\'s ₹15,000 one.',
+ip:'Excellent distance from Seabin. Jet-driven surface sweeping needs to be in the FTO search too.',
+story:'Better than C. A clear window on the cage lets people watch the catch arrive, and the jets leave visible ripples. Plaque, amber light and live page as on A.'},
 {k:'A',n:'Barrel weir',sub:'Frozen v1 Dock design, the baseline',
 f:[['121 kg','mass, from calcs.py'],['₹87,700','unit, prototype BOM'],['519 Wh','loads a day'],['40 L','basket']],
 how:'A pump empties a 500 mm barrel faster than water can refill it. The whole unit floats, so the lighter barrel lifts it until the rim sits about 7 mm under the surface, and only the top layer, where floating trash lives, spills in. Trash stays in a 40 L basket with a 1 mm bag.',
@@ -222,13 +249,13 @@ crew:'Untie the tail (like a trawl net\'s cod-end) into a sack from the jetty, n
 ip:'Very good. A flat sock behind a fixed weir looks and works nothing like Seabin. Avoid any floating collar that slides inside the mouth.',
 story:'Medium. The catch is out of sight under the water, though a full sock at emptying makes a good photo.'},
 {k:'C',n:'Passive drift trap',sub:'New: V-booms and a cage, no pump',
-f:[['~45 kg','mass, estimate'],['₹40–45k','unit, estimate'],['~40 Wh','loads a day'],['~140 L','cage']],
+f:[['~45 kg','mass, estimate'],['₹49,000','prototype, hardware/bom_c.py'],['~40 Wh','loads a day'],['~140 L','cage']],
 how:'Two floating 3 m booms form a V pointing downwind or downstream. Wind-driven surface drift, or a drain outfall\'s flow, carries trash along the booms into a cage at the point. One-way flexible fingers let trash in but not back out when the wind turns. A 30 W panel runs only the sensor pod and light.',
 catch:'Surface drift is roughly 3% of wind speed. With the wind toward the mouth at 2–4 m/s for 8 hours, a 3 m mouth sweeps about 5,200–10,400 m² a day, similar to A on paper. In still air it catches almost nothing; at a drain mouth with steady flow it likely beats A. Uncertain until tested.',
 clog:'No suction and no small mesh, so the lowest fish risk. Weed mats can jam the cage mouth; the fingers need a weekly rake.',
 crew:'Lift the cage lid and scoop, or swap a cage liner. Nothing spins. Booms need re-tensioning after storms.',
 ip:'Excellent for plain booms (old public art), but include stormwater litter traps in the FTO search.',
-story:'Medium. Looks more like a boom than a product, but half the cost means twice the plaques for the same sponsor money.'},
+story:'Medium. Looks more like a boom than a product, but about half the cost means nearly twice the plaques for the same sponsor money.'},
 {k:'D',n:'Lifting belt',sub:'New: inclined conveyor into a dry hopper',
 f:[['~140 kg','mass, estimate'],['₹95k–1.05L','unit, estimate'],['~250 Wh','loads a day'],['~80 L','hopper']],
 how:'A slow perforated HDPE belt runs from 150 mm under the water up to a hopper 400 mm above it. Short booms guide trash onto the belt. A 40 W gear motor runs about 30% of the time (a few minutes in every ten), replacing the pump.',
@@ -260,6 +287,13 @@ const F=[['Wind rotor under the roof','bad','1.2 W at 3 m/s','A 0.5 m² Savonius
 ['Wind drift into booms (C)','ok','Free, when windy','Uses the energy that is already there. Catches little in a calm, but costs half of A.'],
 ['Drain outflow into a net (E)','ok','Free, where it flows','A drain mouth is the one place on still water with a steady current. About 140 L/s through a small net at 0.3 m/s.']];
 document.getElementById('freegrid').innerHTML=F.map(([n,c,v,t])=>`<div><b>${n}</b><span class="${c}">${v}</span><p style="margin:.4em 0 0">${t}</p></div>`).join('');
+const GS=[['C as it stands',79,''],['Calm catch 2 → 4: jets sweep the booms',87,'+8'],['Build cost 5 → 4: ₹49,000 → ₹62,500',84,'−3'],['Sponsor story 3 → 4: viewing window',86,'+2'],['If the calm sweep fails in the tank',78,'−8']];
+document.getElementById('gsteps').innerHTML=GS.map(([n,v,d],i)=>`<div class="bar${i===3?' top':''}"><span>${n}</span><i style="width:${v}%"></i><span>${v}</span></div>`).join('');
+const GT=[['Jets sweep 3 m of boom','mid','Tank test','Float 50 bottle caps and film scraps along a 3 m boom in still water. Pass if at least 80% reach the cage within 15 minutes with the jets on, against under 20% with them off.'],
+['Calm hours really are about 6 a day','mid','Catch survey','Log wind at each candidate site during the 2-week survey. If calms are rarer, G saves even more power; if longer, check the energy.'],
+['Pump survives months on cage water','mid','Bench run','Run the pump for 14 days on the screened intake in lake water and log its current. A rising current means the screen is blinding.'],
+['Window stays clear','mid','Pilot','Algae on polycarbonate. Budget a monthly wipe, or a replaceable film.']];
+document.getElementById('gtests').innerHTML=GT.map(([n,c,v,t])=>`<div><b>${n}</b><span class="${c}">${v}</span><p style="margin:.4em 0 0">${t}</p></div>`).join('');
 const svgOnly=k=>svgs[k]('w'+k+Math.random().toString(36).slice(2,6));
 document.getElementById('lineup').innerHTML=D.map(d=>`<figure>${svgOnly(d.k)}<figcaption><span>${d.k}</span>${d.n}</figcaption></figure>`).join('');
 document.getElementById('cards').innerHTML=D.map(d=>`<article class="design" id="d${d.k}"><div><div class="pic" style="color:var(--ink)">${svgOnly(d.k)}</div></div>
@@ -274,7 +308,7 @@ const M=[
 ['Knotless HDPE or polyester net','ok','Use for the liner','Cannot rust, cheap (a few hundred rupees a square metre), replaceable. Wears faster against glass and sticks, so treat it as a consumable.']];
 document.getElementById('meshgrid').innerHTML=M.map(([n,c,v,t])=>`<div><b>${n}</b><span class="${c}">${v}</span><p style="margin:.4em 0 0">${t}</p></div>`).join('');
 
-const crit=[['Catch, calm water',20,[4,4,2,2,1,4]],['Catch with wind or outfall flow',10,[3,3,5,5,5,3]],['Build cost',15,[2,2,5,2,5,1]],['Energy margin',10,[3,3,5,4,5,2]],['Crew time and reliability',15,[3,4,4,2,3,3]],['Fish and wildlife safety',10,[3,3,4,3,3,2]],['Distance from Seabin patent',10,[4,5,5,5,5,4]],['Sponsor story',10,[4,3,3,5,2,2]]];
+const crit=[['Catch, calm water',20,[4,4,4,2,2,1,4]],['Catch with wind or outfall flow',10,[5,3,3,5,5,5,3]],['Build cost',15,[4,2,2,5,2,5,1]],['Energy margin',10,[5,3,3,5,4,5,2]],['Crew time and reliability',15,[4,3,4,4,2,3,3]],['Fish and wildlife safety',10,[4,3,3,4,3,3,2]],['Distance from Seabin patent',10,[5,4,5,5,5,5,4]],['Sponsor story',10,[4,4,3,3,5,2,2]]];
 const def=crit.map(c=>c[1]);let wts=def.slice();
 const tbl=document.getElementById('matrix');
 tbl.innerHTML=`<thead><tr><th>Criterion</th><th>Weight</th>${D.map(d=>`<th>${d.k}</th>`).join('')}</tr></thead><tbody>${crit.map((c,i)=>`<tr><td>${c[0]}</td><td><label class="w"><input type="range" id="w${i}" min="0" max="30" step="1" value="${c[1]}" aria-label="Weight for ${c[0]}"><output id="o${i}">${c[1]}</output></label></td>${c[2].map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody>`;

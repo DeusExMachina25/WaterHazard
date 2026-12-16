@@ -100,6 +100,55 @@ def sock_litres(length, mouth=(0.6, 0.3), tail=(0.25, 0.15)):
     return length / 3 * (a1 + a2 + math.sqrt(a1 * a2)) * 1000
 
 
+# ---------------------------------------------------------------- 5. swept drift trap (G = C + jet sweep + E tail)
+# Option C's V-booms and cage, plus a small pump that draws water out of the
+# cage (through its mesh) and returns it as two surface jets running along the
+# booms toward the mouth. In a calm the jets make the "wind drift" that is
+# missing; in wind or at an outfall the pump stays off and it is plain C or E.
+JET_NOZZLES = 2
+JET_Q_EACH = 1.5 / 3600       # m3/s per nozzle
+JET_D = 0.022                 # nozzle bore, m
+JET_K = 1.5                   # pipe, tee, bends to the nozzle (velocity heads)
+JET_PIPE_HEAD = 0.10          # m, 3 m of 32 mm pipe along each boom
+SMALL_PUMP_EFF = 0.25         # small DC fountain pump, wire to water
+SMALL_PUMP_MIN_W = 10.0       # such pumps rarely draw less than this
+CALM_HOURS = 6                # daylight hours a day with wind under ~1.5 m/s (guess; check the catch survey)
+G_MOUTH_W, G_MOUTH_DEPTH = 0.50, 0.35
+G_PANEL_W = 100               # C's single panel
+ROUND_JET_K = 6.2             # centreline decay u = K u0 d / x for a round free jet (conservative near a boom)
+
+
+def jet_sweep():
+    area = math.pi / 4 * JET_D ** 2
+    u0 = JET_Q_EACH / area
+    q = JET_Q_EACH * JET_NOZZLES
+    head = (1 + JET_K) * u0 ** 2 / (2 * G) + JET_PIPE_HEAD
+    electric = max(RHO * G * q * head / SMALL_PUMP_EFF, SMALL_PUMP_MIN_W)
+    speed = {x: ROUND_JET_K * u0 * JET_D / x for x in (1.0, 2.0, 3.0)}
+    loads = electric * CALM_HOURS + 1.3 * 24 + 0.5 * 12 + 4
+    pv = G_PANEL_W * SUN_WH_PER_W
+    return dict(nozzle_speed_m_s=u0, flow_m3h=q * 3600, head_m=head, pump_w=electric,
+                sweep_speed_m_s=speed, equivalent_wind_m_s={x: v / DRIFT_FRACTION for x, v in speed.items()},
+                mouth_inflow_m_s=q / (G_MOUTH_W * G_MOUTH_DEPTH), loads_wh=loads, pv_wh=pv,
+                energy_margin=pv / loads)
+
+
+# ---------------------------------------------------------------- 6. scoring (copied to the comparison page)
+# Fixed weights; scores 1-5 are judgement calls from the numbers above.
+WEIGHTS = {"calm catch": 20, "wind/outfall catch": 10, "build cost": 15, "energy margin": 10,
+           "crew time and reliability": 15, "wildlife safety": 10, "distance from Seabin": 10, "sponsor story": 10}
+SCORES = {
+    "A": [4, 3, 2, 3, 3, 3, 4, 4], "B": [4, 3, 2, 3, 4, 3, 5, 3], "C": [2, 5, 5, 5, 4, 4, 5, 3],
+    "D": [2, 5, 2, 4, 2, 3, 5, 5], "E": [1, 5, 5, 5, 3, 3, 5, 2], "F": [4, 3, 1, 2, 3, 2, 4, 2],
+    # G: calm catch 4 ONLY if the tank test shows the jets sweep trash along 3 m booms.
+    "G": [4, 5, 4, 5, 4, 4, 5, 4],
+}
+
+
+def weighted(scores):
+    return sum(w * s / 5 for w, s in zip(WEIGHTS.values(), scores))
+
+
 # ---------------------------------------------------------------- rough costs (Rs, prototype, ESTIMATES, not quotes)
 COSTS = {
     "E outfall sock trap, no electronics": {
@@ -107,6 +156,10 @@ COSTS = {
         "two floats and short wing booms": 4000, "bank anchors or posts, lines": 5000,
         "breakaway link and tie-off tail": 1000},
     "E add-on: small solar data pod (as option C)": {"pod, 30 W panel, battery, sensors": 14000},
+    "G swept drift trap": {
+        "option C prototype (hardware/bom_c.py, PR 11)": 49000, "24 V brushless fountain pump, about 3 m3/h": 4000,
+        "32 mm pipe along both booms, two 22 mm nozzles": 3000, "screened pump intake in the cage": 1000,
+        "cup anemometer (runs jets only in a calm)": 2500, "clear polycarbonate viewing window on the cage": 3000},
     "F conveyor sock over design A": {
         "design A unit (bom_v1.py, unit group)": 87696, "eductor and jet pipework": 4000,
         "20 m of 150 mm suction hose and floats": 16000, "1.5 m3 moored net store": 15000,
@@ -130,6 +183,9 @@ def summary():
         conveyor_flush=conveyor(1 / 6, flush=True),
         sock_litres={l: sock_litres(l) for l in (1.5, 3.0)},
         costs=cost_totals(),
+        jet_sweep=jet_sweep(),
+        scores={k: weighted(v) for k, v in SCORES.items()},
+        g_if_calm_sweep_fails=weighted([2] + SCORES["G"][1:]),
     )
 
 
@@ -154,4 +210,12 @@ if __name__ == "__main__":
               f"loads {c['loads_wh']:.0f} Wh/day, needs {c['panels_100w']} x 100 W panels, store = {c['store_vs_basket']:.0f} baskets")
     for k, v in s["costs"].items():
         print(f"Cost estimate, {k}: Rs {v:,}")
+    j = s["jet_sweep"]
+    print(f"G jet sweep: {j['flow_m3h']:.1f} m3/h, nozzles {j['nozzle_speed_m_s']:.2f} m/s, pump about {j['pump_w']:.0f} W; "
+          f"surface speed " + ", ".join(f"{v * 100:.0f} cm/s at {x:.0f} m (like a {j['equivalent_wind_m_s'][x]:.1f} m/s breeze)"
+                                        for x, v in j['sweep_speed_m_s'].items()))
+    print(f"G mouth inflow {j['mouth_inflow_m_s'] * 100:.1f} cm/s; loads {j['loads_wh']:.0f} Wh/day vs {j['pv_wh']:.0f} Wh"
+          f" from one panel ({j['energy_margin']:.1f}x)")
+    print("Weighted scores:", {k: round(v) for k, v in s["scores"].items()},
+          f"| G if the calm sweep fails: {s['g_if_calm_sweep_fails']:.0f}")
     print("Sock volume:", {k: round(v) for k, v in s["sock_litres"].items()}, "litres")
