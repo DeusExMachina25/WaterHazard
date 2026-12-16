@@ -2,6 +2,17 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Outreach drafts
+
+### Added
+- `docs/outreach/` (drafts only, nothing sent): a reusable 14-day pilot request letter (written for the Yacht Club of Hyderabad, all site details in brackets), a NIDHI-PRAYAS application outline for IITH i-TIC, a one-page founding-site offer (advance credited against purchase, refunded if the pilot or site survey fails), a 2-week manual catch-survey protocol for three sites, and a blank survey log (`catch-survey-log.csv`).
+- `finance/grant_budget.py`: the grant budget in code. Hardware lines come from `bom_v1.py` and `model.py`; new lines are marked "estimate (grant draft)". Total ₹7,21,643, under the ₹10 lakh cap. `--check` fails if it goes over.
+- No prices or model assumptions changed; `finance/model.py --check` still passes. All prices in the drafts are D12 placeholders, quoted + GST; plaque stays text-only.
+
+### Found
+- NIDHI-PRAYAS requires a startup to be under 2 years old and pre-revenue; founding-site advances may count as revenue, so ask i-TIC first.
+- The founding-site advance needs a CA's check on GST timing and on the 2019 deposit-schemes act (keep it credited against the purchase within a year).
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added
