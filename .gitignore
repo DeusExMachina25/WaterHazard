@@ -1,0 +1,25 @@
+# Secrets: never commit these (see docs/HANDOFF.md "Conventions")
+firmware/include/config.h
+.env
+.env.*
+!.env.example
+
+# Build output
+.pio/
+firmware/.pio/
+build/
+*.o
+*.bin
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
