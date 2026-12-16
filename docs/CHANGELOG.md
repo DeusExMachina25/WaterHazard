@@ -2,6 +2,17 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Structural options A–F and an unpowered check (branch claude/unpowered-and-conveyor-sock)
+
+### Added
+- **`engineering/options.py`:** ideation numbers for skimming without electricity and for a pumped "conveyor sock". Imports the pump and weir from `calcs.py`. `--json` for machines. Design estimates only.
+- **`docs/design-options/index.html`:** source of the comparison page https://claude.ai/artifact/LaZCqRFAt8Bzvoi5jW3jBV (six designs, sketches, adjustable scoring).
+
+### Found
+- Design A puts about 7 W of power into the water. A small wind rotor gives about 1.2 W at 3 m/s, and a wave float gives under 0.6 W even from a boat wake, so no free source can replace the pump on still water. The unpowered designs that work catch existing current: wind drift (C) or drain outflow (E, outfall sock trap, about ₹18,000 without electronics).
+- A conveyor sock (F) has to move trash at about 0.4 m/s in a 150 mm hose, which is 25 m³/h. Flushing 10 minutes an hour needs about 612 Wh a day; the whole unit costs about ₹1.34 lakh. Not recommended for now.
+- Nothing in `calcs.py`, the BOM, the finance model or the firmware changed.
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added
