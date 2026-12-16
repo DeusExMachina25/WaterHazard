@@ -23,3 +23,9 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Node / Next.js (dashboard)
+node_modules/
+.next/
+out/
+*.tsbuildinfo

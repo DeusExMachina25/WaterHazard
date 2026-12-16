@@ -6,11 +6,7 @@
 #pragma once
 #include <Arduino.h>
 
-#if __has_include("config.h")
-#include "config.h"
-#else
-#include "config.example.h"
-#endif
+#include "settings.h"   // config.h, or config.example.h in CI
 
 class Modem {
  public:

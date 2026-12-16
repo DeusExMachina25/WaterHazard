@@ -1,0 +1,10 @@
+# Normalise line endings so edits made on Windows do not rewrite whole files.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Written by Python's csv module with CRLF; keep it byte-for-byte so CI's diff check stays exact.
+hardware/bom.csv -text

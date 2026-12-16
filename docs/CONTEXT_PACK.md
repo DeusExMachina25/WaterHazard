@@ -32,7 +32,7 @@ The rim is 1.57 m of weir. At 6 m³/h it only needs to sit about 7 mm under the 
 
 - **Prototype:** ₹95,496 to build and install (unit ₹87,696 + jetty kit ₹7,800), ₹1,04,943 with bolt-ons, against a ₹75,000 target. 47% of the all-in value is from live listings. At a batch of 10: ₹74,350 a unit with bolt-ons, jetty kit ₹6,500.
 - **Unit cost in the model:** ₹74,000 hand-built, ₹66,000 after the rotomould, install ₹8,000.
-- **Offers:** Adopt-a-WaterHazard CSR sponsorship ₹1.5 lakh a unit in year one (50% at install, 50% at +6 months), ₹90,000 a year after; outright sale ₹1.25 lakh plus ₹2,500 a month monitoring; festival rental ₹25,000 a unit per event. Year-one sponsor margin is now 25–30%; sale margin 34–41%.
+- **Offers (D14, all + GST):** Adopt-a-WaterHazard CSR sponsorship ₹1.75 lakh a unit in year one (₹1.5 lakh for the first 5 founding sites; 60% on PO/install, 40% on 30-day commissioning), ₹90,000 a year after; outright sale ₹1.4 lakh plus ₹2,500 a month monitoring; festival rental ₹25,000 a unit per event. Model estimate with the new reserves: year-one sponsor margin about 16%, sale margin about 37% (v1 build cost).
 - **18-month outlook (Jan 2027 – Jun 2028), founder salary and grants excluded:**
 
 | Scenario | Cash in | Net | Lowest cash | Units |

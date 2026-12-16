@@ -10,10 +10,20 @@
 #define APN              "jionet"             // Jio; Airtel IoT SIMs use "airtelgprs.com"
 
 // ---- Bolt-ons: set to 1 once the part is fitted ----
+// (#ifndef lets a build flag such as -DHAS_PH=1 switch one on without editing this file;
+//  CI's waterhazard-pod-boltons build does that to compile every bolt-on.)
+#ifndef HAS_PH
 #define HAS_PH           0    // DFRobot pH kit behind its isolator, on ADS1115 A3
+#endif
+#ifndef HAS_AERATION
 #define HAS_AERATION     0    // 12 V air pump and diffuser on AIR_EN
+#endif
+#ifndef HAS_GPS
 #define HAS_GPS          0    // NEO-M8N on the I2C bus (free-floating sites)
+#endif
+#ifndef HAS_MAT_SENSOR
 #define HAS_MAT_SENSOR   0    // JSN-SR04T looking down at the mouth
+#endif
 
 // ---- Pins (ESP32 DevKit) ----
 #define PIN_MODEM_RX     26   // ESP32 RX <- A7670C TX (Serial1)
