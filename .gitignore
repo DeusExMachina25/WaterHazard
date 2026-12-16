@@ -23,3 +23,7 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Supabase CLI working files (backend/)
+backend/supabase/.temp/
+backend/supabase/.branches/

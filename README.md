@@ -20,7 +20,7 @@ waterhazard/
 ├── engineering/   calcs.py: buoyancy, stability, weir, pump, wind and energy numbers
 ├── hardware/      parts list (bom_v1.py → bom.csv), diagrams, drawings, test notes
 ├── firmware/      ESP32 smart-pod code (PlatformIO)
-├── backend/       database schema for readings and emptying logs (Supabase)
+├── backend/       Supabase: tables, ingest function, Telegram crew alerts (tests run in CI)
 ├── dashboard/     plan for the sponsor and operator dashboard (not started)
 ├── finance/       the 18-month cash model in Python, checked against the sheet
 └── .github/       CI: runs the models, checks the parts list, builds the firmware

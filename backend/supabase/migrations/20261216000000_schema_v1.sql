@@ -1,5 +1,5 @@
 -- WaterHazard backend, design v1 (Postgres on Supabase)
--- Apply with the Supabase SQL editor or `supabase db push` once the project exists.
+-- First migration. Apply with `supabase db push` (see backend/README.md).
 
 create table if not exists devices (
   id            text primary key,              -- matches DEVICE_ID in firmware config.h

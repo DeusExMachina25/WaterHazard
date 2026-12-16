@@ -2,6 +2,19 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Backend ingest and crew alerts
+
+### Added
+- **Ingest Edge Function** (`backend/supabase/functions/ingest`): checks `x-device-key` against `devices.key_hash` (SHA-256, constant-time), validates the reading against the firmware's actual field names, stores it, and replies `{"ok":true}` or `{"ok":true,"command":"…"}` in the shape `handleReply()` parses. Wrong key or unknown unit → 401; malformed → 400; a bare `NaN` or one odd sensor value doesn't lose the reading.
+- **Telegram alerts** for bag full, pump fault, battery low, leak, tilt, charger error (and the mat bolt-on), with de-duplication: one message per reading, 2-hour cooldown on re-raises, 6-hour reminders, "cleared" only after a sent alert, retry if Telegram fails. Per-unit chat override via `devices.alert_chat_id`.
+- **check-silence function** plus a `pg_cron` snippet: one alert when a unit is quiet for 45 minutes, "reporting again" when it returns.
+- **Commands:** `devices.pending_command` is delivered once (`take_pending_command()`); logging an emptying queues `clear` automatically.
+- **Tooling:** `deno task key` makes a device key and the registration SQL; 23 Deno tests with an in-memory store and a fake Telegram; `.github/workflows/backend.yml` runs fmt, lint, type-check, tests, and applies the migrations to Postgres 16 with a smoke test.
+- **`backend/README.md`:** step-by-step setup for a free Supabase project and Telegram bot, with curl examples.
+
+### Changed
+- `backend/schema.sql` moved to `backend/supabase/migrations/20261216000000_schema_v1.sql` (content unchanged) so the Supabase CLI can apply it. New migration adds `readings.uptime_s`, `devices.last_seen_at / pending_command / command_sent_at / alert_chat_id` and the `alert_state` table.
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added

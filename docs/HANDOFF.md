@@ -17,7 +17,7 @@ Read this first. It says where things stand and what to do next. Update it after
 | Engineering model | Done | `engineering/calcs.py`; CI runs it |
 | Hardware | Not started | Build at T-Works, Jan–Feb 2027 |
 | Firmware | v1.0.0 written, untested | Compiles on a laptop against stub headers; CI compiles it for the ESP32 |
-| Backend | Schema v1 draft | No Supabase project yet; ingest function not written |
+| Backend | Ingest + alerts written, tested offline | `backend/`: ingest Edge Function, Telegram alerts with de-duplication, 45-min silence check; 23 Deno tests + SQL smoke test in CI. No Supabase project or bot yet: follow `backend/README.md` (30 min, free) |
 | Dashboard | Not started | Plan in `dashboard/README.md` |
 
 ## Next five actions
