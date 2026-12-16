@@ -15,7 +15,7 @@ Read this first. It says where things stand and what to do next. Update it after
 | Pitch deck | Updated to v1 | Team and contact slides still have [bracketed] placeholders |
 | Parts list | 44 lines, priced | ₹95,496 build and install; ₹1,04,943 all-in; 47% from live quotes |
 | Engineering model | Done | `engineering/calcs.py`; CI runs it |
-| Structural options | Ideation, 2026-12-16 | [Page](https://claude.ai/artifact/LaZCqRFAt8Bzvoi5jW3jBV): A–G compared; hybrid G (C + jet-swept booms) scores 86 if a tank test confirms the sweep. Not yet a build decision. Numbers in `engineering/options.py` |
+| Structural options | Ideation, 2026-12-16 | [Page](https://claude.ai/artifact/LaZCqRFAt8Bzvoi5jW3jBV): A–G compared; hybrid G (C + jet-swept booms) scores 86 if a tank test confirms the sweep. Next: run `docs/tests/g-jet-sweep-tank-test.md` (about ₹5,000) Numbers in `engineering/options.py` |
 | Hardware | Not started | Build at T-Works, Jan–Feb 2027 |
 | Firmware | v1.0.0 written, untested | Compiles on a laptop against stub headers; CI compiles it for the ESP32 |
 | Backend | Schema v1 draft | No Supabase project yet; ingest function not written |

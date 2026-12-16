@@ -12,6 +12,7 @@ All notable changes to WaterHazard. Newest first. Dates are IST.
 - Design A puts about 7 W of power into the water. A small wind rotor gives about 1.2 W at 3 m/s, and a wave float gives under 0.6 W even from a boat wake, so no free source can replace the pump on still water. The unpowered designs that work catch existing current: wind drift (C) or drain outflow (E, outfall sock trap, about ₹18,000 without electronics).
 - A conveyor sock (F) has to move trash at about 0.4 m/s in a 150 mm hose, which is 25 m³/h. Flushing 10 minutes an hour needs about 612 Wh a day; the whole unit costs about ₹1.34 lakh. Not recommended for now.
 - **Design G, swept drift trap (hybrid):** C's booms and cage plus a ~10 W pump that returns cage water as two jets along the booms (about 7 cm/s of surface current 2 m out, like a 2.5 m/s breeze), only in a calm; E's sock tail at outfalls; a viewing window. About ₹62,500 and ~100 Wh a day. Scores 86 with the fixed weights, 78 if the tank test shows the jets don't sweep. The weights and the A–F scores now live in `options.py` too.
+- **`docs/tests/g-jet-sweep-tank-test.md`:** the founder chose to tank-test G's jet sweep before any build (2026-12-16). About ₹5,000; pass if at least 80% of floats along a 3 m boom reach the cage in 15 minutes with the jets on, and under 20% with them off.
 - Nothing in `calcs.py`, the BOM, the finance model or the firmware changed.
 
 ## 2026-12-16: Competition and business analysis
