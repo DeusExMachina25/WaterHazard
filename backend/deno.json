@@ -1,0 +1,25 @@
+{
+  "tasks": {
+    "test": "deno test --allow-env supabase/functions/tests/",
+    "check": "deno check supabase/functions/ingest/index.ts supabase/functions/check-silence/index.ts tools/make_device_key.ts",
+    "key": "deno run tools/make_device_key.ts"
+  },
+  "fmt": {
+    "lineWidth": 110,
+    "include": [
+      "supabase/functions/",
+      "tools/"
+    ]
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "recommended"
+      ]
+    },
+    "include": [
+      "supabase/functions/",
+      "tools/"
+    ]
+  }
+}
