@@ -2,7 +2,7 @@
 
 ESP32 code that runs the pump modes, reads the sensors and the solar charger, raises alerts and posts one JSON reading every 15 minutes over 4G.
 
-**Status:** written, not yet run on hardware. CI compiles it on every push. It also compiles on a laptop against stub Arduino headers (both with and without the bolt-ons), and the VE.Direct parser passes a byte-stream test, but nothing replaces the bench.
+**Status:** written, not yet run on hardware. CI builds it for the ESP32 on every pull request, twice: `waterhazard-pod` (no bolt-ons) and `waterhazard-pod-boltons` (every `HAS_*` switch on). CI also runs the VE.Direct byte-stream test in `test/host/`. Nothing replaces the bench.
 
 ## How the code is laid out
 
@@ -12,7 +12,9 @@ ESP32 code that runs the pump modes, reads the sensors and the solar charger, ra
 | `src/sensors.h` | Bubbler level, water temperature, turbidity, TDS, pH, tilt, leak, GPS and mat sensor |
 | `src/vedirect.h` | Reads the Victron charger: battery volts and amps, solar watts, charge state, errors |
 | `src/modem.h` | A7670C AT commands: network clock and the HTTP POST |
+| `src/settings.h` | Loads `include/config.h`, or `config.example.h` when there is none (CI) |
 | `include/config.example.h` | Pins, schedule, thresholds and which bolt-ons are fitted |
+| `test/host/` | VE.Direct byte-stream test that runs on a laptop with g++ (a tiny Arduino stand-in) |
 
 The pod decides on its own; the cloud only listens. The server can answer a reading with `{"command": "hold" | "storm" | "auto" | "clear"}`; the crew sends `clear` after emptying the bag.
 
@@ -21,7 +23,13 @@ The pod decides on its own; the cloud only listens. The server can answer a read
 ```bash
 pip install platformio
 cp include/config.example.h include/config.h   # device key, APN, and set HAS_* for fitted bolt-ons
-pio run -t upload && pio device monitor
+pio run -e waterhazard-pod -t upload && pio device monitor
+```
+
+Run the charger-reader test from the repo root (no ESP32 needed):
+
+```bash
+g++ -std=c++17 -Wall -Wextra -I firmware/test/host -I firmware/src firmware/test/host/test_vedirect.cpp -o /tmp/test_vedirect && /tmp/test_vedirect
 ```
 
 Bench keys in the serial monitor: `s` pretends it's 07:00 and clears faults (pump on), `h` holds, `c` clears faults, `r` reports now.

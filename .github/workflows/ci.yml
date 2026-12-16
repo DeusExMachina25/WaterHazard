@@ -1,0 +1,92 @@
+# CI: runs on every push and pull request. main is protected, so all four jobs
+# must pass before a pull request can merge.
+#
+#   finance      the 18-month cash model still matches the financial plan sheet
+#   engineering  the engineering model runs and prints valid JSON
+#   bom          hardware/bom.csv is exactly what hardware/bom_v1.py produces
+#   firmware     the ESP32 firmware builds (without and with bolt-ons) and the
+#                VE.Direct charger reader passes its byte-stream test
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cash model matches the sheet
+        run: python finance/model.py --check
+      - name: Grant budget stays under the cap
+        run: python finance/grant_budget.py --check
+
+  engineering:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the engineering model
+        run: |
+          python engineering/calcs.py
+          python engineering/calcs.py --json > calcs.json
+          python -c "import json; d = json.load(open('calcs.json')); print('sections:', ', '.join(d))"
+
+  bom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate the parts list
+        run: python hardware/bom_v1.py
+      - name: bom.csv must match bom_v1.py
+        run: |
+          if ! git diff --exit-code -- hardware/bom.csv; then
+            echo "::error file=hardware/bom.csv::bom.csv is out of date. Run 'python hardware/bom_v1.py' and commit the result."
+            exit 1
+          fi
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: VE.Direct byte-stream test (runs on the CI machine, no ESP32 needed)
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -I firmware/test/host -I firmware/src \
+              firmware/test/host/test_vedirect.cpp -o test_vedirect
+          ./test_vedirect
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            firmware/.pio/libdeps
+          key: pio-${{ runner.os }}-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build waterhazard-pod (no bolt-ons)
+        working-directory: firmware
+        run: pio run -e waterhazard-pod
+      - name: Build waterhazard-pod-boltons (every bolt-on on)
+        working-directory: firmware
+        run: pio run -e waterhazard-pod-boltons

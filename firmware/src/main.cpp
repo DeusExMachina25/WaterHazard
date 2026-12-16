@@ -19,11 +19,7 @@
 #include <Wire.h>
 #include <ArduinoJson.h>
 
-#if __has_include("config.h")
-#include "config.h"
-#else
-#include "config.example.h"   // lets CI build without your private keys
-#endif
+#include "settings.h"   // config.h, or config.example.h in CI
 
 #include "modem.h"
 #include "sensors.h"
@@ -142,7 +138,7 @@ void checkBattery() {
 }
 
 void checkTilt() {
-  tiltNow = tilt.degrees();
+  tiltNow = tilt.angleDeg();
   if (isnan(tiltNow)) return;
   // Slow average of the tilt, and how far each reading swings from it.
   tiltMean = isnan(tiltMean) ? tiltNow : tiltMean * 0.98f + tiltNow * 0.02f;
