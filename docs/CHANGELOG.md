@@ -2,6 +2,24 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: On GitHub, CI green, first real ESP32 build
+
+### Added
+- **GitHub repo** https://github.com/DeusExMachina25/WaterHazard: initial import on `main`, then PR #1.
+- **CI** (`.github/workflows/ci.yml`): `finance` (`model.py --check`, `grant_budget.py --check`), `engineering` (`calcs.py --json`), `bom` (bom.csv must match bom_v1.py), `firmware` (VE.Direct byte-stream test, then PlatformIO builds `waterhazard-pod` and `waterhazard-pod-boltons`).
+- `.gitignore` (config.h, .env, .pio, Python caches), PR template (asks about HANDOFF, CHANGELOG, DECISIONS, prices, secrets, estimates), issue templates (task, bug, decision).
+- `firmware/test/host/`: VE.Direct byte-stream test with a tiny Arduino stand-in (5 cases). The brief said this test existed; it wasn't in the folder.
+- `[env:waterhazard-pod-boltons]` in platformio.ini; `HAS_*` in config.example.h now accept build flags.
+- Labels, 4 milestones and issues #2–#8 (pump mismatch, offline buffering, ingest function, catch survey, trademark/FTO, D12, pilot site).
+
+### Fixed (first real ESP32 build)
+- `#include "config.h"` picked up a config.h from the ESP32 framework, so no pins or thresholds were defined. New `firmware/src/settings.h` loads `firmware/include/config.h` (or config.example.h) by a path that can only match ours, with an `#error` if the wrong file loads.
+- `Tilt::degrees()` clashed with Arduino's `degrees()` macro; renamed `angleDeg()`.
+- Build size: 24% of flash, 7% of RAM. No behaviour changes; still untested on hardware.
+
+### Not changed
+- No numbers in calcs.py, bom_v1.py or model.py. The pump mismatch is logged as issue #2 for a decision.
+
 ## 2026-12-16: Outreach drafts
 
 ### Added
