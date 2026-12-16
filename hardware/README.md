@@ -5,6 +5,7 @@ Design v1, Dock version, frozen on 13 December 2026. The full spec, physics, tes
 ## Files
 
 - `bom_v1.py`: the parts list as code. Run `python hardware/bom_v1.py` to rewrite `bom.csv` and print the totals. Each line has a group: **Unit** (every WaterHazard), **Jetty kit** (site install) or **Bolt-on** (mounting points designed in; bought after the pilot). CI fails if `bom.csv` doesn't match the script.
+- `bom_c.py` → `bom_c.csv`: option C (passive V-boom drift trap, no pump) prototype list for the fast first build, ₹49,000, not frozen. Shared lines use v1 prices. Sizes from `../engineering/calcs_c.py`. Plan in `../docs/BUILD_PLAN.md`.
 - `bom.csv`: 44 lines. Prototype: unit ₹87,696, jetty kit ₹7,800, bolt-ons ₹9,447, so ₹95,496 to build and install and ₹1,04,943 all-in. At a batch of 10: ₹74,350 a unit with bolt-ons. `price_status` is `Quoted` (seen on a live listing, Dec 2026) or `Estimate` (confirm at the shop).
 - `diagrams/v1-section-and-plan`: cross-section and plan with the numbered parts.
 - `diagrams/v1-power-and-data`: how power and signals run from the roof to the pod and the cloud.

@@ -15,12 +15,14 @@ Read this first. It says where things stand and what to do next. Update it after
 | Pitch deck | Updated to v1 | Team and contact slides still have [bracketed] placeholders |
 | Parts list | 44 lines, priced | ₹95,496 build and install; ₹1,04,943 all-in; 47% from live quotes |
 | Engineering model | Done | `engineering/calcs.py`; CI runs it |
-| Hardware | Not started | Build at T-Works, Jan–Feb 2027 |
+| Hardware | Build plan drafted 2026-12-16 | [docs/BUILD_PLAN.md](BUILD_PLAN.md): option C drift trap first (₹49,000, `hardware/bom_c.py`), floats in about 3 weeks; v1 (A) floats about week 7; both side by side at the pilot. Waiting on the person's pick of path, budget and team |
 | Firmware | v1.0.0 written, untested | Compiles on a laptop against stub headers; CI compiles it for the ESP32 |
 | Backend | Schema v1 draft | No Supabase project yet; ingest function not written |
 | Dashboard | Not started | Plan in `dashboard/README.md` |
 
 ## Next five actions
+
+0. **Start the fast build** in `docs/BUILD_PLAN.md`: order the long-lead parts (pump first), request three welding quotes, apply for the T-Works Maker Pass, and run the electronics bench in week 1.
 
 1. **Decide prices** (D12): keep ₹1.5 lakh / ₹1.25 lakh, or move to ₹1.75 lakh / ₹1.4 lakh (the market analysis recommends the move, quoted + GST). Then update the sheet's Assumptions and `finance/model.py` together, and add GST, a warranty reserve and insurance to the model.
 2. **Get three quotes** for the welded PE100 hull (Jeedimetla / IDA Bollaram) and order the long-lead parts: Jebao pump, Victron charger, 24 V battery, A7670C.

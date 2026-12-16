@@ -2,6 +2,17 @@
 
 All notable changes to WaterHazard. Newest first. Dates are IST.
 
+## 2026-12-16: Fast build plan (option C first, then v1)
+
+### Added
+- `docs/BUILD_PLAN.md`: week-by-week plan to get a physical unit on the water in about 3 weeks, long-lead order list with Indian sources, who does what (fabricators, T-Works), bench and tank tests, assembly checklists, and cheap revenue angles.
+- `engineering/calcs_c.py`: sizing estimates for option C (two 200 mm floats, 210 L cage, 3 m V-booms): 36 kg empty, 97 mm draft, positive roll stability, mooring load.
+- `hardware/bom_c.py` and `bom_c.csv`: option C prototype parts, ₹49,000 (28% from live quotes). Lines shared with v1 use v1 prices.
+
+### Found (prices in code not changed)
+- Victron 75/15 ₹8,450 on amazon.in today (BOM ₹8,006). A 25.6 V 12 Ah LiFePO4 is ₹6,051 in stock (BOM ₹8,205). Robocraze's A7670C dev board is sold out; their breakout is ₹1,309. Jebao DCP-8500 stock is uncertain: order it first.
+- T-Works Maker Pass is ₹3,000 a month billed annually, not in either BOM.
+
 ## 2026-12-16: Competition and business analysis
 
 ### Added
