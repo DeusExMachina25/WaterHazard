@@ -432,7 +432,7 @@ function drawPlan(f, now) {
     for (let x = VIEW.x0; x < VIEW.x1; x += 0.35) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), Y(-2.7)); ctx.stroke(); }
     ctx.fillStyle = '#5d5b54'; ctx.fillRect(X(-0.15), Y(-2.75), 0.3 * s, 0.25 * s);
     ctx.strokeStyle = '#A9B2AF'; ctx.lineWidth = 0.08 * s; ctx.beginPath(); ctx.moveTo(X(0), Y(-2.5)); ctx.lineTo(X(0), Y(-0.72)); ctx.stroke();
-    ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif'; ctx.fillText('Jetty and post', X(VIEW.x0) + 10, Y(-2.7) - 8);
+    ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif'; ctx.textAlign = 'right'; ctx.fillText('Jetty and post', X(VIEW.x1) - 12, Y(-2.7) - 8); ctx.textAlign = 'left';
   } else {
     ctx.strokeStyle = 'rgba(246,243,234,.5)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
     [[-2.05, -1.72, -3.4, -2.9], [-2.05, 1.72, -3.4, 2.9], [0.9, 0, 2.6, 0]].forEach(m => { ctx.beginPath(); ctx.moveTo(X(m[0]), Y(m[1])); ctx.lineTo(X(m[2]), Y(m[3])); ctx.stroke(); });

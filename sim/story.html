@@ -74,6 +74,12 @@ select option{color:#1E2322}
 .stats b{display:block;font-family:Fraunces,serif;font-size:24px;line-height:1.1}
 .stats small{font-size:12.5px;color:var(--soft)}
 .hint{pointer-events:none;align-self:end;justify-self:end;color:#e3ebe8;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sponsor-box{margin:10px 0 8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:light-dark(rgba(18,48,47,.04),rgba(255,255,255,.04))}
+.sponsor-row{display:flex;gap:6px;margin-top:5px}
+.sponsor-row input[type=text]{flex:1;min-width:0;font:inherit;font-size:14px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fffdf8,#0f2423);color:var(--ink)}
+.btn-sm{font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:var(--paper);cursor:pointer;white-space:nowrap}
+.btn-sm:hover{opacity:.9}
+.esg-strip{margin-top:7px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
 a{color:inherit}
 footer{position:relative;z-index:2;background:var(--green);color:#cfdcd8;font-size:13px;padding:22px clamp(16px,6vw,96px) 28px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -213,6 +219,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     <label for="lDir">Wind angle to the mouth <b id="lDirV"></b></label><input type="range" id="lDir" min="0" max="180" step="5">
     <label for="lSeason">Season</label><select id="lSeason"></select>
     <label for="lSpeed">Speed <b id="lSpeedV"></b></label><input type="range" id="lSpeed" min="0" max="3" step="1" value="1">
+    <div class="sponsor-box">
+     <label for="lSponsor">Sponsor name on plaque</label>
+     <div class="sponsor-row">
+      <input id="lSponsor" type="text" maxlength="28" placeholder="Company or club">
+      <button type="button" id="lZoomPlaque" class="btn-sm">Zoom to plaque</button>
+     </div>
+     <div class="esg-strip" id="lEsg"></div>
+    </div>
     <div class="stats" id="lStats"></div>
     <p class="src">Engineering view with every assumption: <a href="index.html">the 2D design lab</a>.</p>
    </div>
@@ -276,15 +290,37 @@ const cv = $('gl');
 const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
 renderer.outputEncoding = T.sRGBEncoding;
-renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
 const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(38, 1, 0.05, 900);
 const controls = new T.OrbitControls(camera, cv);
-controls.enabled = false; controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 2; controls.maxDistance = 40;
+controls.enabled = false; controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 0.9; controls.maxDistance = 40;
 
-const hemi = new T.HemisphereLight(0xbcd3dc, 0x1d3533, 0.6); scene.add(hemi);
-const sun = new T.DirectionalLight(0xfff0d6, 2.2); scene.add(sun); scene.add(sun.target);
-const amb = new T.AmbientLight(0xffffff, 0.12); scene.add(amb);
+// Procedural sky + lake HDR environment for realistic aluminium, glass & PE100 reflections
+{
+  const envScene = new T.Scene();
+  const skyDome = new T.Mesh(new T.SphereGeometry(30, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new T.MeshBasicMaterial({color: 0xc2dce8, side: T.BackSide}));
+  const lakeFloor = new T.Mesh(new T.SphereGeometry(30, 24, 12, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.52), new T.MeshBasicMaterial({color: 0x16423f, side: T.BackSide}));
+  const horizonGlow = new T.Mesh(new T.CylinderGeometry(28, 28, 5, 24, 1, true), new T.MeshBasicMaterial({color: 0xf6dfc0, side: T.BackSide}));
+  const sunDisc = new T.Mesh(new T.SphereGeometry(2.8, 12, 10), new T.MeshBasicMaterial({color: 0xfff5dc}));
+  sunDisc.position.set(12, 14, -18);
+  envScene.add(skyDome, lakeFloor, horizonGlow, sunDisc);
+  const pmrem = new T.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  pmrem.dispose();
+}
+
+const hemi = new T.HemisphereLight(0xbcd3dc, 0x1d3533, 0.65); scene.add(hemi);
+const sun = new T.DirectionalLight(0xfff0d6, 2.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -24; sun.shadow.camera.right = 24;
+sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 140;
+sun.shadow.bias = -0.0008;
+scene.add(sun); scene.add(sun.target);
+const amb = new T.AmbientLight(0xffffff, 0.14); scene.add(amb);
 scene.fog = new T.Fog(0xe8e2cf, 60, 320);
 
 // sky dome
@@ -303,16 +339,21 @@ function normalTex() {
 }
 const nTex = normalTex(); nTex.repeat.set(26, 26);
 const hole = {value: new T.Vector3(0, 0, 0)};
-const waterMat = new T.MeshPhongMaterial({color: 0x174a48, specular: 0x3a5654, shininess: 60, normalMap: nTex, normalScale: new T.Vector2(0.18, 0.18), transparent: true, opacity: 0.93});
+const skyGlow = {value: new T.Color(0xcde0e4)};
+const waterMat = new T.MeshStandardMaterial({color: 0x174a48, roughness: 0.14, metalness: 0.18, envMapIntensity: 1.35, normalMap: nTex, normalScale: new T.Vector2(0.22, 0.22), transparent: true, opacity: 0.93});
 waterMat.onBeforeCompile = sh => {
   sh.uniforms.uHole = hole;
+  sh.uniforms.uSkyGlow = skyGlow;
   sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed,1.0)).xyz;');
-  sh.fragmentShader = 'varying vec3 vWP;\nuniform vec3 uHole;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\nif (uHole.z > 0.0 && distance(vWP.xz, uHole.xy) < uHole.z) discard;');
+  sh.fragmentShader = 'varying vec3 vWP;\nuniform vec3 uHole;\nuniform vec3 uSkyGlow;\n' +
+    sh.fragmentShader
+      .replace('void main() {', 'void main() {\nif (uHole.z > 0.0 && distance(vWP.xz, uHole.xy) < uHole.z) discard;')
+      .replace('#include <dithering_fragment>', 'vec3 vDir = normalize(vViewPosition);\nfloat fres = pow(1.0 - max(dot(normal, vDir), 0.0), 4.0);\ngl_FragColor.rgb += uSkyGlow * fres * 0.28;\n#include <dithering_fragment>');
 };
 const NEAR = 64, SEG = reduce ? 40 : 110;
 const nearGeo = new T.PlaneGeometry(NEAR, NEAR, SEG, SEG); nearGeo.rotateX(-Math.PI / 2);
-const near = new T.Mesh(nearGeo, waterMat); scene.add(near);
-const far = new T.Mesh(new T.RingGeometry(NEAR * 0.49, 600, 64, 1), waterMat); far.rotation.x = -Math.PI / 2; far.position.y = -0.01; scene.add(far);
+const near = new T.Mesh(nearGeo, waterMat); near.receiveShadow = true; scene.add(near);
+const far = new T.Mesh(new T.RingGeometry(NEAR * 0.49, 600, 64, 1), waterMat); far.rotation.x = -Math.PI / 2; far.position.y = -0.01; far.receiveShadow = true; scene.add(far);
 const basePos = nearGeo.attributes.position.array.slice();
 let waveA = 0.015, waveK = 2 * Math.PI / 2.2, waveT = 0;
 const waveH = (x, z) => { const w = Math.sqrt(9.81 * waveK); return waveA * (0.62 * Math.sin(waveK * x - w * waveT) + 0.28 * Math.sin(0.7 * waveK * (0.6 * x + 0.8 * z) - 0.8 * w * waveT + 1.3) + 0.1 * Math.sin(1.9 * waveK * z - 1.3 * w * waveT + 0.4)); };
@@ -329,48 +370,81 @@ const mat = {hull: M_(0x1E2322, .55), gold: M_(0xE9A23B, .45), green: M_(0x12302
     const t = new T.Mesh(new T.ConeGeometry(2.4, 7, 7), tmat); t.position.set(Math.cos(a + .02) * (r - 14), 3, -Math.sin(a + .02) * (r - 14)); g.add(t); }
   scene.add(g);
 }
-// jetty along x behind the row of units (z negative), with a post for each docked unit
+// jetty along x behind the row of units (z negative), with expansion joints, fenders & posts
 {
-  const deck = new T.Mesh(new T.BoxGeometry(70, 0.18, 2.4), mat.concrete); deck.position.set(20, 0.55, -4.1); scene.add(deck);
-  for (let x = -14; x <= 54; x += 3.5) { const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 2.2, 10), mat.concrete); p.position.set(x, -0.5, -3.1); scene.add(p); }
+  const deck = new T.Mesh(new T.BoxGeometry(70, 0.18, 2.4), mat.concrete); deck.position.set(20, 0.55, -4.1); deck.receiveShadow = true; deck.castShadow = true; scene.add(deck);
+  for (let x = -14; x <= 54; x += 3.5) {
+    const p = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 2.2, 10), mat.concrete); p.position.set(x, -0.5, -3.1); p.castShadow = true; scene.add(p);
+    const seam = new T.Mesh(new T.BoxGeometry(0.03, 0.19, 2.41), mat.dark); seam.position.set(x + 1.75, 0.55, -4.1); scene.add(seam);
+    const fender = new T.Mesh(new T.BoxGeometry(0.55, 0.12, 0.08), mat.hull); fender.position.set(x, 0.52, -2.88); scene.add(fender);
+  }
 }
 
-// panel texture
+// panel texture & perforated mesh texture
 function panelTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#151e2a'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#3a4a5e'; g.lineWidth = 2; for (let x = 0; x <= 256; x += 21.3) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 0; y <= 128; y += 21.3) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } g.fillStyle = '#d8dde0'; g.fillRect(126, 0, 4, 128); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; }
-const pMat = new T.MeshStandardMaterial({map: panelTex(), roughness: .25, metalness: .3});
-function plaqueTex() {
-  const c = document.createElement('canvas'); c.width = 760; c.height = 300; const g = c.getContext('2d');
-  g.fillStyle = '#c9cfcc'; g.fillRect(0, 0, 760, 300); g.strokeStyle = '#8f9895'; g.lineWidth = 6; g.strokeRect(10, 10, 740, 280);
-  g.fillStyle = '#12302F'; g.font = '600 54px Fraunces, Georgia, serif'; g.fillText('WATERHAZARD 01', 40, 92);
-  g.fillStyle = '#E9A23B'; g.fillRect(40, 112, 120, 6);
-  g.fillStyle = '#1E2322'; g.font = '30px "Public Sans", sans-serif'; g.fillText('Adopted by', 40, 170);
-  g.font = '600 40px "Public Sans", sans-serif'; g.fillText('Your company name', 40, 218);
-  g.font = '24px "Public Sans", sans-serif'; g.fillText('Scan for live data from this station', 40, 262);
-  g.fillStyle = '#1E2322'; const q = 9; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const corner = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); const on = corner ? (x % 6 === 0 || y % 6 === 0 || (x % 6 > 1 && x % 6 < 5 && y % 6 > 1 && y % 6 < 5) || x === 20 || y === 20) : ((x * 7 + y * 13 + x * y) % 3 === 0); if (on) g.fillRect(540 + x * q, 50 + y * q, q, q); }
-  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+const pMat = new T.MeshStandardMaterial({map: panelTex(), roughness: .18, metalness: .35, envMapIntensity: 1.4});
+function meshWallTex() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d');
+  g.clearRect(0, 0, 64, 64); g.strokeStyle = 'rgba(218,226,223,0.72)'; g.lineWidth = 2;
+  for (let i = 0; i <= 64; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); }
+  const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(4, 3); t.encoding = T.sRGBEncoding; return t;
 }
-const plaqueMat = new T.MeshStandardMaterial({map: plaqueTex(), roughness: .4, metalness: .4});
+const meshWallMat = new T.MeshStandardMaterial({map: meshWallTex(), transparent: true, opacity: .85, side: T.DoubleSide, roughness: .55});
+
+const plaqueCanvas = document.createElement('canvas'); plaqueCanvas.width = 760; plaqueCanvas.height = 300;
+const plaqueTexObj = new T.CanvasTexture(plaqueCanvas); plaqueTexObj.encoding = T.sRGBEncoding; plaqueTexObj.anisotropy = 4;
+function updatePlaque(sponsorName) {
+  const label = (sponsorName || '').trim() || 'Your company name';
+  const g = plaqueCanvas.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 760, 300);
+  grad.addColorStop(0, '#d6dcda'); grad.addColorStop(0.5, '#c3cac7'); grad.addColorStop(1, '#b5bdb9');
+  g.fillStyle = grad; g.fillRect(0, 0, 760, 300);
+  g.strokeStyle = '#7e8884'; g.lineWidth = 6; g.strokeRect(10, 10, 740, 280);
+  g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2; g.strokeRect(16, 16, 728, 268);
+  g.fillStyle = '#12302F'; g.font = '600 48px Fraunces, Georgia, serif'; g.fillText('WATERHAZARD · 01', 38, 82);
+  g.fillStyle = '#E9A23B'; g.fillRect(38, 100, 128, 6);
+  g.fillStyle = '#475350'; g.font = '600 18px "Public Sans", sans-serif'; g.fillText('HYDERABAD · 17.42°N 78.47°E', 180, 109);
+  g.fillStyle = '#1E2322'; g.font = '26px "Public Sans", sans-serif'; g.fillText('Adopted by', 38, 160);
+  let sz = 38;
+  do { g.font = `600 ${sz}px "Public Sans", sans-serif`; sz -= 2; } while (g.measureText(label).width > 460 && sz >= 20);
+  g.fillStyle = '#12302F'; g.fillText(label, 38, 208);
+  g.fillStyle = '#2d3735'; g.font = '22px "Public Sans", sans-serif'; g.fillText('Scan for live water & catch data', 38, 258);
+  g.fillStyle = '#1E2322'; const q = 9;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const corner = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    const on = corner ? (x % 6 === 0 || y % 6 === 0 || (x % 6 > 1 && x % 6 < 5 && y % 6 > 1 && y % 6 < 5) || x === 20 || y === 20) : ((x * 7 + y * 13 + x * y) % 3 === 0);
+    if (on) g.fillRect(538 + x * q, 50 + y * q, q, q);
+  }
+  plaqueTexObj.needsUpdate = true;
+}
+updatePlaque('Your company name');
+const plaqueMat = new T.MeshStandardMaterial({map: plaqueTexObj, roughness: .32, metalness: .55, envMapIntensity: 1.2});
 
 // ------------------------------------------------ unit builders (metres; mouth faces -x; jetty at -z)
 function pontoons(g) {
   for (const z of [-P.calcs.PONTOON_Y, P.calcs.PONTOON_Y]) {
     const r = P.calcs.PONTOON_D / 2, pz = r - P.hydrostatics.draft_mm / 1000;
-    const c = new T.Mesh(new T.CylinderGeometry(r, r, 1.6, 24), mat.hull); c.rotation.z = Math.PI / 2; c.position.set(0, pz, z); g.add(c);
-    const strip = new T.Mesh(new T.BoxGeometry(1.3, 0.03, 0.005), mat.gold); strip.position.set(0, pz, z + Math.sign(z) * (r + 0.003)); g.add(strip);
-    for (const x of [-0.8, 0.8]) { const cap = new T.Mesh(new T.SphereGeometry(r, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.hull); cap.rotation.z = -Math.sign(x) * Math.PI / 2; cap.position.set(x, pz, z); cap.scale.set(1, 0.35, 1); g.add(cap); }
+    const c = new T.Mesh(new T.CylinderGeometry(r, r, 1.6, 28), mat.hull); c.rotation.z = Math.PI / 2; c.position.set(0, pz, z); c.castShadow = true; c.receiveShadow = true; g.add(c);
+    const strip = new T.Mesh(new T.BoxGeometry(1.3, 0.03, 0.006), mat.gold); strip.position.set(0, pz, z + Math.sign(z) * (r + 0.003)); g.add(strip);
+    for (const x of [-0.8, 0.8]) { const cap = new T.Mesh(new T.SphereGeometry(r, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.hull); cap.rotation.z = -Math.sign(x) * Math.PI / 2; cap.position.set(x, pz, z); cap.scale.set(1, 0.35, 1); cap.castShadow = true; g.add(cap); }
   }
+  // Left-pontoon sealed LiFePO4 battery bay inspection hatch
+  const hatch = new T.Mesh(new T.CylinderGeometry(0.115, 0.115, 0.02, 20), mat.dark); hatch.position.set(0.28, 0.19, -P.calcs.PONTOON_Y); g.add(hatch);
+  const hatchRing = new T.Mesh(new T.TorusGeometry(0.115, 0.008, 8, 20), mat.alu); hatchRing.rotation.x = Math.PI / 2; hatchRing.position.set(0.28, 0.2, -P.calcs.PONTOON_Y); g.add(hatchRing);
 }
 function roof(g, small) {
   const posts = [[-0.6, -0.45], [0.6, -0.45], [-0.6, 0.45], [0.6, 0.45]];
-  posts.forEach(([x, z], i) => { const h = 0.9 + (x > 0 ? 0.11 : 0); const p = new T.Mesh(new T.BoxGeometry(0.05, h, 0.05), mat.alu); p.position.set(x, 0.22 + h / 2 - 0.05, z); g.add(p); });
-  for (const z of [-0.55, 0.55]) { const b = new T.Mesh(new T.BoxGeometry(1.5, 0.04, 0.06), mat.alu); b.position.set(0, 0.22, z); g.add(b); }
+  posts.forEach(([x, z]) => { const h = 0.9 + (x > 0 ? 0.11 : 0); const p = new T.Mesh(new T.BoxGeometry(0.05, h, 0.05), mat.alu); p.position.set(x, 0.22 + h / 2 - 0.05, z); p.castShadow = true; g.add(p); });
+  for (const z of [-0.55, 0.55]) { const b = new T.Mesh(new T.BoxGeometry(1.5, 0.04, 0.06), mat.alu); b.position.set(0, 0.22, z); b.castShadow = true; g.add(b); }
+  for (const x of [-0.6, 0.6]) { const cb = new T.Mesh(new T.BoxGeometry(0.045, 0.04, 1.12), mat.alu); cb.position.set(x, 0.22, 0); g.add(cb); }
   const r = new T.Group(); r.position.set(0, 1.03, 0); r.rotation.z = -10 * Math.PI / 180;
-  const frame = new T.Mesh(new T.BoxGeometry(1.4, 0.06, 1.07), mat.green); r.add(frame);
+  const frame = new T.Mesh(new T.BoxGeometry(1.4, 0.06, 1.07), mat.green); frame.castShadow = true; r.add(frame);
   const pan = new T.Mesh(new T.BoxGeometry(1.34, 0.012, 1.01), pMat); pan.position.y = 0.036; r.add(pan);
   const edge = new T.Mesh(new T.BoxGeometry(1.41, 0.02, 1.08), mat.gold); edge.position.y = -0.04; r.add(edge);
   g.add(r);
-  const pod = new T.Mesh(new T.BoxGeometry(0.25, 0.16, 0.2), mat.dark); pod.position.set(0.35, 0.68, 0.3); g.add(pod);
+  const pod = new T.Mesh(new T.BoxGeometry(0.25, 0.16, 0.2), mat.dark); pod.position.set(0.35, 0.68, 0.3); pod.castShadow = true; g.add(pod);
   const light = new T.Mesh(new T.SphereGeometry(0.035, 12, 8), new T.MeshStandardMaterial({color: 0xffc35a, emissive: 0xffa53a, emissiveIntensity: 0})); light.position.set(0.62, 1.15, -0.4); g.add(light);
+  const plaqueBack = new T.Mesh(new T.BoxGeometry(0.012, 0.17, 0.4), mat.alu); plaqueBack.position.set(-0.71, 0.34, 0); g.add(plaqueBack);
   const plaque = new T.Mesh(new T.BoxGeometry(0.006, 0.15, 0.38), [mat.alu, plaqueMat, mat.alu, mat.alu, mat.alu, mat.alu]); plaque.position.set(-0.72, 0.34, 0); g.add(plaque);
   return {light};
 }
@@ -401,7 +475,23 @@ function buildA() {
   const pump = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.11, 16), mat.alu); pump.position.y = crest - h + 0.1; g.add(pump);
   const pipe = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.5, 10), mat.dark); pipe.rotation.z = Math.PI / 2.4; pipe.position.set(0.42, crest - h + 0.12, 0); g.add(pipe);
   boom(g, -0.35, 0.25, -2.47, 2.37);
-  Object.assign(U, {front, inside, catchM, crest, h, mouth: {type: 'circle', x: 0, z: 0, r: 0.25}, booms: [[-0.35, 0.25, -2.47, 2.37]], pontoons: true, kind: 'weir'});
+  // Concentric intake wake ripple rings & Chapter 3 cutaway streamlines
+  const wakeGroup = new T.Group();
+  const wakes = [];
+  for (let i = 0; i < 3; i++) {
+    const rm = new T.Mesh(new T.RingGeometry(0.27, 0.295, 48), new T.MeshBasicMaterial({color: 0xf6ebd2, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false}));
+    rm.rotation.x = -Math.PI / 2; rm.position.y = 0.014; wakeGroup.add(rm); wakes.push(rm);
+  }
+  g.add(wakeGroup);
+  const streams = new T.Group();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const st = new T.Mesh(new T.BoxGeometry(0.16, 0.008, 0.016), new T.MeshBasicMaterial({color: 0xE9A23B, transparent: true, opacity: 0}));
+    st.userData = {a, phase: i / 6};
+    streams.add(st);
+  }
+  g.add(streams);
+  Object.assign(U, {front, inside, catchM, crest, h, wakes, streams, mouth: {type: 'circle', x: 0, z: 0, r: 0.25}, booms: [[-0.35, 0.25, -2.47, 2.37]], pontoons: true, kind: 'weir'});
   return U;
 }
 function buildB() {
@@ -413,17 +503,34 @@ function buildB() {
   for (let i = 0; i < 5; i++) { const ring = new T.Mesh(new T.TorusGeometry(0.29 - i * 0.05, 0.008, 6, 24), mat.alu); ring.rotation.y = Math.PI / 2; ring.position.set(-0.4 + i * 0.3, -0.15, 0); g.add(ring); }
   const catchM = new T.Mesh(new T.CylinderGeometry(0.06, 0.2, 1, 16), mat.gold); catchM.rotation.z = Math.PI / 2; catchM.position.set(-0.3, -0.17, 0); g.add(catchM);
   boom(g, -0.8, 0.36, -2.92, 2.48);
-  Object.assign(U, {catchM, mouth: {type: 'line', x: -0.8, z: 0, r: 0.375}, booms: [[-0.8, 0.36, -2.92, 2.48]], pontoons: true, kind: 'weir', sock: true});
+  const wakes = [];
+  for (let i = 0; i < 2; i++) {
+    const wm = new T.Mesh(new T.RingGeometry(0.38, 0.41, 32), new T.MeshBasicMaterial({color: 0xf6ebd2, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false}));
+    wm.rotation.x = -Math.PI / 2; wm.position.set(-0.64, 0.014, 0); g.add(wm); wakes.push(wm);
+  }
+  Object.assign(U, {catchM, wakes, mouth: {type: 'line', x: -0.8, z: 0, r: 0.375}, booms: [[-0.8, 0.36, -2.92, 2.48]], pontoons: true, kind: 'weir', sock: true});
   return U;
 }
 function buildC() {
   const g = new T.Group(), U = {g};
   boom(g, 0.55, -0.22, -2.05, -1.72); boom(g, 0.55, 0.22, -2.05, 1.72);
-  const cage = new T.Mesh(new T.BoxGeometry(0.6, 0.5, 0.6), new T.MeshStandardMaterial({color: 0x2b3331, wireframe: true})); cage.position.set(0.85, 0, 0); g.add(cage);
-  const fl = new T.Mesh(new T.BoxGeometry(0.66, 0.1, 0.66), mat.hull); fl.position.set(0.85, 0.22, 0); g.add(fl);
+  // Framed structural mesh trap (replaces bare wireframe cube)
+  const cageGroup = new T.Group(); cageGroup.position.set(0.85, 0, 0);
+  const meshBox = new T.Mesh(new T.BoxGeometry(0.6, 0.5, 0.6), meshWallMat); cageGroup.add(meshBox);
+  for (const sx of [-0.3, 0.3]) for (const sz of [-0.3, 0.3]) {
+    const post = new T.Mesh(new T.BoxGeometry(0.032, 0.52, 0.032), mat.alu); post.position.set(sx, 0, sz); post.castShadow = true; cageGroup.add(post);
+  }
+  for (const sy of [-0.25, 0.25]) {
+    for (const sz of [-0.3, 0.3]) { const rx = new T.Mesh(new T.BoxGeometry(0.63, 0.028, 0.028), mat.alu); rx.position.set(0, sy, sz); cageGroup.add(rx); }
+    for (const sx of [-0.3, 0.3]) { const rz = new T.Mesh(new T.BoxGeometry(0.028, 0.028, 0.63), mat.alu); rz.position.set(sx, sy, 0); cageGroup.add(rz); }
+  }
+  g.add(cageGroup);
+  // Foam float collar with marigold waterline stripe
+  const fl = new T.Mesh(new T.BoxGeometry(0.7, 0.1, 0.7), mat.hull); fl.position.set(0.85, 0.22, 0); fl.castShadow = true; g.add(fl);
+  const flBand = new T.Mesh(new T.BoxGeometry(0.71, 0.024, 0.71), mat.gold); flBand.position.set(0.85, 0.21, 0); g.add(flBand);
   const catchM = new T.Mesh(new T.BoxGeometry(0.54, 1, 0.54), mat.gold); catchM.position.set(0.85, -0.2, 0); g.add(catchM);
-  const mast = new T.Mesh(new T.BoxGeometry(0.04, 0.6, 0.04), mat.alu); mast.position.set(1.1, 0.55, 0); g.add(mast);
-  const pv = new T.Mesh(new T.BoxGeometry(0.45, 0.02, 0.32), pMat); pv.position.set(1.1, 0.86, 0); pv.rotation.z = -0.35; g.add(pv);
+  const mast = new T.Mesh(new T.BoxGeometry(0.04, 0.6, 0.04), mat.alu); mast.position.set(1.1, 0.55, 0); mast.castShadow = true; g.add(mast);
+  const pv = new T.Mesh(new T.BoxGeometry(0.45, 0.02, 0.32), pMat); pv.position.set(1.1, 0.86, 0); pv.rotation.z = -0.35; pv.castShadow = true; g.add(pv);
   const light = new T.Mesh(new T.SphereGeometry(0.03, 10, 8), new T.MeshStandardMaterial({color: 0xffc35a, emissive: 0xffa53a, emissiveIntensity: 0})); light.position.set(1.1, 0.95, 0.12); g.add(light);
   Object.assign(U, {light, catchM, mouth: {type: 'line', x: 0.55, z: 0, r: 0.22}, booms: [[0.55, -0.22, -2.05, -1.72], [0.55, 0.22, -2.05, 1.72]], kind: 'passive'});
   return U;
@@ -524,6 +631,7 @@ function setTime(h, season = 'annual', sunF = 1) {
   const night = C(0x0b1726), nightB = C(0x1a2b38);
   const top = night.clone().lerp(C(0x7fb0c9), day), bot = nightB.clone().lerp(C(0xe6e0cd), day).lerp(C(0xf2b37a), gold * .7);
   skyU.top.value.copy(top); skyU.bot.value.copy(bot); skyU.glow.value.copy(C(0xffc98a).multiplyScalar(0.35 + gold)); skyU.sunDir.value.copy(dir);
+  skyGlow.value.copy(bot).lerp(C(0xffc98a), gold * 0.4);
   scene.fog.color.copy(bot);
   sun.position.copy(dir.clone().multiplyScalar(60)).add(camTarget); sun.target.position.copy(camTarget);
   sun.intensity = 1.9 * day * (0.45 + 0.55 * sunF) ; sun.color.copy(C(0xfff2dc).lerp(C(0xffb06a), gold));
@@ -563,7 +671,18 @@ addEventListener('scroll', readScroll, {passive: true});
 // ------------------------------------------------ lab state
 const lab = {design: 'A', mix: 'litter', wind: 2.5, dir: 30, season: 'annual', speed: 1, frames: [], fi: 0, acc: 0};
 const SPEEDS = [{l: '1 day in 3 min', s: 180}, {l: '1 day in 60 s', s: 60}, {l: '1 day in 20 s', s: 20}, {l: '1 day in 8 s', s: 8}];
-function labCompute(keep) { lab.frames = framesFor({design: lab.design, mix: lab.mix, wind: lab.wind, wind_dir_deg: lab.dir, season: lab.season, days: 7}); if (!keep) lab.fi = Math.round(7 * 3600 / P.site.DT_S); lab.fi = Math.min(lab.fi, lab.frames.length - 1); }
+let flyTo = true, inLab = false, zoomPlaque = false;
+function labCompute(keep) {
+  lab.frames = framesFor({design: lab.design, mix: lab.mix, wind: lab.wind, wind_dir_deg: lab.dir, season: lab.season, days: 7});
+  if (!keep) lab.fi = Math.round(7 * 3600 / P.site.DT_S);
+  lab.fi = Math.min(lab.fi, lab.frames.length - 1);
+  const wRun = M.run({design: lab.design, mix: lab.mix, wind: lab.wind, wind_dir_deg: lab.dir, season: lab.season, days: 7});
+  const yrKg = Math.round(wRun.days.reduce((a, d) => a + d.kg, 0) * 52);
+  const yrHrs = Math.round(wRun.days.reduce((a, d) => a + d.pump_h, 0) * 52);
+  if ($('lEsg')) $('lEsg').textContent = DES[lab.design].kind === 'passive'
+    ? `~${yrKg.toLocaleString()} kg/yr · Passive 24/7 · BRSR/CSR-2 PDF ready`
+    : `~${yrKg.toLocaleString()} kg/yr · ~${yrHrs.toLocaleString()} hrs/yr · BRSR/CSR-2 PDF ready`;
+}
 function labUI() {
   $('dsg').innerHTML = Object.keys(DES).map(k => `<button data-k="${k}" aria-pressed="${k === lab.design}"><b>${k}</b>${DES[k].label.split(' ').slice(-1)[0]}</button>`).join('');
   $('lMix').innerHTML = Object.entries(P.mixes).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join(''); $('lMix').value = lab.mix;
@@ -573,14 +692,18 @@ function labUI() {
   $('lSpeed').value = lab.speed; $('lSpeedV').textContent = SPEEDS[lab.speed].l;
 }
 function labBind() {
-  $('dsg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lab.design = b.dataset.k; labUI(); labCompute(true); flyTo = true; });
+  $('dsg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lab.design = b.dataset.k; zoomPlaque = false; labUI(); labCompute(true); flyTo = true; });
   $('lMix').addEventListener('change', e => { lab.mix = e.target.value; labCompute(true); });
   $('lSeason').addEventListener('change', e => { lab.season = e.target.value; labCompute(true); });
   $('lWind').addEventListener('input', e => { lab.wind = +e.target.value; labUI(); labCompute(true); });
   $('lDir').addEventListener('input', e => { lab.dir = +e.target.value; labUI(); labCompute(true); });
   $('lSpeed').addEventListener('input', e => { lab.speed = +e.target.value; labUI(); });
+  $('lSponsor').addEventListener('input', e => { updatePlaque(e.target.value); });
+  $('lZoomPlaque').addEventListener('click', () => {
+    if (lab.design === 'C') { lab.design = 'A'; labUI(); labCompute(true); }
+    zoomPlaque = true; flyTo = true;
+  });
 }
-let flyTo = true, inLab = false;
 
 // ------------------------------------------------ per-frame update
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 52 : 38; camera.updateProjectionMatrix(); }
@@ -623,7 +746,11 @@ function frame(now) {
     f = lab.frames[lab.fi]; focus = lab.design; U = units[focus]; mix = lab.mix; dirDeg = lab.dir; tod = f.h; season = lab.season;
     sunF = lab.frames.length > M.STEPS ? P.week[f.day % 7].sun : 1;
     active = U.kind === 'passive' || f.mode === 'skim'; vis = {A: 0, B: 0, C: 0, D: 0}; vis[focus] = 1;
-    if (flyTo) { const ox = U.g.position.x; wantTgt.set(ox, 0.2, 0.5); wantPos.set(ox + LABSHOT[0][0], LABSHOT[0][1], LABSHOT[0][2]); }
+    if (flyTo) {
+      const ox = U.g.position.x;
+      if (zoomPlaque) { wantTgt.set(ox - 0.72, 0.34, 0); wantPos.set(ox - 1.75, 0.44, 0.34); }
+      else { wantTgt.set(ox, 0.2, 0.5); wantPos.set(ox + LABSHOT[0][0], LABSHOT[0][1], LABSHOT[0][2]); }
+    }
     const items = f.items, d = DES[focus];
     $('lStats').innerHTML = [[fmtH(f.h), `day ${f.day + 1} · ${MODE_TXT[f.mode] && d.kind !== 'passive' ? MODE_TXT[f.mode] : 'Passive trap'}`], [f.kg.toFixed(2) + ' kg', `caught today (${Math.round(items)} items)`],
       [Math.round(f.bag * 100) + '%', `of the ${d.capacity_l} L ${d.kind === 'belt' ? 'hopper' : d.kind === 'passive' ? 'cage' : 'bag'}`], [Math.round(f.soc * 100) + '%', `battery, ${Math.round(f.pv)} W in`],
@@ -632,7 +759,7 @@ function frame(now) {
   // camera
   const k = reduce ? 1 : 1 - Math.pow(0.0025, dt);
   if (!inLab || flyTo) { camPos.lerp(wantPos, k); camTarget.lerp(wantTgt, k); camera.position.copy(camPos); camera.lookAt(camTarget); controls.target.copy(camTarget);
-    if (inLab && camPos.distanceTo(wantPos) < 0.05) flyTo = false; }
+    if (inLab && camPos.distanceTo(wantPos) < 0.05) { flyTo = false; zoomPlaque = false; } }
   else { controls.update(); camPos.copy(camera.position); camTarget.copy(controls.target); }
 
   // environment
@@ -661,6 +788,30 @@ function frame(now) {
       else if (key === 'C') { u.catchM.scale.y = 0.44 * fill; u.catchM.position.y = -0.22 + 0.22 * fill; }
       else { u.catchM.scale.y = 0.28 * fill; u.catchM.position.y = 0.4 + 0.14 * fill; } }
     if (u.cleats && f.mode === 'skim' && !reduce) u.cleats.forEach((c, i) => c.position.x = -0.65 + ((i * 0.15 + now / 4000) % 1.35));
+    if (u.wakes) {
+      const on = isF && f.mode === 'skim' && !reduce;
+      u.wakes.forEach((w, i) => {
+        const ph = ((now / 1800) + i / u.wakes.length) % 1;
+        const sc = 2.0 - ph * 1.15;
+        w.scale.setScalar(sc);
+        w.material.opacity = on ? Math.sin(ph * Math.PI) * 0.32 : 0;
+      });
+    }
+    if (u.streams) {
+      const show = !inLab && chap === 3 && (f.pumpK || 0) > 0.2;
+      u.streams.visible = show;
+      if (show) {
+        u.streams.children.forEach(st => {
+          const ph = ((now / 1400) + st.userData.phase) % 1;
+          const rad = lerp(0.58, 0.19, ph);
+          const a = st.userData.a;
+          st.position.set(Math.cos(a) * rad, ph > 0.72 ? lerp(0.015, -0.09, (ph - 0.72) / 0.28) : 0.015, Math.sin(a) * rad);
+          st.rotation.y = -a;
+          st.rotation.z = ph > 0.72 ? -0.55 : 0;
+          st.material.opacity = Math.sin(ph * Math.PI) * 0.78;
+        });
+      }
+    }
   }
   hole.value.set(units.A.g.position.x, units.A.g.position.z, units.A.vis > .5 ? 0.238 : 0);
 

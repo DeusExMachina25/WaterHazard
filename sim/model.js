@@ -131,7 +131,8 @@
           t.pump_h += dtH;
           t.pumped_m3 += op.flow_m3h * dtH;
           t.skimmed_m2 += op.flow_m3h * dtH / (op.skim_mm / 1000);
-          insideMm = op.delta_mm + (meshLoss - C.MESH_LOSS) * 1000;
+          const maxInsideMm = (C.BARREL_H - 0.08) * 1000;
+          insideMm = Math.min(maxInsideMm, op.delta_mm + (meshLoss - C.MESH_LOSS) * 1000);
           if (insideMm >= K.BAG_FULL_MM) st.alert = true;
         } else if (mode === 'skim' && d.kind === 'belt') {
           load += d.belt_w * d.belt_duty;
