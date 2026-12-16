@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterHazard design simulator</title>
+<meta name="claude:search" content="An interactive simulation of four floating trash skimmer designs working on a lake. Pick a design, a waste mix and the weather, then watch the unit float, trash drift in or escape, and the solar battery charge over a simulated day; compare all four over a day or a week. Deep green, paper and marigold, with a plan view, a side cutaway and live counters, like an engineering explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F3EA,#0f1c1b);--ink:light-dark(#1E2322,#F1EEE4);--soft:light-dark(#5b6563,#a9b2af);
+--card:light-dark(#fffdf7,#152625);--line:light-dark(#dcd6c6,#2a3d3b);
+--green:#12302F;--gold:#E9A23B;--hull:#1E2322;--alu:#A9B2AF;--paper:#F6F3EA}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(28px,4.2vw,44px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+p{margin:.4em 0}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+header{background:var(--green);color:var(--paper);padding:22px 0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+header p{max-width:62ch;color:#d9e3df;margin:6px 0 0}
+.chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--hull);font-weight:600}
+.chip.ghost{background:transparent;border:1px solid #6f8a86;color:#d9e3df;font-weight:500}
+main{padding:18px 0 40px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"stage ctl" "below ctl";gap:0 18px;align-items:start}
+.app>.stagebox{grid-area:stage}.app>aside{grid-area:ctl}.app>.below{grid-area:below}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "ctl" "below";gap:14px}}
+.stage{background:var(--hull);border-radius:14px;overflow:hidden;position:relative}
+.stage canvas{display:block;width:100%}
+#plan{aspect-ratio:12/6.2}
+#section{aspect-ratio:12/5.2;border-top:2px solid #0b1110}
+@media(max-width:600px){#plan{aspect-ratio:12/8}#section{aspect-ratio:12/7}}
+.hud{position:absolute;left:12px;top:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(18,48,47,.86);color:var(--paper);font-size:13px;padding:4px 10px;border-radius:8px}
+.hud .mode{background:var(--gold);color:var(--hull);font-weight:600}
+.hud .alert{background:#b4412f;color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h3{margin:6px 0 10px}
+.ctl{margin:0 0 12px}
+.ctl label,.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:4px;gap:8px}
+.ctl label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;min-height:58px;cursor:pointer;line-height:1.2}
+.seg button b{display:block;font-family:Fraunces,serif;font-size:20px}
+.seg button small{font-size:12px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+.seg button[aria-pressed=true] small{color:#cfdcd8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--green);color:var(--paper)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:var(--hull)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details summary{cursor:pointer;font-size:14px;color:var(--soft);padding:6px 0;min-height:32px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 12px;min-height:32px}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.note{font-size:13px;color:var(--soft)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read b{font-size:22px}}
+.read div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.read b{display:block;font-family:Fraunces,serif;font-size:26px;line-height:1.1}
+.read small{font-size:13px;color:var(--soft)}
+.read .hi{background:var(--green);color:var(--paper);border-color:var(--green)}
+.read .hi small{color:#cfdcd8}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+#energy{width:100%;height:190px;display:block}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--gold)}
+.bar .t{background:light-dark(#ebe5d6,#22383a);border-radius:4px;overflow:hidden}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+section.band{padding:34px 0;border-top:1px solid var(--line)}
+section.band.green{background:var(--green);color:var(--paper);border:0}
+section.band.green .note{color:#cfdcd8}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:16px}
+.cmp .panel{background:#173a38;border-color:#24504d;color:var(--paper)}
+.cmp .bar .t{background:#0f2928}
+.cmp .bar i.a{background:#cfd8d5}
+.finding{font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,27px);line-height:1.25;max-width:60ch;margin:10px 0 4px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.how div p{color:var(--soft)}
+.how b{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--soft)}
+.scroll{overflow-x:auto}
+footer{padding:24px 0 40px;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Four ways to skim a lake, on the water</h1>
+   <p>Pick a design, a waste mix and the weather. Watch the unit float, trash drift in or slip past, and the solar battery fill and drain through the day. Then compare all four over a day or a week.</p>
+  </div>
+  <div class="row"><span class="chip">Design estimates, not measurements</span><span class="chip ghost">Physics from engineering/calcs.py</span><a class="chip ghost" id="storyLink" href="story.html">See it in 3D</a></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="app">
+  <div class="stagebox">
+   <div class="stage">
+    <canvas id="plan" aria-label="Top view of the skimmer on the water with trash drifting"></canvas>
+    <canvas id="section" aria-label="Side cutaway of the skimmer floating, with the sun and waves"></canvas>
+    <div class="hud" id="hud"></div>
+   </div>
+  </div>
+  <div class="below">
+   <div class="read" id="read"></div>
+   <div class="two">
+    <div class="panel"><div class="lbl"><span>Sun in, power used and battery today</span><span id="dayLbl"></span></div><canvas id="energy" aria-label="Chart of solar power, load and battery charge over the day"></canvas>
+     <p class="note"><span style="color:var(--gold)">■</span> solar power &nbsp; <span style="color:#3f8f86">■</span> power used &nbsp; ━ battery charge (right scale) &nbsp; band: <span style="color:#E9A23B">■</span> skim <span style="color:#6fa8c7">■</span> aerate <span style="color:#55605e">■</span> idle <span style="color:#b4412f">■</span> hold</p></div>
+    <div class="panel"><div class="lbl"><span>Caught today, by type</span><span id="capLbl"></span></div><div class="bars" id="types"></div></div>
+   </div>
+  </div>
+
+  <aside class="panel" id="controls">
+   <div class="row" style="margin-bottom:12px">
+    <button class="btn gold" id="play">Pause</button>
+    <button class="btn alt" id="restart">Restart day 1</button>
+   </div>
+   <div class="ctl"><label for="speed">Speed <b id="speedV"></b></label><input type="range" id="speed" min="0" max="4" step="1" value="2"></div>
+   <h3>Design</h3>
+   <div class="seg" id="designs"></div>
+   <p class="note" id="dnote"></p>
+   <h3>Waste</h3>
+   <div class="ctl"><select id="mix" aria-label="Waste mix"></select></div>
+   <div class="ctl"><label for="density">Trash on the water <b id="densityV"></b></label><input type="range" id="density" min="0.2" max="8" step="0.1"></div>
+   <details><summary>Adjust the mix by type</summary><div id="shares"></div></details>
+   <h3>Weather and water</h3>
+   <div class="ctl"><label for="wind">Mean wind <b id="windV"></b></label><input type="range" id="wind" min="0" max="8" step="0.5"></div>
+   <div class="ctl"><label for="dir">Wind angle to the mouth <b id="dirV"></b></label><input type="range" id="dir" min="0" max="180" step="5"></div>
+   <div class="ctl"><label for="current">Drain or river current <b id="currentV"></b></label><input type="range" id="current" min="0" max="0.15" step="0.01"></div>
+   <div class="ctl"><label for="season">Season</label><select id="season"></select></div>
+   <h3>Running</h3>
+   <div class="ctl"><label for="pump">Pump speed (A and B) <b id="pumpV"></b></label><input type="range" id="pump" min="0.5" max="1" step="0.05"></div>
+   <div class="ctl"><label for="service">Crew empties the bag <b id="serviceV"></b></label><input type="range" id="service" min="1" max="7" step="1"></div>
+   <label class="check"><input type="checkbox" id="aer"> Aeration bolt-on, 03:00 to 06:00</label>
+   <button class="btn alt" id="reset" style="width:100%">Reset to defaults</button>
+  </aside>
+ </div>
+</main>
+
+<section class="band green" id="compare">
+ <div class="wrap">
+  <h2>Compare all four under the same conditions</h2>
+  <p class="note">Uses the conditions set above. The week is a sample: day 4 is calm and cloudy, day 7 gusty.</p>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="cmp1">One day</button><button class="btn alt" id="cmp7" style="color:var(--paper);border-color:#6f8a86">Sample week</button></div>
+  <p class="finding" id="finding"></p>
+  <div class="cmp" id="cmpOut"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>What you are looking at</h2>
+  <div class="how">
+   <div><h3>The rim sets itself (A and B)</h3><p>The pump empties the barrel faster than water can refill it. The inside level drops about <b id="hDelta">100 mm</b>, the unit gets lighter and rises about <b id="hRise">18 mm</b>, and the rim settles <b id="hSkim">7 mm</b> under the surface. Only that top layer, where floating trash lives, spills in. The magnifier in the cutaway shows it.</p></div>
+   <div><h3>Trash has to reach the mouth</h3><p>A fixed skimmer only catches what drifts to it. Wind pushes surface trash at about 3% of the wind speed, booms widen the catch, and a pumping rim pulls in trash from about the last half metre. In dead calm every design catches little, so placement where wind or a drain carries trash matters as much as the design.</p></div>
+   <div><h3>Not everything gets in</h3><p>Each waste type has its own chance of getting in and staying: bottles ride deep and can hang on a shallow rim, film slips under booms, weed mats jam grilles and fingers. These chances are guesses until the catch survey and tank tests.</p></div>
+   <div><h3>The sun decides the day</h3><p>Two 100 W panels give about 816 Wh on an average day and 600 Wh in the monsoon, against 519 Wh of loads. If the battery falls to 30% the controller holds the pump until the charger says it is nearly full again.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Assumptions you can challenge</h2>
+  <p class="note" style="max-width:75ch">Physics (pump curve, weir, buoyancy, self-setting rim, solar and loads) comes from <code>engineering/calcs.py</code>, and CI checks the simulator matches it. Everything below is a labelled guess, kept in <code>engineering/simulate.py</code>. Change it there and re-export.</p>
+  <h3 style="margin-top:16px">Chance an item that reaches the mouth gets in and stays</h3>
+  <div class="scroll"><table id="ptab"></table></div>
+  <h3 style="margin-top:20px">Waste types</h3>
+  <div class="scroll"><table id="wtab"></table></div>
+  <h3 style="margin-top:20px">Site and controller</h3>
+  <div class="scroll"><table id="stab"></table></div>
+ </div>
+</section>
+
+<footer><div class="wrap">WaterHazard design simulator · v0.1 · 16 December 2026 · a design-estimate tool, not a fluid-dynamics (CFD) model. Trash in the top view is drawn 25 times denser and moves 12 times faster than set, so you can see it; counters use the real values. Source: <code>sim/</code> and <code>engineering/simulate.py</code> in the WaterHazard repository.</div></footer>
+
+<script src="params.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const P = window.WH_PARAMS, M = WHModel.create(P);
+const $ = id => document.getElementById(id);
+const DES = P.designs, WASTE = P.waste, WK = Object.keys(WASTE);
+const SPEEDS = [{l:'1 day in 3 min', s:180},{l:'1 day in 90 s', s:90},{l:'1 day in 45 s', s:45},{l:'1 day in 20 s', s:20},{l:'1 day in 8 s', s:8}];
+const MODE_COL = {skim:'#E9A23B', aerate:'#6fa8c7', idle:'#55605e', hold:'#b4412f', storm:'#7b5ea7'};
+const MODE_TXT = {skim:'Skimming', aerate:'Aerating', idle:'Idle', hold:'Low battery hold', storm:'Storm hold'};
+const VIS_DENS = 25, VIS_SPEED = 12;
+const SHORT = {A: 'Barrel', B: 'Sock', C: 'V-trap', D: 'Belt'};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------------- state
+let cond, frames = [], fi = 0, playing = !reduce, speedIdx = 2, lastT = 0, acc = 0;
+let customShare = null;
+function defaults() {
+  cond = Object.assign({}, P.defaults, {days: 7, density: P.mixes[P.defaults.mix].density});
+  customShare = null;
+}
+function shareNow() { return customShare || P.mixes[cond.mix].share; }
+
+// Build per-step frames for the whole run (deterministic, a few ms).
+function compute(keepIndex) {
+  const mixKey = '_custom';
+  P.mixes[mixKey] = {label:'Custom', density: cond.density, share: shareNow()};
+  const s = M.Sim(Object.assign({}, cond, {mix: mixKey}));
+  const out = [];
+  while (!s.done) {
+    const n = s.step();
+    const t = s.today;
+    out.push({day:n.day, h:n.h, mode:n.mode, wind:n.wind, irr:n.irr, pv:n.pv_w, load:n.load_w, soc:n.soc,
+      op:n.op, inside:n.insideMm, blind:n.blind, jam:n.jam, bag:n.bag, bagKg:n.bag_kg, alert:n.alert,
+      visited:n.visited, wave:n.wave_m, kg:t.kg, caught:Object.assign({}, t.caught), arrived:t.arrived,
+      escaped:t.escaped, overflow:t.overflow, pvWh:t.pv_wh, loadWh:t.load_wh, visits:t.visits});
+  }
+  frames = out;
+  if (!keepIndex) fi = Math.round((7 - 0.0) * 3600 / P.site.DT_S) - 6; // start just before skimming
+  fi = Math.min(fi, frames.length - 1);
+}
+
+// ---------------- controls
+function fmtH(h) { const m = Math.floor(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function buildControls() {
+  $('designs').innerHTML = Object.entries(DES).map(([k, d]) =>
+    `<button data-k="${k}" aria-pressed="${k === cond.design}"><b>${k}</b><small>${d.label}</small></button>`).join('');
+  $('mix').innerHTML = Object.entries(P.mixes).filter(([k]) => k[0] !== '_').map(([k, m]) => `<option value="${k}">${m.label}</option>`).join('');
+  $('season').innerHTML = Object.entries(P.seasons).map(([k, s]) => `<option value="${k}">${s.label}, ${s.ghi} kWh/m² a day</option>`).join('');
+  $('shares').innerHTML = WK.map(k => `<div class="ctl"><label for="sh_${k}">${WASTE[k].label} <b id="sh_${k}V"></b></label><input type="range" id="sh_${k}" min="0" max="100" step="1"></div>`).join('') +
+    '<p class="note">Shares are rescaled to add up to 100%.</p>';
+}
+function syncControls() {
+  document.querySelectorAll('#designs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cond.design));
+  const d = DES[cond.design];
+  $('dnote').textContent = `${d.note}. About ₹${(d.cost_inr / 1000).toFixed(0)}k a unit (estimate).`;
+  $('mix').value = cond.mix; $('season').value = cond.season;
+  $('density').value = cond.density; $('densityV').textContent = `${(+cond.density).toFixed(1)} items per 100 m²`;
+  $('wind').value = cond.wind; $('windV').textContent = `${(+cond.wind).toFixed(1)} m/s`;
+  $('dir').value = cond.wind_dir_deg; $('dirV').textContent = cond.wind_dir_deg == 0 ? 'straight in' : cond.wind_dir_deg >= 90 ? `${cond.wind_dir_deg}°, away` : `${cond.wind_dir_deg}°`;
+  $('current').value = cond.current; $('currentV').textContent = cond.current > 0 ? `${(cond.current * 100).toFixed(0)} cm/s` : 'none';
+  $('pump').value = cond.pump; $('pumpV').textContent = `${Math.round(cond.pump * 100)}%`;
+  $('service').value = cond.service_days; $('serviceV').textContent = cond.service_days == 1 ? 'every morning' : `every ${cond.service_days} days, or on alert`;
+  $('aer').checked = cond.aeration;
+  $('speed').value = speedIdx; $('speedV').textContent = SPEEDS[speedIdx].l;
+  $('play').textContent = playing ? 'Pause' : 'Play';
+  const sh = shareNow(), tot = WK.reduce((a, k) => a + sh[k], 0);
+  WK.forEach(k => { $('sh_' + k).value = Math.round(sh[k] / tot * 100); $('sh_' + k + 'V').textContent = Math.round(sh[k] / tot * 100) + '%'; });
+}
+function change(fn, keep = true) { fn(); syncControls(); compute(keep); drawStatic(); }
+function bind() {
+  $('designs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) change(() => { cond.design = b.dataset.k; }); });
+  $('mix').addEventListener('change', e => change(() => { cond.mix = e.target.value; cond.density = P.mixes[cond.mix].density; customShare = null; }));
+  $('season').addEventListener('change', e => change(() => cond.season = e.target.value));
+  const num = (id, key) => $(id).addEventListener('input', e => change(() => cond[key] = +e.target.value));
+  num('density', 'density'); num('wind', 'wind'); num('dir', 'wind_dir_deg'); num('current', 'current'); num('pump', 'pump'); num('service', 'service_days');
+  $('aer').addEventListener('change', e => change(() => cond.aeration = e.target.checked));
+  WK.forEach(k => $('sh_' + k).addEventListener('input', e => change(() => {
+    const sh = Object.assign({}, shareNow()); sh[k] = Math.max(0, +e.target.value) / 100;
+    const tot = WK.reduce((a, j) => a + sh[j], 0) || 1; WK.forEach(j => sh[j] = sh[j] / tot); customShare = sh;
+  })));
+  $('speed').addEventListener('input', e => { speedIdx = +e.target.value; syncControls(); });
+  $('play').addEventListener('click', () => { playing = !playing; syncControls(); });
+  $('restart').addEventListener('click', () => { compute(false); particles.length = 0; });
+  $('reset').addEventListener('click', () => { defaults(); syncControls(); compute(false); particles.length = 0; drawStatic(); });
+  $('cmp1').addEventListener('click', () => runCompare(1));
+  $('cmp7').addEventListener('click', () => runCompare(7));
+}
+
+// ---------------- canvases
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {ctx, w: r.width, h: r.height};
+}
+
+// ---- plan view geometry (metres; unit at origin, mouth faces -x, open water +y, jetty at -y)
+const VIEW = {x0: -7, x1: 5, y0: -3.1, y1: 3.1};
+function geom(k) {
+  const g = {booms: [], pontoons: [], mouth: null};
+  const pont = () => { g.pontoons = [[-0.8, -0.71, 1.6, 0.315], [-0.8, 0.39, 1.6, 0.315]]; };
+  if (k === 'A') { pont(); g.mouth = {type: 'circle', x: 0, y: 0, r: 0.25}; g.booms = [[-0.35, 0.25, -2.47, 2.37]]; }
+  if (k === 'B') { pont(); g.mouth = {type: 'line', x: -0.8, y: 0, r: 0.375}; g.booms = [[-0.8, 0.36, -2.92, 2.48]]; }
+  if (k === 'C') { g.mouth = {type: 'line', x: 0.55, y: 0, r: 0.22}; g.booms = [[0.55, -0.22, -2.05, -1.72], [0.55, 0.22, -2.05, 1.72]]; }
+  if (k === 'D') { pont(); g.mouth = {type: 'line', x: -0.7, y: 0, r: 0.3}; g.booms = [[-0.7, -0.3, -1.85, -1.0], [-0.7, 0.3, -1.85, 1.0]]; }
+  g.jetty = k !== 'C';
+  return g;
+}
+
+// ---- particles (illustrative; counters use the model)
+const particles = [];
+let spawnAcc = 0;
+function driftVec(f) {
+  const th = cond.wind_dir_deg * Math.PI / 180;
+  const w = P.site.WIND_DRIFT * f.wind;
+  return [w * Math.cos(th) + cond.current, -w * Math.sin(th)];
+}
+function pickType() {
+  const sh = shareNow(); let r = Math.random() * WK.reduce((a, k) => a + sh[k], 0);
+  for (const k of WK) { r -= sh[k]; if (r <= 0) return k; } return WK[0];
+}
+function spawn(f, dtReal) {
+  const [vx, vy] = driftVec(f);
+  const sp = Math.hypot(vx, vy) + P.site.EDDY_DRIFT;
+  const dens = cond.density / 100 * VIS_DENS;
+  const W = VIEW.x1 - VIEW.x0, H = VIEW.y1 - VIEW.y0;
+  const inflow = (Math.abs(vx) * H + Math.abs(vy) * W + P.site.EDDY_DRIFT * (W + H) * 0.3) * VIS_SPEED;
+  spawnAcc += dens * inflow * dtReal;
+  while (spawnAcc >= 1 && particles.length < 260) {
+    spawnAcc -= 1;
+    let x, y;
+    const r = Math.random() * (Math.abs(vx) * H + Math.abs(vy) * W + 1e-6);
+    if (r < Math.abs(vx) * H || sp < 0.012) { x = vx >= 0 ? VIEW.x0 : VIEW.x1; y = VIEW.y0 + Math.random() * H; }
+    else { y = vy >= 0 ? VIEW.y0 : VIEW.y1; x = VIEW.x0 + Math.random() * W; }
+    if (sp < 0.012) { x = VIEW.x0 + Math.random() * W; y = VIEW.y0 + Math.random() * H; if (Math.hypot(x, y) < 1.5) continue; }
+    if (geom(cond.design).jetty && y < -2.5) y = -2.5 + Math.random() * 0.3;
+    particles.push({k: pickType(), x, y, vx: 0, vy: 0, a: Math.random() * 6.28, s: 0.8 + Math.random() * 0.5, state: 0, t: 0, seed: Math.random()});
+  }
+  if (particles.length >= 260) spawnAcc = 0;
+}
+function segPush(p, x1, y1, x2, y2, rad) {
+  const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+  let t = ((p.x - x1) * dx + (p.y - y1) * dy) / L2; t = Math.max(0, Math.min(1, t));
+  const cx = x1 + t * dx, cy = y1 + t * dy, ex = p.x - cx, ey = p.y - cy, d = Math.hypot(ex, ey);
+  if (d < rad && d > 1e-6) {
+    const nx = ex / d, ny = ey / d;
+    p.x = cx + nx * rad; p.y = cy + ny * rad;
+    const vn = p.vx * nx + p.vy * ny; if (vn < 0) { p.vx -= vn * nx; p.vy -= vn * ny; }
+    p.slide = [dx / Math.sqrt(L2), dy / Math.sqrt(L2), t];
+    return true;
+  }
+  return false;
+}
+function stepParticles(f, dtReal) {
+  const g = geom(cond.design), d = DES[cond.design];
+  const [vx, vy] = driftVec(f);
+  const active = d.kind === 'passive' || f.mode === 'skim';
+  const pumping = d.kind === 'weir' && f.mode === 'skim' && f.op;
+  for (const p of particles) {
+    if (p.state === 1) { p.t += dtReal; continue; }
+    if (p.state === 2) { p.t += dtReal; }
+    // drift + eddy wander
+    p.a += (Math.random() - 0.5) * 2 * dtReal;
+    let ux = vx + P.site.EDDY_DRIFT * Math.cos(p.a), uy = vy + P.site.EDDY_DRIFT * Math.sin(p.a);
+    const m = g.mouth, mx = m.x, my = m.y, dx = mx - p.x, dy = my - p.y, r = Math.hypot(dx, dy);
+    if (pumping) { // the rim pulls the last half metre in
+      const pr = P.site.PULL_RADIUS * Math.sqrt(f.op.flow_m3h / 6) + m.r;
+      if (r < pr + 0.6) { const s = 0.15 * Math.min(1, (m.r / Math.max(r, m.r)) ** 1.5) * (r < pr ? 1 : 0.3); ux += s * dx / r; uy += s * dy / r; }
+    }
+    p.vx = ux; p.vy = uy;
+    // booms guide trash toward the mouth
+    for (const b of g.booms) segPush(p, b[0], b[1], b[2], b[3], 0.12);
+    for (const q of g.pontoons) { // pontoons are obstacles
+      const [x, y, w, h] = q;
+      if (p.x > x - 0.08 && p.x < x + w + 0.08 && p.y > y - 0.08 && p.y < y + h + 0.08) {
+        const dyTop = p.y - (y - 0.08), dyBot = (y + h + 0.08) - p.y;
+        if (dyTop < dyBot) { p.y = y - 0.08; if (p.vy > 0) p.vy = 0; } else { p.y = y + h + 0.08; if (p.vy < 0) p.vy = 0; }
+      }
+    }
+    p.x += p.vx * VIS_SPEED * dtReal; p.y += p.vy * VIS_SPEED * dtReal;
+    if (g.jetty && p.y < -2.55) { p.y = -2.55; if (p.vy < 0) p.vy = 0; }
+    // reaching the mouth: get in, or slip past
+    if (p.state === 0) {
+      let hit = false;
+      if (m.type === 'circle') hit = Math.hypot(p.x - mx, p.y - my) < m.r + 0.06;
+      else hit = Math.abs(p.x - mx) < 0.1 && Math.abs(p.y - my) < m.r;
+      if (hit) {
+        const w = WASTE[p.k];
+        let pr = d.p_entry[p.k] * (1 - f.jam);
+        if (f.op) pr *= 0.6 + 0.4 * Math.min(1, f.op.skim_mm / Math.max(w.draft, 1));
+        if (active && f.bag < 0.999 && Math.random() < pr) { p.state = 1; p.t = 0; }
+        else { p.state = 2; p.t = 0; p.a += Math.PI / 2; p.x -= 0.15; p.y += (p.y > my ? 0.25 : -0.25); }
+      }
+    }
+  }
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    const out = p.x < VIEW.x0 - 0.5 || p.x > VIEW.x1 + 0.5 || p.y < VIEW.y0 - 0.5 || p.y > VIEW.y1 + 0.5;
+    if (out || (p.state === 1 && p.t > 0.6) || (p.state === 2 && p.t > 25)) particles.splice(i, 1);
+  }
+}
+
+// ---- drawing helpers
+const W2S = (w, h) => { const s = Math.min(w / (VIEW.x1 - VIEW.x0), h / (VIEW.y1 - VIEW.y0)); return {s, X: x => (x - VIEW.x0) * s + (w - (VIEW.x1 - VIEW.x0) * s) / 2, Y: y => (y - VIEW.y0) * s + (h - (VIEW.y1 - VIEW.y0) * s) / 2}; };
+function skyLight(f) { return Math.min(1, f.irr / 700 + (f.irr > 0 ? 0.25 : 0)); }
+function lerpC(a, b, t) { const pa = a.match(/\w\w/g).map(x => parseInt(x, 16)), pb = b.match(/\w\w/g).map(x => parseInt(x, 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+
+function drawItem(ctx, k, x, y, s, a, alpha) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.globalAlpha = alpha;
+  const c = WASTE[k].colour;
+  if (k === 'pet') { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(-0.13 * s, -0.04 * s, 0.26 * s, 0.08 * s, 0.03 * s); ctx.fill(); ctx.fillStyle = '#2f6fa0'; ctx.fillRect(0.11 * s, -0.025 * s, 0.04 * s, 0.05 * s); }
+  else if (k === 'film') { ctx.fillStyle = 'rgba(240,236,224,.55)'; ctx.beginPath(); ctx.ellipse(0, 0, 0.17 * s, 0.11 * s, 0, 0, 6.29); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.stroke(); }
+  else if (k === 'foam') { ctx.fillStyle = c; ctx.fillRect(-0.1 * s, -0.08 * s, 0.2 * s, 0.16 * s); }
+  else if (k === 'wrapper') { ctx.fillStyle = c; ctx.fillRect(-0.06 * s, -0.035 * s, 0.12 * s, 0.07 * s); ctx.fillStyle = '#f2d16b'; ctx.fillRect(-0.02 * s, -0.035 * s, 0.03 * s, 0.07 * s); }
+  else if (k === 'flowers') { ctx.fillStyle = c; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(Math.cos(i * 1.256) * 0.05 * s, Math.sin(i * 1.256) * 0.05 * s, 0.04 * s, 0, 6.29); ctx.fill(); } ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(0, 0, 0.03 * s, 0, 6.29); ctx.fill(); }
+  else if (k === 'weed') { ctx.fillStyle = c; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(Math.cos(i * 1.05) * 0.1 * s, Math.sin(i * 1.05) * 0.1 * s, 0.1 * s, 0.06 * s, i * 1.05, 0, 6.29); ctx.fill(); } ctx.fillStyle = '#9b7fc4'; ctx.beginPath(); ctx.arc(0, 0, 0.04 * s, 0, 6.29); ctx.fill(); }
+  else if (k === 'oil') { const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 0.35 * s); gr.addColorStop(0, 'rgba(140,107,177,.35)'); gr.addColorStop(.5, 'rgba(90,170,160,.25)'); gr.addColorStop(1, 'rgba(233,162,59,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(0, 0, 0.35 * s, 0.22 * s, 0, 0, 6.29); ctx.fill(); }
+  ctx.restore();
+}
+
+function drawPlan(f, now) {
+  const {ctx, w, h} = fit($('plan'));
+  const {s, X, Y} = W2S(w, h), g = geom(cond.design), d = DES[cond.design];
+  const light = skyLight(f);
+  ctx.fillStyle = lerpC('0e2a33', '3f7d78', light); ctx.fillRect(0, 0, w, h);
+  // ripples drifting with the wind
+  const [vx, vy] = driftVec(f), ang = Math.atan2(vy, vx);
+  ctx.save(); ctx.strokeStyle = `rgba(207,227,223,${0.08 + 0.1 * light})`; ctx.lineWidth = 1;
+  const off = (now / 1000 * (0.3 + f.wind * 0.25)) % 1;
+  for (let i = -14; i < 26; i++) for (let j = -8; j < 10; j++) {
+    const px = X(VIEW.x0 + (i + off) * 0.6 + (j % 2) * 0.3), py = Y(VIEW.y0 + j * 0.45);
+    ctx.beginPath(); ctx.moveTo(px - Math.cos(ang + 1.57) * 6, py - Math.sin(ang + 1.57) * 6); ctx.lineTo(px + Math.cos(ang + 1.57) * 6, py + Math.sin(ang + 1.57) * 6); ctx.stroke();
+  }
+  ctx.restore();
+  // jetty
+  if (g.jetty) {
+    ctx.fillStyle = '#8c8a80'; ctx.fillRect(0, 0, w, Y(-2.7));
+    ctx.strokeStyle = '#6f6d64'; ctx.lineWidth = 1;
+    for (let x = VIEW.x0; x < VIEW.x1; x += 0.35) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), Y(-2.7)); ctx.stroke(); }
+    ctx.fillStyle = '#5d5b54'; ctx.fillRect(X(-0.15), Y(-2.75), 0.3 * s, 0.25 * s);
+    ctx.strokeStyle = '#A9B2AF'; ctx.lineWidth = 0.08 * s; ctx.beginPath(); ctx.moveTo(X(0), Y(-2.5)); ctx.lineTo(X(0), Y(-0.72)); ctx.stroke();
+    ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif'; ctx.fillText('Jetty and post', X(VIEW.x0) + 10, Y(-2.7) - 8);
+  } else {
+    ctx.strokeStyle = 'rgba(246,243,234,.5)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    [[-2.05, -1.72, -3.4, -2.9], [-2.05, 1.72, -3.4, 2.9], [0.9, 0, 2.6, 0]].forEach(m => { ctx.beginPath(); ctx.moveTo(X(m[0]), Y(m[1])); ctx.lineTo(X(m[2]), Y(m[3])); ctx.stroke(); });
+    ctx.setLineDash([]); ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif'; ctx.fillText('Moored in open water', X(VIEW.x0) + 10, h - 16);
+  }
+  // pull zone
+  if (d.kind === 'weir' && f.mode === 'skim' && f.op) {
+    const pr = P.site.PULL_RADIUS * Math.sqrt(f.op.flow_m3h / 6) + g.mouth.r;
+    const gr = ctx.createRadialGradient(X(g.mouth.x), Y(0), 0, X(g.mouth.x), Y(0), pr * s);
+    gr.addColorStop(0, 'rgba(233,162,59,.35)'); gr.addColorStop(1, 'rgba(233,162,59,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(X(g.mouth.x), Y(0), pr * s, 0, 6.29); ctx.fill();
+  }
+  // booms
+  for (const b of g.booms) {
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#1E2322'; ctx.lineWidth = 0.13 * s; ctx.beginPath(); ctx.moveTo(X(b[0]), Y(b[1])); ctx.lineTo(X(b[2]), Y(b[3])); ctx.stroke();
+    ctx.strokeStyle = '#E9A23B'; ctx.lineWidth = 0.03 * s; ctx.stroke();
+  }
+  // unit body
+  ctx.fillStyle = '#1E2322';
+  for (const q of g.pontoons) { ctx.beginPath(); ctx.roundRect(X(q[0]), Y(q[1]), q[2] * s, q[3] * s, q[3] * s / 2); ctx.fill(); ctx.fillStyle = '#E9A23B'; ctx.fillRect(X(q[0] + 0.15), Y(q[1] + q[3] / 2) - 1, (q[2] - 0.3) * s, 2); ctx.fillStyle = '#1E2322'; }
+  if (cond.design === 'A') {
+    ctx.fillStyle = '#2b3331'; ctx.beginPath(); ctx.arc(X(0), Y(0), 0.25 * s, 0, 6.29); ctx.fill();
+    ctx.fillStyle = f.mode === 'skim' ? '#5f8f88' : '#4a7772'; ctx.beginPath(); ctx.arc(X(0), Y(0), 0.21 * s, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#F6F3EA'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(X(0), Y(0), 0.2 * s * Math.max(0.15, f.bag), 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
+  } else if (cond.design === 'B') {
+    ctx.fillStyle = '#2b3331'; ctx.fillRect(X(-0.8), Y(-0.375), 0.32 * s, 0.75 * s);
+    ctx.fillStyle = 'rgba(122,162,156,.55)'; ctx.strokeStyle = 'rgba(246,243,234,.8)'; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(X(-0.48), Y(-0.3)); ctx.lineTo(X(0.95), Y(-0.1)); ctx.lineTo(X(0.95), Y(0.1)); ctx.lineTo(X(-0.48), Y(0.3)); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(233,162,59,.75)'; ctx.beginPath(); ctx.moveTo(X(-0.48), Y(-0.3 * f.bag)); ctx.lineTo(X(-0.48 + 1.43 * f.bag), Y(-0.1 * f.bag)); ctx.lineTo(X(-0.48 + 1.43 * f.bag), Y(0.1 * f.bag)); ctx.lineTo(X(-0.48), Y(0.3 * f.bag)); ctx.fill();
+    ctx.fillStyle = '#A9B2AF'; ctx.fillRect(X(0.95), Y(-0.07), 0.18 * s, 0.14 * s);
+  } else if (cond.design === 'C') {
+    ctx.fillStyle = '#2b3331'; ctx.beginPath(); ctx.roundRect(X(0.55), Y(-0.3), 0.6 * s, 0.6 * s, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(233,162,59,.7)'; ctx.fillRect(X(0.6), Y(0.25 - 0.5 * f.bag), 0.5 * s, 0.5 * f.bag * s);
+    ctx.strokeStyle = '#F6F3EA'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0.58), Y(-0.2)); ctx.lineTo(X(0.75), Y(0)); ctx.lineTo(X(0.58), Y(0.2)); ctx.stroke();
+    ctx.fillStyle = '#12302F'; ctx.fillRect(X(1.0), Y(-0.15), 0.3 * s, 0.3 * s);
+  } else if (cond.design === 'D') {
+    ctx.fillStyle = '#A9B2AF'; ctx.fillRect(X(-0.7), Y(-0.3), 1.2 * s, 0.6 * s);
+    ctx.strokeStyle = '#1E2322'; ctx.lineWidth = 2; const ph = f.mode === 'skim' ? (now / 400) % 1 : 0;
+    for (let x = -0.7 + ph * 0.15; x < 0.5; x += 0.15) { ctx.beginPath(); ctx.moveTo(X(x), Y(-0.28)); ctx.lineTo(X(x), Y(0.28)); ctx.stroke(); }
+    ctx.fillStyle = '#2b3331'; ctx.fillRect(X(0.5), Y(-0.35), 0.45 * s, 0.7 * s);
+    ctx.fillStyle = 'rgba(233,162,59,.75)'; ctx.fillRect(X(0.52), Y(0.33 - 0.66 * f.bag), 0.41 * s, 0.66 * f.bag * s);
+  }
+  // roof (A, B, D): two panels, see-through
+  if (cond.design !== 'C') {
+    ctx.fillStyle = 'rgba(18,48,47,.35)'; ctx.strokeStyle = '#E9A23B'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.rect(X(-0.67), Y(-0.505), 1.34 * s, 1.01 * s); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = `rgba(169,178,175,${0.35 + 0.4 * light})`; ctx.lineWidth = 1;
+    for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(X(-0.67 + i * 0.223), Y(-0.505)); ctx.lineTo(X(-0.67 + i * 0.223), Y(0.505)); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(X(-0.67), Y(0)); ctx.lineTo(X(0.67), Y(0)); ctx.stroke();
+  }
+  // particles
+  for (const p of particles) {
+    let alpha = 1, sc = p.s, x = p.x, y = p.y;
+    if (p.state === 1) { const k = Math.min(1, p.t / 0.6); x += (g.mouth.x + 0.15 - x) * k; y += (g.mouth.y - y) * k; sc *= 1 - k * 0.8; alpha = 1 - k * 0.6; }
+    if (p.state === 2) alpha = 0.75;
+    drawItem(ctx, p.k, X(x), Y(y), s * sc, p.a, alpha);
+  }
+  // wind arrow
+  const sp = Math.hypot(vx, vy);
+  ctx.save(); ctx.translate(w - 70, h - 46); ctx.fillStyle = 'rgba(18,48,47,.85)'; ctx.beginPath(); ctx.roundRect(-58, -32, 116, 66, 10); ctx.fill();
+  ctx.rotate(ang); ctx.strokeStyle = '#E9A23B'; ctx.lineWidth = 3; const L = 10 + Math.min(28, f.wind * 5);
+  ctx.beginPath(); ctx.moveTo(-L, 0); ctx.lineTo(L, 0); ctx.lineTo(L - 7, -6); ctx.moveTo(L, 0); ctx.lineTo(L - 7, 6); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`wind ${f.wind.toFixed(1)} m/s`, w - 70, h - 20); ctx.textAlign = 'start';
+  // labels in place
+  ctx.fillStyle = '#F6F3EA'; ctx.font = '600 13px Public Sans,sans-serif';
+  const lab = {A: 'Barrel rim', B: 'U-weir and sock', C: 'Cage with one-way fingers', D: 'Belt into hopper'}[cond.design];
+  ctx.fillText(lab, X(g.mouth.x) - 30, Y(cond.design === 'C' ? 0.55 : 0.85));
+  if (g.booms.length) { const b = g.booms[g.booms.length - 1]; ctx.font = '12px Public Sans,sans-serif'; ctx.fillText('boom', X(b[2]) - 10, Y(b[3]) + 18); }
+  if (sp < 0.015) { ctx.font = '13px Public Sans,sans-serif'; ctx.fillText('Calm: trash barely moves', X(VIEW.x0) + 10, h - 16); }
+}
+
+function drawSection(f, now) {
+  const {ctx, w, h} = fit($('section'));
+  const d = DES[cond.design], light = skyLight(f), k = cond.design;
+  const s = Math.min(w / 4.6, h / 2.5), X = x => w / 2 + x * s, Z = z => h * 0.52 - z * s;
+  const XR = w / 2 / s + 0.1;
+  ctx.clearRect(0, 0, w, h);
+  // sky
+  const sky = ctx.createLinearGradient(0, 0, 0, Z(0));
+  sky.addColorStop(0, lerpC('0b1726', '8fb8c9', light)); sky.addColorStop(1, lerpC('1a2a33', 'e8e2cf', light));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, Z(0));
+  const se = P.seasons[cond.season];
+  if (f.h > se.rise && f.h < se.set) {
+    const u = (f.h - se.rise) / (se.set - se.rise), sx = w * (0.08 + 0.84 * u), sy = Z(0) - Math.sin(Math.PI * u) * (Z(0) - 24) * 0.9;
+    ctx.fillStyle = f.irr > 300 ? '#ffd27a' : '#f0a65a'; ctx.globalAlpha = 0.25 + 0.75 * (frames[fi] ? (frames[fi].irr > 0 ? 1 : 0) : 1) * Math.min(1, 0.3 + (cond.days > 1 ? P.week[f.day % 7].sun : 1) * 0.7);
+    ctx.beginPath(); ctx.arc(sx, sy, 14, 0, 6.29); ctx.fill(); ctx.globalAlpha = 1;
+  } else { ctx.fillStyle = '#e8e2cf'; ctx.beginPath(); ctx.arc(w * 0.82, 28, 9, 0, 6.29); ctx.fill(); ctx.fillStyle = lerpC('0b1726', '8fb8c9', light); ctx.beginPath(); ctx.arc(w * 0.82 + 4, 25, 8, 0, 6.29); ctx.fill(); }
+  // waves (real-time)
+  const A = f.wave / 2, lam = 1.2 + 0.25 * f.wind, kk = 2 * Math.PI / lam, om = Math.sqrt(9.81 * kk), tt = reduce ? 0 : now / 1000;
+  const eta = x => A * Math.sin(kk * x - om * tt);
+  // unit motion: heave with the wave at the centre, heel from wind (calcs.wind via params), roll with slope
+  const rising = (d.kind === 'weir' && f.op) ? f.op.rise_mm / 1000 : 0;
+  const heelTab = P.heel, v = Math.min(f.wind, 20); let heel = 0;
+  for (let i = 1; i < heelTab.length; i++) if (v <= heelTab[i].v) { const a = heelTab[i - 1], b = heelTab[i]; heel = a.deg + (b.deg - a.deg) * (v - a.v) / (b.v - a.v); break; }
+  const roll = (heel + Math.atan(A * kk * Math.cos(-om * tt)) * 57.3 * 0.5) * Math.PI / 180 * (k === 'C' ? 0.3 : 1);
+  const heave = eta(0) * 0.85 + rising;
+  // water behind
+  ctx.fillStyle = lerpC('10343a', '4f8c86', light);
+  ctx.beginPath(); ctx.moveTo(0, h); for (let x = -XR; x <= XR; x += 0.05) ctx.lineTo(X(x), Z(eta(x))); ctx.lineTo(w, h); ctx.fill();
+  ctx.save(); ctx.translate(X(0), Z(heave)); ctx.rotate(-roll); ctx.translate(-X(0), -Z(0));
+  const HB = '#1E2322', GOLD = '#E9A23B', ALU = '#A9B2AF', GRN = '#12302F';
+  if (k !== 'C') {
+    // pontoon (behind the cut), centre at 0.0325 m above water with pump off
+    const pz = P.calcs.PONTOON_D / 2 - P.hydrostatics.draft_mm / 1000, pr = P.calcs.PONTOON_D / 2;
+    ctx.fillStyle = '#2a302f'; ctx.beginPath(); ctx.roundRect(X(-0.8), Z(pz + pr), 1.6 * s, 2 * pr * s, pr * s); ctx.fill();
+    ctx.fillStyle = GOLD; ctx.fillRect(X(-0.65), Z(0.0) - 1.5, 1.3 * s, 3);
+    // posts, beams, roof with panels
+    ctx.fillStyle = ALU; ctx.fillRect(X(-0.6), Z(0.92), 0.05 * s, 0.7 * s); ctx.fillRect(X(0.55), Z(0.94), 0.05 * s, 0.72 * s);
+    ctx.fillRect(X(-0.75), Z(0.24), 1.5 * s, 0.04 * s);
+    ctx.save(); ctx.translate(X(0), Z(0.94)); ctx.rotate(-10 * Math.PI / 180);
+    ctx.fillStyle = GRN; ctx.fillRect(-0.67 * s, -0.04 * s, 1.34 * s, 0.06 * s);
+    ctx.fillStyle = `rgba(233,162,59,${0.25 + 0.75 * Math.min(1, f.pv / 140)})`; ctx.fillRect(-0.67 * s, -0.06 * s, 1.34 * s, 0.025 * s);
+    ctx.restore();
+    // pod box
+    ctx.fillStyle = '#2b3331'; ctx.fillRect(X(0.25), Z(0.66), 0.25 * s, 0.16 * s);
+    ctx.fillStyle = f.alert ? '#ff6b4a' : (f.mode === 'skim' ? GOLD : '#7fa39d'); ctx.beginPath(); ctx.arc(X(0.47), Z(0.62), 3, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#ffcf66'; ctx.globalAlpha = (f.h > 18 || f.h < 6) ? 1 : 0.25; ctx.beginPath(); ctx.arc(X(0.58), Z(1.06), 4, 0, 6.29); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  const crestZ = -P.calcs.D0_TARGET; // crest height with the pump off (rim 25 mm under)
+  if (k === 'A' || k === 'B') {
+    const wdt = k === 'A' ? 0.5 : 0.32, x0 = k === 'A' ? -0.25 : -0.85, bot = crestZ - (k === 'A' ? 0.7 : 0.45);
+    const inside = f.op ? -(f.inside / 1000) - rising : 0;
+    ctx.fillStyle = HB; ctx.fillRect(X(x0) - 4, Z(crestZ), 4, (crestZ - bot) * s); ctx.fillRect(X(x0 + wdt), Z(crestZ), 4, (crestZ - bot) * s); ctx.fillRect(X(x0) - 4, Z(bot), wdt * s + 8, 5);
+    // water inside (lower while pumping)
+    ctx.fillStyle = lerpC('1d4a50', '6fa59e', light); ctx.fillRect(X(x0), Z(inside), wdt * s, (inside - bot) * s);
+    // basket and bag
+    ctx.strokeStyle = '#F6F3EA'; ctx.setLineDash([3, 3]); ctx.strokeRect(X(x0 + 0.04), Z(crestZ - 0.03), (wdt - 0.08) * s, 0.26 * s); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(233,162,59,.8)'; const bh = 0.26 * Math.min(1, f.bag); ctx.fillRect(X(x0 + 0.05), Z(crestZ - 0.29 + bh), (wdt - 0.1) * s, bh * s);
+    if (k === 'B') { // sock trailing behind, under the surface
+      ctx.fillStyle = 'rgba(122,162,156,.6)'; ctx.strokeStyle = '#F6F3EA'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(X(-0.53), Z(-0.05)); ctx.lineTo(X(0.95), Z(-0.12)); ctx.lineTo(X(0.95), Z(-0.22)); ctx.lineTo(X(-0.53), Z(-0.3)); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(233,162,59,.8)'; ctx.fillRect(X(-0.53), Z(-0.12), 1.48 * Math.min(1, f.bag) * s, 0.12 * s);
+      ctx.fillStyle = ALU; ctx.fillRect(X(0.95), Z(-0.13), 0.18 * s, 0.1 * s);
+    } else { ctx.fillStyle = ALU; ctx.beginPath(); ctx.roundRect(X(-0.1), Z(bot + 0.13), 0.2 * s, 0.11 * s, 3); ctx.fill(); }
+    // outflow arrow
+    if (f.op) { ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; const ox = k === 'A' ? 0.25 : 1.13, oz = k === 'A' ? bot + 0.06 : -0.08; ctx.beginPath(); ctx.moveTo(X(ox), Z(oz)); ctx.lineTo(X(ox + 0.35), Z(oz - 0.12)); ctx.stroke(); }
+  }
+  if (k === 'C') {
+    ctx.fillStyle = HB; ctx.fillRect(X(-2.0), Z(0.08), 2.3 * s, 0.12 * s); ctx.fillStyle = GOLD; ctx.fillRect(X(-2.0), Z(0.03), 2.3 * s, 2);
+    ctx.fillStyle = '#3a4442'; ctx.fillRect(X(-2.0), Z(-0.04), 2.3 * s, 0.15 * s);
+    ctx.fillStyle = '#2b3331'; ctx.fillRect(X(0.3), Z(0.18), 0.6 * s, 0.5 * s);
+    ctx.fillStyle = 'rgba(233,162,59,.8)'; ctx.fillRect(X(0.33), Z(-0.3 + 0.44 * f.bag), 0.54 * s, 0.44 * f.bag * s);
+    ctx.fillStyle = ALU; ctx.fillRect(X(0.85), Z(0.55), 0.04 * s, 0.37 * s); ctx.save(); ctx.translate(X(0.87), Z(0.58)); ctx.rotate(-0.4); ctx.fillStyle = GRN; ctx.fillRect(-0.2 * s, -0.03 * s, 0.4 * s, 0.04 * s); ctx.restore();
+  }
+  if (k === 'D') {
+    ctx.strokeStyle = ALU; ctx.lineWidth = 0.08 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(-0.75), Z(-0.15)); ctx.lineTo(X(0.45), Z(0.4)); ctx.stroke();
+    ctx.strokeStyle = HB; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.lineDashOffset = f.mode === 'skim' && !reduce ? -now / 40 : 0; ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#2b3331'; ctx.fillRect(X(0.42), Z(0.55), 0.38 * s, 0.32 * s);
+    ctx.fillStyle = 'rgba(233,162,59,.8)'; ctx.fillRect(X(0.44), Z(0.25 + 0.28 * f.bag), 0.34 * s, 0.28 * f.bag * s);
+  }
+  ctx.restore();
+  // water in front (translucent) so the underwater parts read as submerged
+  ctx.fillStyle = 'rgba(40,96,98,.35)'; ctx.beginPath(); ctx.moveTo(0, h); for (let x = -XR; x <= XR; x += 0.05) ctx.lineTo(X(x), Z(eta(x))); ctx.lineTo(w, h); ctx.fill();
+  ctx.strokeStyle = 'rgba(232,242,239,.8)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let x = -XR; x <= XR; x += 0.05) ctx[x === -XR ? 'moveTo' : 'lineTo'](X(x), Z(eta(x))); ctx.stroke();
+  // labels
+  ctx.fillStyle = '#F6F3EA'; ctx.font = '12px Public Sans,sans-serif';
+  const L = [];
+  if (k === 'A' || k === 'B') {
+    L.push(f.op ? `Unit risen ${f.op.rise_mm.toFixed(0)} mm, inside ${f.inside.toFixed(0)} mm down` : 'Pump off: rim 25 mm under, water level the same inside');
+  }
+  if (k === 'C') L.push('Boom with a 150 mm skirt; trash rides the drift into the cage');
+  if (k === 'D') L.push(f.mode === 'skim' ? 'Belt running about 3 minutes in 10' : 'Belt stopped');
+  L.push(`Waves about ${(f.wave * 100).toFixed(0)} cm`);
+  L.forEach((t, i) => ctx.fillText(t, 12, h - 14 - i * 17));
+  // magnifier on the rim (A, B)
+  if (k === 'A' || k === 'B') {
+    const R = Math.min(64, h * 0.2), cx = w - R - 14, cy = h - R - 14;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.29); ctx.clip();
+    ctx.fillStyle = lerpC('1a2a33', 'd9e4e0', light); ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    const sub = f.op ? f.op.skim_mm : P.calcs.D0_TARGET * 1000, mag = R / 30; // px per mm
+    const wl = cy - 4;
+    ctx.fillStyle = lerpC('1d4a50', '6fa59e', light); ctx.fillRect(cx - R, wl, 2 * R, 2 * R);
+    ctx.fillStyle = '#1E2322'; ctx.fillRect(cx - 6, wl + sub * mag, 12, 2 * R);
+    if (f.op) { ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - R, wl + 2); ctx.quadraticCurveTo(cx - 4, wl + 2, cx + 8, wl + sub * mag + 18); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = '#F6F3EA'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = '#F6F3EA'; ctx.textAlign = 'right'; ctx.font = '600 12px Public Sans,sans-serif';
+    ctx.fillText(`Rim ${(f.op ? f.op.skim_mm : 25).toFixed(1)} mm under`, cx + R, cy - R - 8); ctx.textAlign = 'start';
+  }
+}
+
+function drawEnergy() {
+  const cv = $('energy'); const {ctx, w, h} = fit(cv);
+  const f = frames[fi]; if (!f) return;
+  const steps = M.STEPS, start = f.day * steps, day = frames.slice(start, start + steps);
+  const d = DES[cond.design];
+  const maxW = Math.max(d.panel_w * 0.75 * 1.05, ...day.map(x => x.load)) * 1.1;
+  const top = 8, bandH = 12, chartH = h - top - bandH - 26;
+  const X = i => 34 + (w - 74) * i / steps, Y = v => top + chartH * (1 - v / maxW);
+  ctx.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.body), ink = css.color;
+  ctx.strokeStyle = 'rgba(128,128,128,.25)'; ctx.fillStyle = ink; ctx.font = '12px Public Sans,sans-serif'; ctx.lineWidth = 1;
+  for (const v of [0, Math.round(maxW / 2), Math.round(maxW)]) { ctx.beginPath(); ctx.moveTo(34, Y(v)); ctx.lineTo(w - 40, Y(v)); ctx.stroke(); ctx.globalAlpha = .7; ctx.fillText(v + ' W', 0, Y(v) + 4); ctx.globalAlpha = 1; }
+  for (const hh of [0, 6, 12, 18, 24]) { ctx.globalAlpha = .7; ctx.fillText(String(hh).padStart(2, '0') + ':00', X(hh * steps / 24) - 16, h - 4); ctx.globalAlpha = 1; }
+  const upto = fi - start;
+  const path = (key, close) => { ctx.beginPath(); day.forEach((x, i) => { const px = X(i + 0.5), py = Y(x[key]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); if (close) { ctx.lineTo(X(day.length), Y(0)); ctx.lineTo(X(0), Y(0)); ctx.closePath(); } };
+  ctx.globalAlpha = 0.25; ctx.fillStyle = '#E9A23B'; path('pv', true); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, X(upto + 1), h); ctx.clip(); ctx.globalAlpha = 0.85; path('pv', true); ctx.fill(); ctx.restore();
+  ctx.globalAlpha = 1; ctx.strokeStyle = '#3f8f86'; ctx.lineWidth = 2; path('load'); ctx.stroke();
+  // battery
+  const SY = v => top + chartH * (1 - v);
+  const socPath = () => { ctx.beginPath(); day.forEach((x, i) => { const px = X(i + 0.5), py = SY(x.soc); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); };
+  ctx.strokeStyle = ink; ctx.lineWidth = 2; socPath(); ctx.globalAlpha = 0.3; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, X(upto + 1), h); ctx.clip(); ctx.globalAlpha = 1; socPath(); ctx.stroke(); ctx.restore();
+  ctx.globalAlpha = .7; ctx.fillStyle = ink; ctx.fillText('100%', w - 36, SY(1) + 4); ctx.fillText('30%', w - 36, SY(P.controller.LOW_BATTERY_SOC) + 4); ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#b4412f'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(34, SY(P.controller.LOW_BATTERY_SOC)); ctx.lineTo(w - 40, SY(P.controller.LOW_BATTERY_SOC)); ctx.stroke(); ctx.setLineDash([]);
+  // mode band
+  day.forEach((x, i) => { ctx.fillStyle = MODE_COL[x.mode]; ctx.globalAlpha = i <= upto ? 1 : 0.35; ctx.fillRect(X(i), top + chartH + 4, X(i + 1) - X(i) + 0.5, bandH); });
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(upto + 0.5), top); ctx.lineTo(X(upto + 0.5), top + chartH + bandH + 4); ctx.stroke();
+}
+
+// ---------------- readouts
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
+let lastRead = -1;
+function updateReadouts() {
+  const f = frames[fi]; if (!f || lastRead === fi) return; lastRead = fi;
+  const d = DES[cond.design];
+  const items = WK.reduce((a, k) => a + f.caught[k], 0);
+  const week = cond.days > 1 ? ` · day ${f.day + 1} of the sample week` : '';
+  $('hud').innerHTML = `<span>${fmtH(f.h)}${esc(week)}</span><span class="mode">${d.kind === 'passive' ? 'Passive: always catching' : MODE_TXT[f.mode]}</span>` +
+    (f.alert ? '<span class="alert">Bag-full alert sent to crew</span>' : '') + (f.visited ? '<span>Crew emptied the bag</span>' : '');
+  const cells = [
+    ['hi', `${f.kg.toFixed(2)} kg`, `caught today (${Math.round(items)} items)`],
+    ['', `${Math.round(f.bag * 100)}%`, `${d.kind === 'belt' ? 'hopper' : d.kind === 'passive' ? 'cage' : 'bag'} full of ${d.capacity_l} L`],
+    ['', `${Math.round(f.soc * 100)}%`, `battery, ${Math.round(f.pv)} W in, ${Math.round(f.load)} W out`],
+  ];
+  if (d.kind === 'weir') {
+    cells.push(['', f.op ? `${f.op.skim_mm.toFixed(1)} mm` : '—', f.op ? `skim layer, ${f.op.flow_m3h.toFixed(1)} m³/h pumped` : 'skim layer (pump off)']);
+    cells.push(['', `${Math.round(f.blind * 100)}%`, 'of the mesh blinded']);
+  } else {
+    cells.push(['', `${Math.round(f.jam * 100)}%`, d.kind === 'passive' ? 'mouth jammed by weed' : 'belt fouled by film']);
+    cells.push(['', `${(P.site.WIND_DRIFT * f.wind * 100 + cond.current * 100).toFixed(1)} cm/s`, 'surface drift now']);
+  }
+  cells.push(['', `${Math.round(f.pvWh)} Wh`, `solar in so far today, ${Math.round(f.loadWh)} Wh used`]);
+  $('read').innerHTML = cells.map(c => `<div class="${c[0]}"><b>${c[1]}</b><small>${c[2]}</small></div>`).join('');
+  const max = Math.max(1e-6, ...WK.map(k => f.caught[k]));
+  $('types').innerHTML = WK.map(k => `<div class="bar"><span>${esc(WASTE[k].label)}</span><span class="t"><i style="width:${(f.caught[k] / max * 100).toFixed(1)}%;background:${WASTE[k].colour === '#ffffff' ? '#cfd8d5' : WASTE[k].colour}"></i></span><span>${f.caught[k] < 10 ? f.caught[k].toFixed(1) : Math.round(f.caught[k])}</span></div>`).join('');
+  $('capLbl').textContent = f.arrived > 0 ? `${Math.round(items / f.arrived * 100)}% of what reached it` : '';
+  $('dayLbl').textContent = `${P.seasons[cond.season].label}`;
+  if (d.kind === 'weir') {
+    const op = M.operatingPoint(d, cond.pump);
+    $('hDelta').textContent = `${Math.round(op.delta_mm)} mm`; $('hRise').textContent = `${Math.round(op.rise_mm)} mm`; $('hSkim').textContent = `${op.skim_mm.toFixed(1)} mm`;
+  }
+}
+
+// ---------------- comparison
+function runCompare(days) {
+  $('cmp1').className = days === 1 ? 'btn gold' : 'btn alt'; $('cmp7').className = days === 7 ? 'btn gold' : 'btn alt';
+  [$('cmp1'), $('cmp7')].forEach(b => { b.style.color = b.className.includes('gold') ? '' : 'var(--paper)'; b.style.borderColor = '#6f8a86'; });
+  P.mixes._custom = {label: 'Custom', density: cond.density, share: shareNow()};
+  const res = Object.keys(DES).map(k => {
+    const r = M.run(Object.assign({}, cond, {design: k, days, mix: '_custom'}));
+    const sum = key => r.days.reduce((a, x) => a + x[key], 0);
+    const items = sum('items'), arrived = sum('arrived');
+    return {k, d: DES[k], kg: sum('kg') / days, items: items / days, rate: arrived ? items / arrived : 0,
+      surplus: (sum('pv_wh') - sum('load_wh')) / days, minSoc: Math.min(...r.days.map(x => x.min_soc)),
+      visits: sum('visits'), overflow: sum('overflow'), perLakh: sum('kg') / (DES[k].cost_inr / 1e5), hold: r.days.reduce((a, x) => a + x.modes.hold, 0)};
+  });
+  const metrics = [
+    ['Catch per day', r => r.kg, r => `${r.kg.toFixed(1)} kg`],
+    ['Share of arriving trash caught', r => r.rate, r => `${Math.round(r.rate * 100)}%`],
+    [`Catch per ₹1 lakh of unit cost, ${days === 1 ? 'one day' : 'week'}`, r => r.perLakh, r => `${r.perLakh.toFixed(1)} kg`],
+    [`Crew emptying visits, ${days === 1 ? 'one day' : 'week'}`, r => r.visits, r => `${r.visits}`],
+    ['Spare solar energy per day', r => Math.max(0, r.surplus), r => `${Math.round(r.surplus)} Wh`],
+    ['Lowest battery', r => r.minSoc, r => `${Math.round(r.minSoc * 100)}%`],
+  ];
+  $('cmpOut').innerHTML = metrics.map(([t, val, fmt]) => {
+    const mx = Math.max(1e-9, ...res.map(val));
+    return `<div class="panel"><h3 style="font-size:17px;margin:0 0 10px">${t}</h3><div class="bars">${res.map(r => `<div class="bar" style="grid-template-columns:7.5em minmax(0,1fr) 4.6em"><span>${r.k} · ${SHORT[r.k]}</span><span class="t"><i class="${r.k === 'A' ? 'a' : ''}" style="width:${(val(r) / mx * 100).toFixed(1)}%"></i></span><span>${fmt(r)}</span></div>`).join('')}</div></div>`;
+  }).join('');
+  const best = [...res].sort((a, b) => b.kg - a.kg)[0], cheap = [...res].sort((a, b) => b.perLakh - a.perLakh)[0];
+  const a = res.find(r => r.k === 'A');
+  let txt = `${best.k} (${best.d.label.toLowerCase()}) catches the most here, about ${best.kg.toFixed(1)} kg a day against ${a.kg.toFixed(1)} kg for the frozen design A.`;
+  if (cheap.k !== best.k) txt += ` ${cheap.k} gives the most catch per rupee.`;
+  if (cond.wind < 1 && cond.current < 0.02) txt += ' In near calm every design catches little: trash barely moves, and a pumping rim only reaches about half a metre.';
+  const holds = res.filter(r => r.hold > 0).map(r => r.k);
+  if (holds.length) txt += ` ${holds.join(' and ')} ran low on battery and paused.`;
+  $('finding').textContent = txt;
+}
+
+// ---------------- assumption tables
+function tables() {
+  const dk = Object.keys(DES);
+  $('ptab').innerHTML = `<thead><tr><th>Waste type</th>${dk.map(k => `<th>${k} · ${esc(DES[k].label)}</th>`).join('')}</tr></thead><tbody>` +
+    WK.map(w => `<tr><td>${esc(WASTE[w].label)}</td>${dk.map(k => `<td>${Math.round(DES[k].p_entry[w] * 100)}%</td>`).join('')}</tr>`).join('') +
+    `</tbody>`;
+  $('wtab').innerHTML = `<thead><tr><th>Type</th><th>Wet mass</th><th>Bag volume</th><th>Floats this deep</th><th>Mesh it blinds</th></tr></thead><tbody>` +
+    WK.map(w => { const x = WASTE[w]; return `<tr><td>${esc(x.label)}</td><td>${(x.mass * 1000).toFixed(0)} g</td><td>${x.vol} L</td><td>${x.draft} mm</td><td>${(x.blind * 1e4).toFixed(0)} cm²</td></tr>`; }).join('') + '</tbody>';
+  const S = P.site, K = P.controller;
+  const rows = [
+    ['Surface drift', `${S.WIND_DRIFT * 100}% of wind speed`, 'Rule of thumb for wind-driven surface drift'],
+    ['Drift in dead calm', `${S.EDDY_DRIFT * 100} cm/s, random direction`, 'Guess: eddies, boats, birds'],
+    ['Rim pull reach', `${S.PULL_RADIUS} m at 6 m³/h`, 'From the 0.15 m/s inflow at the rim'],
+    ['Rim pass for deep floaters', '60% + 40% × skim depth ÷ item depth', 'Guess, to tank-test: bottles may hang on a 7 mm rim'],
+    ['Waves', `fetch ${S.FETCH_M} m`, 'Simplified fetch-limited formula, drawing only'],
+    ['Storm hold', `wind over ${K.STORM_WIND} m/s`, 'Firmware uses tilt sway; wind is a stand-in'],
+    ['Low battery hold', `below ${K.LOW_BATTERY_SOC * 100}%, resume at ${K.RESUME_SOC * 100}%`, 'Firmware LOW_BATTERY_V 25.9 V; resume when the charger reaches absorption'],
+    ['Skim and aerate', `${K.SKIM_START_H}:00 to ${K.SKIM_END_H}:00 (${K.SKIM_LATE_END_H}:00 above ${K.LATE_SKIM_SOC * 100}%), aerate ${K.AERATE_START_H}:00 to ${K.AERATE_END_H}:00`, 'Firmware config'],
+    ['Catch weight on the float', `${S.CATCH_WEIGHT_SHARE * 100}% of wet catch`, 'Guess: most wet trash is held by water'],
+    ['Designs B, C, D', 'mass, cost, mesh, capacity', 'Estimates from the structural options page, 16 Dec 2026'],
+  ];
+  $('stab').innerHTML = `<thead><tr><th>What</th><th>Value</th><th>Basis</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join('')}</tbody>`;
+}
+
+// ---------------- loop
+function drawStatic() { const f = frames[fi]; if (!f) return; drawPlan(f, performance.now()); drawSection(f, performance.now()); drawEnergy(); updateReadouts(); }
+function frame(t) {
+  const dt = Math.min(0.1, (t - (lastT || t)) / 1000); lastT = t;
+  const f = frames[fi];
+  if (f) {
+    if (playing) {
+      acc += dt * M.STEPS / SPEEDS[speedIdx].s;
+      while (acc >= 1) { acc -= 1; fi = (fi + 1) % frames.length; }
+      spawn(frames[fi], dt); stepParticles(frames[fi], dt);
+    }
+    drawPlan(frames[fi], t); drawSection(frames[fi], t);
+    if (playing || lastRead !== fi) { drawEnergy(); updateReadouts(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+defaults(); buildControls(); syncControls(); bind(); tables(); compute(false); runCompare(1);
+// seed the water with some trash so the first screen is mid-use
+for (let i = 0; i < 40; i++) { const f = frames[fi]; spawn(f, 0.05); }
+for (let i = 0; i < 30; i++) particles.push({k: pickType(), x: VIEW.x0 + Math.random() * 11, y: VIEW.y0 + 0.6 + Math.random() * 5.6, vx: 0, vy: 0, a: Math.random() * 6.28, s: 0.8 + Math.random() * 0.5, state: 0, t: 0});
+for (let i = particles.length - 1; i >= 0; i--) if (Math.hypot(particles[i].x, particles[i].y) < 1.2) particles.splice(i, 1);
+const ro = new ResizeObserver(() => { lastRead = -1; drawStatic(); }); ro.observe(document.body);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ Working name. Built in Hyderabad. Status: **design v1 (Dock) frozen, prototype n
 | Financial plan (parts list, unit economics, 18-month model) | [WaterHazard sheet](https://claude.ai/artifact/PCFSPZvTZDtGAM2Y3sTcqv) |
 | Pitch deck | [WaterHazard deck](https://claude.ai/artifact/A6y7gSrMhhseM5nZMgZME7) |
 | Product sheet: v1 look and drawings | [WaterHazard v1 product sheet](https://claude.ai/artifact/KYSdkp8EF5LQjMhC3AUNvf) |
+| Design simulator: designs A–D on the water, waste, solar day | [3D story](https://claude.ai/artifact/9pA8Xny6UuRHiwuj4vs1Qr) · [2D lab](https://claude.ai/artifact/NbyYxWoq1GN7uLL45xKZ5v) · [sim/](sim/README.md) |
 | Full context for a new chat or agent | [docs/CONTEXT_PACK.md](docs/CONTEXT_PACK.md) |
 
 ## What's in this repo
@@ -17,7 +18,9 @@ Working name. Built in Hyderabad. Status: **design v1 (Dock) frozen, prototype n
 ```
 waterhazard/
 ├── docs/          HANDOFF (start here), CHANGELOG, DECISIONS, CONTEXT_PACK
-├── engineering/   calcs.py: buoyancy, stability, weir, pump, wind and energy numbers
+├── engineering/   calcs.py: buoyancy, stability, weir, pump, wind and energy numbers;
+│                  simulate.py: day-by-day catch and energy for designs A–D
+├── sim/           browser simulation of the designs on water (reads simulate.py's export)
 ├── hardware/      parts list (bom_v1.py → bom.csv), diagrams, drawings, test notes
 ├── firmware/      ESP32 smart-pod code (PlatformIO)
 ├── backend/       database schema for readings and emptying logs (Supabase)
@@ -32,6 +35,7 @@ waterhazard/
 # Check the money model and the engineering numbers (needs only Python 3)
 python finance/model.py --check
 python engineering/calcs.py
+python engineering/simulate.py --check
 python hardware/bom_v1.py
 
 # Build the firmware (needs PlatformIO: pip install platformio)

@@ -1,0 +1,37 @@
+# CI for the design simulator (engineering/simulate.py and sim/).
+#
+#   simulation  the simulator agrees with engineering/calcs.py, sim/params.js and
+#               sim/reference.json are up to date, and the browser model in
+#               sim/model.js reproduces the Python results
+name: Simulation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Simulator agrees with calcs.py and its exported files are current
+        run: python engineering/simulate.py --check
+      - name: Browser model matches the Python simulator
+        run: node sim/test_model.cjs
+      - name: Print the one-day comparison
+        run: python engineering/simulate.py
