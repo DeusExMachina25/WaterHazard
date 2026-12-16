@@ -66,8 +66,8 @@ RENTALS = [0] * 8 + [3] + [0] * 9                             # 3 units for Gane
 SCENARIOS = {               # (sponsor_scale, sale_scale, export_scale)
     "Conservative": (0.6, 0.5, 0.0),
     "Base (India D12)": (1.0, 1.0, 0.0),
-    "Global / Premium": (1.0, 1.0, 1.0),
-    "Stretch": (1.6, 1.5, 1.5),
+    "Global / Premium": (1.0, 1.0, 1.0),  # adds the export tier: an unapproved assumption
+    "Stretch": (2.0, 2.0, 0.0),           # India only, as before #12; export tier lives in Global / Premium
 }
 
 

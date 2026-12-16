@@ -1,0 +1,2 @@
+site_id,date,time,hours_since_last_empty,collector,wind_strength,wind_from,rain_last_24h,pet_bottles,other_rigid_plastic,bags_and_film,foam,multilayer_packets,cups_and_plates,cloth,puja_and_offerings,natural_organic,other,plastic_kg_drained,organic_kg_drained,live_animals_released,waste_sent_to,photo_ids,notes
+A,2027-01-05,17:30,24,,light,SW,no,0,0,0,0,0,0,0,0,0,0,0.00,0.00,none,,,example row - delete
