@@ -22,8 +22,8 @@ PARTS = [
     ("Unit", "Frame", "A4 (316) fasteners, U-bolts, nylon isolators, anti-seize", 1, 2800, "Estimate", "Fastener dealer, Ranigunj", 2200, ""),
     ("Unit", "Frame", "Galvanised steel ballast plates, 3 x 5 kg", 1, 900, "Estimate", "Local fabricator", 800, ""),
     ("Unit", "Catch", "Catch basket (perforated HDPE, 316 rim, bail) and retention cone", 1, 2800, "Estimate", "Local fabricator", 2000, ""),
-    ("Unit", "Catch", "Catch bag, 1 mm mesh", 1, 400, "Estimate", "Fishing-net / mesh supplier", 300, ""),
-    ("Unit", "Catch", "Weed grilles, front and back (HDPE rod, 100 mm gaps)", 1, 1200, "Estimate", "Local fabricator", 900, ""),
+    ("Unit", "Catch", "Catch bag, 1 mm mesh (urban litter; swap pair with 4 mm algae bag)", 1, 400, "Estimate", "Fishing-net / mesh supplier", 300, ""),
+    ("Unit", "Catch", "Weed grilles, front (30-45 deg backward-sloped deflector) and back (HDPE rod, 100 mm gaps)", 1, 1200, "Estimate", "Local fabricator", 900, ""),
     ("Unit", "Catch", "2:1 lifting block and hook", 1, 600, "Estimate", "Hardware store", 500, ""),
     ("Unit", "Power", "Solar panel 100 W 12 V, 1010 x 670 mm", 2, 3700, "Quoted", "Moglix (Odin PCSP100)", 3200, "Distributor price"),
     ("Unit", "Power", "Victron SmartSolar MPPT 75/15 (VE.Direct data port)", 1, 8006, "Quoted", "Amazon India via price tracker", 4500, "EPEver Tracer 1210AN with RS-485"),
@@ -31,6 +31,7 @@ PARTS = [
     ("Unit", "Power", "Regulator 20-36 V in, 24 V 5 A out (feeds pump controller)", 1, 1200, "Estimate", "Robu / Amazon", 900, ""),
     ("Unit", "Power", "Fuses, battery isolator, busbar, MC4 leads, tinned cable", 1, 2500, "Estimate", "Local electrical store", 2000, ""),
     ("Unit", "Pump", "Jebao DCP-8500 brushless pump with controller (24 V, 65 W)", 1, 15041, "Quoted", "Ubuy India (import listing)", 10000, "Distributor price"),
+    ("Unit", "Pump", "Stainless pump-intake pre-screen cage (blocks string algae)", 1, 600, "Estimate", "Local stainless mesh fabricator", 450, ""),
     ("Unit", "Pump", "40 mm bulkhead fitting, elbow and discharge pipe", 1, 700, "Estimate", "Plumbing dealer", 600, ""),
     ("Unit", "Pod", "ESP32 development board", 1, 500, "Estimate", "Robu / Robocraze", 0, "Custom PCB line below"),
     ("Unit", "Pod", "A7670C 4G LTE board with antenna", 1, 1794, "Quoted", "Robocraze", 0, "Custom PCB line below"),
@@ -41,7 +42,8 @@ PARTS = [
     ("Unit", "Pod", "TDS sensor (analog)", 1, 800, "Estimate", "Robu / Robocraze", 600, ""),
     ("Unit", "Pod", "Bubbler level sensing: MPX5010DP, ADS1115, purge pump, tubing", 1, 1900, "Estimate", "Robu / Probots", 900, "On custom PCB"),
     ("Unit", "Pod", "Tilt sensor (MPU6050) and battery-bay leak sensor", 1, 350, "Estimate", "Robu", 250, ""),
-    ("Unit", "Pod", "MOSFET switch boards x4, 24-to-5 V buck, terminal board", 1, 1200, "Estimate", "Robu", 0, "On custom PCB"),
+    ("Unit", "Pod", "Black HDPE light-shield probe tube (cuts sensor biofouling)", 1, 400, "Estimate", "PE pipe offcut + cap, Hyderabad", 300, ""),
+    ("Unit", "Pod", "MOSFET switch boards x4 (incl. spare 24 V port for 10-15 W ultrasonic bolt-on), 24-to-5 V buck, terminal board", 1, 1200, "Estimate", "Robu", 0, "On custom PCB"),
     ("Unit", "Pod", "IP66 polycarbonate box, vent, glands, M12 connectors", 1, 2500, "Estimate", "Local electronics market", 1800, ""),
     ("Unit", "Finish", "Amber marker light, 24 V, IP67", 1, 900, "Estimate", "Marine / industrial lighting dealer", 700, ""),
     ("Unit", "Finish", "Sponsor plaque (etched aluminium, QR) and reflective tape", 1, 1400, "Estimate", "Signage shop", 900, ""),
@@ -55,7 +57,7 @@ PARTS = [
     ("Bolt-on", "Aeration", "12 V air pump (~35 L/min), 24-to-12 V converter, diffuser, check valve", 1, 3200, "Estimate", "Aquaculture supplier / Amazon", 2700, ""),
     ("Bolt-on", "Sensors", "GPS module NEO-M8N with I2C", 1, 900, "Estimate", "Robu / Robocraze", 700, ""),
     ("Bolt-on", "Sensors", "Ultrasonic mat-height sensor JSN-SR04T", 1, 450, "Estimate", "Robu", 350, ""),
-    ("Bolt-on", "Catch", "Spare catch bag", 1, 400, "Estimate", "Fishing-net / mesh supplier", 0, "Prototype only"),
+    ("Bolt-on", "Catch", "4 mm algae/duckweed-season catch bag (2-bag swap/sun-dry rotation)", 1, 400, "Estimate", "Fishing-net / mesh supplier", 300, "Ships with 1 mm bag for 2-grade kit"),
 ]
 
 
