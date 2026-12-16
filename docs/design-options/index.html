@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterHazard structural options</title>
+<meta name="claude:search" content="A product-development comparison of six structural designs for a solar floating trash skimmer: a pumped barrel weir, a long mesh sock, a passive V-boom drift trap, an inclined conveyor belt, an unpowered outfall net sock and a pumped conveyor sock to an offshore store. It also checks unpowered energy sources. Each design has a line sketch, rough mass, cost and energy, catch, clogging and wildlife notes, patent distance and maintenance. Ends with an adjustable weighted scoring matrix and a recommendation of which two to build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F3EA,#0f1f1e);--ink:light-dark(#1E2322,#EDE9DD);--soft:light-dark(#4d5654,#b9c2bf);
+--green:#12302F;--band:light-dark(#12302F,#0a1716);--paper:#F6F3EA;--mari:#E9A23B;--alu:#A9B2AF;--hull:#1E2322;
+--card:light-dark(#fffdf7,#16302e);--rule:light-dark(#d9d3c2,#2c4644);--water1:light-dark(#cfe0dc,#1d3b3a);--water2:light-dark(#9fbfba,#123130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#d9dccf}.hero strong{color:var(--mari)}
+.note{font-size:14px;color:var(--soft)}.hero .note{color:#aab7b2}
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:1100px){.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lineup figure{margin:0;background:#173c3a;border-radius:10px;padding:8px 8px 10px}
+.lineup figcaption{font-weight:600;font-size:15px;color:var(--paper);padding:2px 6px}
+.lineup figcaption span{color:var(--mari);font-family:Fraunces,serif;margin-right:6px}
+svg{display:block;width:100%;height:auto}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}nav a:hover{color:var(--mari)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.verdict div{border-top:3px solid var(--mari);padding-top:10px}
+.verdict b{display:block;font-family:Fraunces,serif;font-size:20px;margin-bottom:4px}
+.design{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--rule)}
+.design .pic{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px}
+.tag{display:inline-block;font-size:14px;font-weight:600;background:var(--mari);color:var(--hull);border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.figs div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.figs b{display:block;font-size:20px;font-family:Fraunces,serif;font-weight:650}
+.figs small{font-size:13px;color:var(--soft)}
+dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 14px;margin:0}
+dt{font-weight:700}dd{margin:0}
+.mesh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.mesh div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.mesh b{font-family:Fraunces,serif;font-size:18px;display:block}
+.ok{color:light-dark(#1f6b45,#7fd0a5);font-weight:700}.bad{color:light-dark(#a3361f,#f19a83);font-weight:700}.mid{color:light-dark(#8a5a00,#E9A23B);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:Fraunces,serif;font-size:17px}
+input[type=range]{width:100%;accent-color:#E9A23B;height:28px}
+.w{display:flex;align-items:center;gap:8px;min-width:150px}.w output{width:2.2em;text-align:right;font-weight:600}
+.bars{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;align-items:center;gap:10px;font-weight:600}
+.bar i{display:block;height:26px;border-radius:4px;background:var(--alu)}.bar.top i{background:var(--mari)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.plan{background:var(--band);color:var(--paper)}.plan p,.plan li{color:#dfe2d6}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.steps div{border-top:3px solid var(--mari);padding-top:10px}
+.steps b{font-family:Fraunces,serif;font-size:19px;display:block;color:var(--paper)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:6px}
+@media(max-width:860px){.hero .wrap,.design,.cols{grid-template-columns:minmax(0,1fr)}.steps,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.bar{grid-template-columns:7em minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<div>
+<h1>Build the barrel and the drift trap side by side. Test the long bag in a tank first.</h1>
+<p><strong>Update, 16 December evening:</strong> I looked at your two new questions, skimmers with no electricity and a sock that keeps carrying trash to a bigger store offshore. They are now designs <strong>E</strong> and <strong>F</strong> below, with a section on unpowered energy sources. Short answer: the wind is the only free engine on still water, and it already moves the trash. So C stays the no-pump design, and E is the same idea for drain outfalls. F works on paper, but it costs about ₹1.34 lakh and leaves a floating pile of trash on the lake.</p>
+<p>Four ways WaterHazard could catch floating trash on still water. <strong>A</strong> is the frozen v1 Dock design and stays the baseline. <strong>B</strong> is your long mesh bag. <strong>C</strong> and <strong>D</strong> are new: a passive V-boom trap with no pump, and a belt that lifts trash out of the water.</p>
+<p>The cheap passive trap (C) scores highest on paper because it costs about half as much and uses almost no power, but its catch in calm air is unproven. That is exactly the question a ₹40,000 build next to A at the pilot can answer.</p>
+<p class="note">Ideation only, 16 December 2026. New numbers for E and F come from <code>engineering/options.py</code>. Every figure is a design estimate worked with the methods in engineering/calcs.py, not a measurement. No BOM, model or firmware has changed.</p>
+</div>
+<div class="lineup" id="lineup"></div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#designs">The six designs</a><a href="#free">No electricity?</a><a href="#mesh">Metal mesh</a><a href="#score">Scoring</a><a href="#plan">What to build</a><a href="#money">Money</a><a href="#flags">Flags</a></nav>
+
+<section class="band" id="designs"><div class="wrap">
+<h2>How each one catches trash</h2>
+<p>Every skimmer has to do three things: bring surface trash to a mouth, keep it from escaping, and let a crew empty it fast. The designs differ in what moves the trash. In A and B a pump makes water spill over a rim. In C the wind or the drain flow does the work. In D a belt carries the trash up and out. E uses a drain's own flow, and F adds a pumped current that pushes trash down a hose to a store.</p>
+<div id="cards"></div>
+</div></section>
+
+<section class="band" id="free"><div class="wrap">
+<h2>Without electricity, the only engine on still water is the wind, and it already moves the trash</h2>
+<p>To skim, something has to move the surface water toward a mouth. Design A's pump puts about <b>7 W</b> of power into the water (it draws 36 W from the battery to do it). I checked every free source I could think of against that 7 W. Figures come from <code>engineering/options.py</code> and are textbook estimates.</p>
+<div class="mesh" id="freegrid"></div>
+<p style="margin-top:16px"><b>What this means:</b> a wind rotor or wave float gives power only when the wind already pushes trash along the surface at 6–15 cm a second, and it gives almost nothing in a calm, which is exactly when you'd need it. So the honest unpowered designs don't try to make a current. They <i>catch the current that's already there</i>: wind drift in a lake corner (C) or a drain's outflow (E). Both still carry a small solar pod for the data and the sponsor report. You can leave the pod off to get a fully electricity-free, ₹18,000-type unit for village tanks or a do-it-yourself kit, but then there's no live page to sell.</p>
+</div></section>
+
+<section class="band" id="mesh" style="background:var(--card)"><div class="wrap">
+<h2>Metal mesh in a sewage-fed lake corrodes, and the wrong hole size traps fish</h2>
+<p>A long bag only works if it keeps its shape and its holes stay open for months. Hyderabad's urban lakes take in untreated sewage, so the water is often low in oxygen and rich in sulphides and detergents. That is harder on metal than clean water or even a marina. Here is how the usual bag materials hold up.</p>
+<div class="mesh" id="meshgrid"></div>
+<p style="margin-top:16px"><b>Suggestion for B:</b> 316L stainless rings every 300 mm as the skeleton, isolated from the aluminium frame with nylon, and a replaceable knotless HDPE or polyester liner with 2–3 mm holes. You get the stiff, Seabin-like shape you liked, but the part that touches trash is cheap to swap and can't rust. On fish: holes between roughly 8 and 30 mm are the size that catches small fish by the gills, so stay at 3 mm or below, use knotless netting so fins don't snag, and leave no loose net edges where a turtle or bird could tangle.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+<h2>The scoring matrix: C still leads; E is a strong niche, F the weakest</h2>
+<p>Each design gets 1 to 5 on eight criteria. The weights are my starting guess at what matters for a sponsor-funded civic product. Move the sliders to try your own weights; the bars below update. Scores are judgement calls from the numbers above, not test results.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<div class="bars" id="bars"></div>
+<p style="margin-top:14px"><button type="button" id="reset">Reset weights</button></p>
+</div></section>
+
+<section class="band plan" id="plan"><div class="wrap">
+<h2>Prototype A and C; tank-test B; park D for festivals</h2>
+<p>A is already frozen and the bench build is booked for January. Building C beside it costs about ₹40,000 and two weeks, and putting both on the same jetty for the same 14 days gives a fair, same-weather comparison of catch per rupee, which is the biggest commercial risk in the plan.</p>
+<div class="steps">
+<div><b>A · build as planned</b>Bench at T-Works Jan–Feb 2027, then the 14-day jetty pilot. No change to the frozen design.</div>
+<div><b>C · quick build</b>Two 3 m booms, an HDPE cage with one-way fingers, a small solar pod. Moor it 10–20 m from A, facing the prevailing wind. Pass if on calm days it catches at least half A's items, and on windy days at least as many.</div>
+<div><b>B · tank test, about ₹6,000–8,000</b>Load three liner samples with a standard trash mix and log the water-level drop as they fill. Soak coupons in real lake water for 60 days and weigh them. If A's 40 L basket needs emptying more than twice a week at the pilot, B becomes a v1.1 catch module on A's hull.</div>
+<div><b>E · fold into C's pilot</b>If the catch survey finds a drain outfall with steady flow, hang a 3 m net sock behind C's booms there for two weeks (about ₹18,000). It needs a breakaway link before any monsoon test.</div>
+<div><b>F · don't build yet</b>Revisit only if crew cost per emptying turns out to be the biggest cost after the pilot. Try the cheap half first: a 3 m sock on B holds 300 L, without the hose or the offshore pile.</div>
+<div><b>D · park until v2</b>Revisit before the 2027 Ganesh immersion season, when ghats see heavy loads of flowers, thermocol and cloth that a lifting belt handles best.</div>
+</div>
+</div></section>
+
+<section class="band" id="money"><div class="wrap cols">
+<div>
+<h2>C could become a cheaper second product</h2>
+<p>If C passes, it is a "Lite" unit at about half A's build cost, for buyers who can't justify ₹1.25 lakh: gated-community ponds, resort water features, temple tanks and village tanks. It is also the natural festival-rental unit, because it is light, quick to place and has no pump to clog on flowers.</p>
+<p>A price to test, your call and not in the model: around ₹70,000–80,000 a unit plus ₹1,500 a month for monitoring, or a lower sponsorship tier. More units per rupee of sponsor money also means more plaques and more data points, which suits the data-subscription idea.</p>
+</div>
+<div>
+<h3>Ideas I looked at and parked</h3>
+<ul>
+<li><b>Rotating drum screen.</b> Good in channels with steady flow, but on still water it needs the same pump as A plus a motor.</li>
+<li><b>Bubble curtain.</b> Air bubbles steer trash in rivers, but the air compressor needs more power than our roof gives, and the best-known version is patented.</li>
+<li><b>Paddle-wheel current.</b> A slow 10–20 W paddle behind C could make its own current on calm days. Worth trying as a C add-on if calm-day catch is weak.</li>
+<li><b>Vertical long bag in a bin.</b> Closest to how Seabin looks. Fine without a floating sliding collar, but it would add depth and draft for little gain over B.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="flags" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Two things I noticed</h2>
+<ul>
+<li>engineering/calcs.py models the pump as a Jebao <b>DCP-8000</b> at 8.0 m³/h, while the BOM and your brief say <b>DCP-8500</b> at 8,500 L/h. The flow model is about 6% conservative. I haven't changed it, because the rename thread is editing repo files right now; it is a one-line fix for later.</li>
+<li>The design simulator found that in dead calm every design catches little, including A. That is stricter than this page's calm-water scores for A and B, which assume some light drift. The tank test and the catch survey settle it.</li>
+<li>For C, the freedom-to-operate search should also cover floating litter traps used in Australian and US stormwater channels (the "Bandalong" type), not only Seabin's family. Plain V-booms are decades old, but specific trap shapes can be patented.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const C={w:'var(--water1)',w2:'var(--water2)',h:'#1E2322',m:'#E9A23B',a:'#A9B2AF',g:'#12302F',p:'#F6F3EA'};
+const water=(y,id)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3ad"/><stop offset="1" stop-color="#3f6b66"/></linearGradient></defs><rect x="0" y="${y}" width="320" height="${200-y}" fill="url(#${id})" opacity=".55"/><path d="M0 ${y} Q40 ${y-2} 80 ${y} T160 ${y} T240 ${y} T320 ${y}" stroke="#cfe3df" stroke-width="1.5" fill="none"/>`;
+const roof=`<path d="M60 44 L262 30" stroke="${C.g}" stroke-width="7" stroke-linecap="round"/><path d="M60 44 L262 30" stroke="${C.m}" stroke-width="2" transform="translate(0,4)"/><rect x="74" y="46" width="5" height="60" fill="${C.a}"/><rect x="240" y="34" width="5" height="72" fill="${C.a}"/>`;
+const pontoon=`<rect x="40" y="98" width="240" height="26" rx="13" fill="${C.h}"/><rect x="40" y="110" width="240" height="3" fill="${C.m}"/>`;
+const label=(x,y,t,a='start')=>`<text x="${x}" y="${y}" font-size="11" font-family="Public Sans,sans-serif" fill="currentColor" text-anchor="${a}">${t}</text>`;
+const arrow=(d)=>`<path d="${d}" stroke="${C.m}" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>`;
+const ah=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.m}"/></marker></defs>`;
+const svgs={
+A:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side section of design A, barrel weir">${ah}${water(108,id)}${roof}${pontoon}
+<rect x="130" y="100" width="64" height="88" fill="#2b3331" stroke="${C.h}" stroke-width="2"/><rect x="134" y="118" width="56" height="70" fill="#7aa29c" opacity=".6"/>
+<rect x="140" y="114" width="44" height="34" fill="none" stroke="${C.p}" stroke-dasharray="3 3"/><rect x="152" y="172" width="20" height="12" rx="3" fill="${C.a}"/>
+${arrow('M112 104 Q128 100 140 116')}${arrow('M212 104 Q196 100 184 116')}${arrow('M172 182 L210 194')}
+${label(8,18,'Rim 7 mm under while pumping')}${label(8,32,'40 L basket, pump below')}</svg>`,
+B:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side section of design B, long mesh sock">${ah}${water(108,id)}${roof}${pontoon}
+<rect x="52" y="104" width="44" height="44" fill="#2b3331" stroke="${C.h}" stroke-width="2"/>
+<path d="M96 116 L258 132 L258 146 L96 148 Z" fill="#7aa29c" opacity=".45" stroke="${C.p}" stroke-dasharray="3 3"/>
+${[118,150,182,214,246].map((x,i)=>`<ellipse cx="${x}" cy="${132+i*1.6}" rx="4" ry="${16-i*2.2}" fill="none" stroke="${C.a}" stroke-width="2"/>`).join('')}
+<circle cx="262" cy="139" r="5" fill="${C.m}"/><rect x="268" y="132" width="18" height="14" rx="3" fill="${C.a}"/>
+${arrow('M24 104 Q44 100 58 114')}${arrow('M286 146 L310 160')}
+${label(8,18,'U-shaped weir, then a 1.5 m sock')}${label(8,32,'Tie-off tail for emptying')}</svg>`,
+C:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Plan view of design C, passive V-boom drift trap"><rect width="320" height="200" fill="#7aa29c" opacity=".4"/>${ah}
+${[30,70,110,150].map(y=>arrow(`M10 ${y+10} L54 ${y+10}`)).join('')}
+<path d="M60 22 L236 92" stroke="${C.h}" stroke-width="9" stroke-linecap="round"/><path d="M60 22 L236 92" stroke="${C.m}" stroke-width="2"/>
+<path d="M60 178 L236 108" stroke="${C.h}" stroke-width="9" stroke-linecap="round"/><path d="M60 178 L236 108" stroke="${C.m}" stroke-width="2"/>
+<rect x="236" y="78" width="46" height="44" rx="6" fill="#2b3331" stroke="${C.h}" stroke-width="2"/><path d="M240 86 L254 100 L240 114" stroke="${C.p}" stroke-width="2" fill="none"/>
+<rect x="262" y="88" width="14" height="24" fill="${C.g}"/>
+${[[150,80],[170,110],[200,96],[120,100],[214,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C.p}"/>`).join('')}
+${label(8,196,'Wind or drain flow')}${label(312,140,'Cage with one-way fingers','end')}${label(312,154,'Small solar pod','end')}</svg>`,
+E:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Plan view of design E, outfall sock trap"><rect width="320" height="200" fill="#7aa29c" opacity=".4"/>${ah}
+<rect x="0" y="0" width="34" height="200" fill="#8a8f7a"/><rect x="22" y="78" width="16" height="44" fill="#3a3f3d"/>
+${[86,100,114].map(y=>arrow(`M42 ${y} L78 ${y}`)).join('')}
+<path d="M80 60 L130 86" stroke="${C.h}" stroke-width="8" stroke-linecap="round"/><path d="M80 140 L130 114" stroke="${C.h}" stroke-width="8" stroke-linecap="round"/>
+<path d="M130 84 L280 94 L280 106 L130 116 Z" fill="#2b3331" opacity=".35" stroke="${C.p}" stroke-dasharray="3 3"/>
+${[150,185,220,255].map((x,i)=>`<ellipse cx="${x}" cy="100" rx="4" ry="${15-i*2.5}" fill="none" stroke="${C.a}" stroke-width="2"/>`).join('')}
+<circle cx="284" cy="100" r="5" fill="${C.m}"/><path d="M80 60 L40 20 M80 140 L40 180" stroke="${C.m}" stroke-width="1.5" stroke-dasharray="4 3"/>
+${label(44,14,'Breakaway lines to the bank')}${label(312,140,'3 m net sock, tie-off tail','end')}${label(44,196,'Drain flow, never inside the throat')}</svg>`,
+F:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side view of design F, pumped conveyor sock to an offshore store">${ah}${water(108,id)}
+<path d="M24 50 L112 42" stroke="${C.g}" stroke-width="6" stroke-linecap="round"/><rect x="32" y="52" width="4" height="52" fill="${C.a}"/><rect x="100" y="46" width="4" height="58" fill="${C.a}"/>
+<rect x="18" y="98" width="104" height="22" rx="11" fill="${C.h}"/><rect x="50" y="100" width="40" height="70" fill="#2b3331" stroke="${C.h}" stroke-width="2"/>
+<path d="M90 150 C140 150 150 116 200 116 L236 116" stroke="#3a3f3d" stroke-width="12" fill="none"/>${arrow('M100 150 C140 150 150 118 196 118')}
+<rect x="236" y="96" width="72" height="56" rx="4" fill="none" stroke="${C.p}" stroke-dasharray="4 3"/><rect x="232" y="98" width="80" height="10" rx="5" fill="${C.h}"/>
+${[[252,124],[270,134],[290,122],[262,142],[284,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C.m}"/>`).join('')}
+${label(8,18,'Jet pump pushes trash down a 150 mm hose')}${label(312,178,'1.5 m³ net store, 20 m out','end')}</svg>`,
+D:id=>`<svg viewBox="0 0 320 200" role="img" aria-label="Side section of design D, inclined conveyor belt">${ah}${water(108,id)}${roof}${pontoon}
+<path d="M62 150 L214 70" stroke="${C.a}" stroke-width="14" stroke-linecap="round"/><path d="M62 150 L214 70" stroke="${C.h}" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="62" cy="150" r="7" fill="${C.h}"/><circle cx="214" cy="70" r="7" fill="${C.h}"/>
+<path d="M216 60 L262 60 L256 96 L222 96 Z" fill="#2b3331" stroke="${C.h}" stroke-width="2"/>
+${[[96,128],[132,109],[170,89]].map(([x,y])=>`<circle cx="${x}" cy="${y-8}" r="4" fill="${C.m}"/>`).join('')}
+${arrow('M14 106 Q32 104 56 124')}
+${label(8,18,'Belt lifts trash into a dry hopper')}${label(8,32,'Load cell can weigh it')}</svg>`};
+
+const D=[
+{k:'A',n:'Barrel weir',sub:'Frozen v1 Dock design, the baseline',
+f:[['121 kg','mass, from calcs.py'],['₹87,700','unit, prototype BOM'],['519 Wh','loads a day'],['40 L','basket']],
+how:'A pump empties a 500 mm barrel faster than water can refill it. The whole unit floats, so the lighter barrel lifts it until the rim sits about 7 mm under the surface, and only the top layer, where floating trash lives, spills in. Trash stays in a 40 L basket with a 1 mm bag.',
+catch:'At 80% pump: 6.0 m³/h, skimming the top 6.9 mm over a 1.57 m rim, about 9,500 m² of surface layer a day. Water enters the rim at about 0.15 m/s, so it pulls trash in from the last half metre whatever the wind.',
+clog:'Small bag area (0.5 m²) fills and blinds fastest of the four. Weed mats need the grilles. Suction at the rim is gentle; small fish swim faster than 0.15 m/s.',
+crew:'Lift the basket with the 2:1 block, swap the bag, weigh it. Pump and controller are the main wear part.',
+ip:'Good. The rim sets itself through the whole unit\'s buoyancy (D6), not a floating tube sliding in the bin.',
+story:'Strong. A tidy roofed station with a plaque and a live data page.'},
+{k:'B',n:'Long mesh sock',sub:'Your idea: a long Seabin-style bag, laid flat',
+f:[['~115 kg','mass, estimate'],['₹90–95k','unit, estimate'],['519 Wh','loads a day, same pump'],['~150 L','sock']],
+how:'Same pontoons, roof, power, pump and pod as A. The barrel is replaced by a shallow intake box at the front with a U-shaped weir about 1.6 m long, so the rim still sets itself. Behind it a tapered sock, about 1.5 m long, lies flat just under the surface between the pontoons, with the pump at the tail.',
+catch:'Same skim as A by design: 6.0 m³/h, top 6.9 mm. The inside level only drops about 48 mm instead of 100 mm, so the pump works against slightly less head. A straight 0.75 m weir across the front would skim 11 mm and pull about 40% less surface a day, which is why the weir wraps round three sides.',
+clog:'About 1.95 m² of mesh, nearly four times A\'s bag, and about 150 L of space, so it takes far longer to blind and fill. Fish risk depends on the mesh: see the next section.',
+crew:'Untie the tail (like a trawl net\'s cod-end) into a sack from the jetty, no lifting a full basket. Long nets foul with algae, so plan a monthly scrub.',
+ip:'Very good. A flat sock behind a fixed weir looks and works nothing like Seabin. Avoid any floating collar that slides inside the mouth.',
+story:'Medium. The catch is out of sight under the water, though a full sock at emptying makes a good photo.'},
+{k:'C',n:'Passive drift trap',sub:'New: V-booms and a cage, no pump',
+f:[['~45 kg','mass, estimate'],['₹40–45k','unit, estimate'],['~40 Wh','loads a day'],['~140 L','cage']],
+how:'Two floating 3 m booms form a V pointing downwind or downstream. Wind-driven surface drift, or a drain outfall\'s flow, carries trash along the booms into a cage at the point. One-way flexible fingers let trash in but not back out when the wind turns. A 30 W panel runs only the sensor pod and light.',
+catch:'Surface drift is roughly 3% of wind speed. With the wind toward the mouth at 2–4 m/s for 8 hours, a 3 m mouth sweeps about 5,200–10,400 m² a day, similar to A on paper. In still air it catches almost nothing; at a drain mouth with steady flow it likely beats A. Uncertain until tested.',
+clog:'No suction and no small mesh, so the lowest fish risk. Weed mats can jam the cage mouth; the fingers need a weekly rake.',
+crew:'Lift the cage lid and scoop, or swap a cage liner. Nothing spins. Booms need re-tensioning after storms.',
+ip:'Excellent for plain booms (old public art), but include stormwater litter traps in the FTO search.',
+story:'Medium. Looks more like a boom than a product, but half the cost means twice the plaques for the same sponsor money.'},
+{k:'D',n:'Lifting belt',sub:'New: inclined conveyor into a dry hopper',
+f:[['~140 kg','mass, estimate'],['₹95k–1.05L','unit, estimate'],['~250 Wh','loads a day'],['~80 L','hopper']],
+how:'A slow perforated HDPE belt runs from 150 mm under the water up to a hopper 400 mm above it. Short booms guide trash onto the belt. A 40 W gear motor runs about 30% of the time (a few minutes in every ten), replacing the pump.',
+catch:'Handles bulky items A and B can\'t swallow: coconuts, idol cloth, thermocol, flower garlands, weed clumps. Like C it needs drift to bring trash to the mouth. Dry catch means a load cell finally works, so kilos can be reported automatically.',
+clog:'Belts jam on sticks and wrap with plastic film. Fish lifted out die unless there is a return chute. Moving parts at a public jetty need guards against fingers.',
+crew:'Most maintenance of the four: bearings in water, belt tracking, motor seals.',
+ip:'Excellent; belt skimmers are long known, which also means no moat.',
+story:'Strongest. People stop and watch trash rise out of the water, which is great for sponsors and social media.'},
+{k:'E',n:'Outfall sock trap',sub:'New: no electricity, driven by a drain\'s own flow',
+f:[['~25 kg','mass, estimate'],['₹18,000','no electronics; ₹32k with a data pod'],['0 Wh','to catch'],['~300 L','3 m sock']],
+how:'Your long sock, with the drain doing the pumping. Two short wing booms just past a drain mouth steer the outflow into a 3 m knotless net sock on stainless hoops, tied off at the tail. Never inside the culvert or throat (D4).',
+catch:'At a modest 0.3 m/s dry-weather outflow through a 1.2 m by 0.4 m mouth, about 140 litres a second pass through the net. That is about 20 times what A pumps, for no power. It only works where water actually flows, which rules out lake corners.',
+clog:'Drain water carries silt, sewage solids and weed, so the net blinds faster than in a lake. In a monsoon surge at 1.5 m/s the net load jumps from about 30 N to about 700 N, so a breakaway link that lets go before the net dams the drain is essential, plus a written lift-out drill. Fish are few in outfall water, but a 2–3 mm knotless mesh keeps the ones that are there from gilling.',
+crew:'Untie the tail into a sack from the bank. Likely twice a week at a busy outfall, and lift out before forecast storms.',
+ip:'Excellent. End-of-pipe nets are old public art, but include stormwater litter traps in the FTO search.',
+story:'Weak on looks, sitting next to a drain. Strong on data: it is the natural partner for FloodLight\'s outfall level readings.'},
+{k:'F',n:'Conveyor sock to a store',sub:'New: your idea of a pumped current carrying trash offshore',
+f:[['~140 kg','unit, plus a floating store'],['₹1.34 lakh','unit, estimate'],['612 Wh','loads a day, flush mode'],['1,500 L','moored store']],
+how:'A\'s barrel stays. Instead of trash waiting in the basket, a jet pump (an eductor: the pump forces clean, screened water through a nozzle, and the jet drags trash along without it passing through the impeller) pushes everything down a 150 mm hose to a 1.5 m³ net store moored about 20 m out. Running it 10 minutes an hour to flush the basket uses far less power than running it all day.',
+catch:'The same as A, because the rim still decides what comes in. To keep a bottle moving in a 150 mm hose the water needs about 0.4 m/s, which is 25 m³/h, four times A\'s flow. In continuous mode that would skim an 18 mm layer and need three panels, so flush mode is the only sensible one.',
+clog:'This is the weak point. Plastic film and sticks jam hoses, and a jam 20 m out is invisible and hard to clear, so it needs a pressure sensor and a reverse-flush valve. Fish ride the jet unharmed but end up in the store with rotting trash and little oxygen.',
+crew:'Emptying drops to roughly monthly, which saves crew time, but each visit needs a boat. A month of trash floating in a net leaks microplastics and smell, and can break loose in a storm.',
+ip:'Good. Nothing like Seabin, but jet-pump trash transfer exists in industry, so it needs the FTO search too.',
+story:'Weak. A floating pile of trash beside a civic unit undoes the clean-furniture look sponsors are paying for.'}];
+
+const F=[['Wind rotor under the roof','bad','1.2 W at 3 m/s','A 0.5 m² Savonius rotor makes about 0.4 W at 2 m/s and 5.7 W at 5 m/s. It is strongest exactly when wind drift (6–15 cm/s) is already doing the job.'],
+['Wave or boat-wake float pump','bad','0.06–0.6 W','Still water has 2–5 cm ripples. Even a passing boat\'s wake gives about a twelfth of what A puts into the water.'],
+['Gravity weir or siphon','bad','No head','A weir needs one water level higher than another. On a still lake the only level difference is the one a pump makes.'],
+['Wind drift into booms (C)','ok','Free, when windy','Uses the energy that is already there. Catches little in a calm, but costs half of A.'],
+['Drain outflow into a net (E)','ok','Free, where it flows','A drain mouth is the one place on still water with a steady current. About 140 L/s through a small net at 0.3 m/s.']];
+document.getElementById('freegrid').innerHTML=F.map(([n,c,v,t])=>`<div><b>${n}</b><span class="${c}">${v}</span><p style="margin:.4em 0 0">${t}</p></div>`).join('');
+const svgOnly=k=>svgs[k]('w'+k+Math.random().toString(36).slice(2,6));
+document.getElementById('lineup').innerHTML=D.map(d=>`<figure>${svgOnly(d.k)}<figcaption><span>${d.k}</span>${d.n}</figcaption></figure>`).join('');
+document.getElementById('cards').innerHTML=D.map(d=>`<article class="design" id="d${d.k}"><div><div class="pic" style="color:var(--ink)">${svgOnly(d.k)}</div></div>
+<div><span class="tag">Design ${d.k}</span><h3>${d.n}</h3><p class="note" style="margin-top:-4px">${d.sub}</p>
+<div class="figs">${d.f.map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('')}</div>
+<dl><dt>How it works</dt><dd>${d.how}</dd><dt>Expected catch</dt><dd>${d.catch}</dd><dt>Clogging, fish</dt><dd>${d.clog}</dd><dt>Crew work</dt><dd>${d.crew}</dd><dt>Seabin patent</dt><dd>${d.ip}</dd><dt>Civic story</dt><dd>${d.story}</dd></dl></div></article>`).join('');
+
+const M=[
+['Galvanised steel','bad','Avoid','The zinc coat dissolves quickly in acidic, sulphide-rich water, then the steel rusts. Dissolved zinc is toxic to fish.'],
+['304 stainless','bad','Avoid','Pits in stagnant water with chlorides from detergents and sewage.'],
+['316L stainless','mid','Frame only','Fine in clean fresh water. Under biofilm in low-oxygen water it can suffer crevice and microbe-driven corrosion, worst at welds and wire crossings. Keep it isolated from the aluminium frame.'],
+['Knotless HDPE or polyester net','ok','Use for the liner','Cannot rust, cheap (a few hundred rupees a square metre), replaceable. Wears faster against glass and sticks, so treat it as a consumable.']];
+document.getElementById('meshgrid').innerHTML=M.map(([n,c,v,t])=>`<div><b>${n}</b><span class="${c}">${v}</span><p style="margin:.4em 0 0">${t}</p></div>`).join('');
+
+const crit=[['Catch, calm water',20,[4,4,2,2,1,4]],['Catch with wind or outfall flow',10,[3,3,5,5,5,3]],['Build cost',15,[2,2,5,2,5,1]],['Energy margin',10,[3,3,5,4,5,2]],['Crew time and reliability',15,[3,4,4,2,3,3]],['Fish and wildlife safety',10,[3,3,4,3,3,2]],['Distance from Seabin patent',10,[4,5,5,5,5,4]],['Sponsor story',10,[4,3,3,5,2,2]]];
+const def=crit.map(c=>c[1]);let wts=def.slice();
+const tbl=document.getElementById('matrix');
+tbl.innerHTML=`<thead><tr><th>Criterion</th><th>Weight</th>${D.map(d=>`<th>${d.k}</th>`).join('')}</tr></thead><tbody>${crit.map((c,i)=>`<tr><td>${c[0]}</td><td><label class="w"><input type="range" id="w${i}" min="0" max="30" step="1" value="${c[1]}" aria-label="Weight for ${c[0]}"><output id="o${i}">${c[1]}</output></label></td>${c[2].map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const draw=()=>{const tw=wts.reduce((a,b)=>a+b,0)||1;const tot=D.map((d,j)=>crit.reduce((a,c,i)=>a+c[2][j]/5*wts[i],0)/tw*100);const mx=Math.max(...tot);
+document.getElementById('bars').innerHTML=D.map((d,j)=>`<div class="bar${tot[j]===mx?' top':''}"><span>${d.k} · ${d.n}</span><i style="width:${tot[j].toFixed(0)}%"></i><span>${tot[j].toFixed(0)}</span></div>`).join('');
+crit.forEach((c,i)=>document.getElementById('o'+i).textContent=wts[i]);};
+crit.forEach((c,i)=>document.getElementById('w'+i).addEventListener('input',e=>{wts[i]=+e.target.value;draw();}));
+document.getElementById('reset').addEventListener('click',()=>{wts=def.slice();crit.forEach((c,i)=>document.getElementById('w'+i).value=def[i]);draw();});
+draw();
+}
+</script>
+</body>
+</html>
