@@ -1,0 +1,13 @@
+# Dependencies & Next.js build output
+node_modules/
+.next/
+out/
+
+# Local secrets
+.env.local
+.env.*.local
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
